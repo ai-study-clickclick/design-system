@@ -3,8 +3,11 @@
 /* 이름은 docs/CONVENTIONS.md "디자인 토큰"을 따른다 */
 
 :root {
-  /* Button md 라운드 10(DESIGN.md 8에서 바꾸기로 함, 8차 확정 전). outline md도 같은 크기 */
-  --button-md-rounded: 10px;
+  /* Button md 라운드 10(DESIGN.md 8에서 바꾸기로 함, 8차 확정 전). outline md도 같은 크기. 값은 아래 "라운드 단계"에서 계산 */
+  /* 버튼 크기별 라운드: lg radius.md · sm · xs radius.sm(작아지면 라운드도 작게) */
+  --button-lg-rounded: var(--radius-md);
+  --button-sm-rounded: var(--radius-sm);
+  --button-xs-rounded: var(--radius-sm);
   /* Button sm: 높이 36 · 라운드 8 · 좌우 14 · 글자 14 (SEED ActionButton small, 3-2 · DESIGN.md 추가 요청) */
   --button-sm-height: 36px;
   /* Button xs: 높이 32 · 라운드 8(sm과 같음, 더 크게는 두지 않음) · 좌우 12 · 글자 14. Toast 버튼 등 */
@@ -49,7 +52,6 @@
   /* SegmentedControl: 안쪽 칸 높이 md 36 · sm 28, 바깥 라운드 md 10 (MVP 밖 임시). 바깥 높이 = 칸 + 여백 2개(md 44 · sm 32) */
   --segmented-control-md-item-height: 36px;
   --segmented-control-sm-item-height: 28px;
-  --segmented-control-rounded: 10px;
 
   /* Calendar (SEED 값 참고, MVP 밖 추가 컴포넌트) */
   --calendar-day-size: 44px;
@@ -104,7 +106,6 @@
   /* ListItem 오른쪽 값과 이동 화살표 사이: 목록 간격 12의 반 */
   --list-item-suffix-gap: var(--space-6);
   /* SegmentedControl 바깥 라운드: md 10 · sm 8(작은 크기는 라운드도 작게). 여백 md 4 · sm 2. 칸 라운드 = 바깥 라운드 − 여백(같은 중심, DESIGN.md "Shapes" 안쪽 라운드) */
-  --segmented-control-sm-rounded: 8px;
   --segmented-control-md-padding: var(--space-4);
   --segmented-control-sm-padding: var(--space-2);
   --segmented-control-md-item-rounded: calc(var(--segmented-control-rounded) - var(--segmented-control-md-padding));
@@ -148,6 +149,17 @@
   --bottom-sheet-min-height: 240px;
   /* 카드 안 이미지: 바깥 − 여백이 0 이하라 최소값 radius.sm 8(임시 기준, DESIGN.md "Shapes"는 0) */
   --card-image-rounded: var(--radius-sm);
+  /* Counter(수량 조절, 임시): 버튼과 숫자 사이 12, 숫자 칸 최소 폭 32(두 자리 + 단위가 흔들리지 않게) */
+  --counter-gap: var(--space-12);
+  --counter-value-min-width: 32px;
+  /* Carousel(이미지 슬라이드, 임시): 라운드 radius.lg(카드와 같음), 점 6 · 지금 장 16 · 점 사이 6 · 슬라이드와 점 사이 12, "1 / 3" 표시는 모서리에서 12 */
+  --carousel-rounded: var(--radius-lg);
+  --carousel-gap: var(--space-12);
+  --carousel-dot-size: 6px;
+  --carousel-dot-active-width: 16px;
+  --carousel-dot-gap: var(--space-6);
+  --carousel-dot-color: var(--palette-gray-400);
+  --carousel-count-inset: var(--space-12);
 }
 
 @theme inline {
@@ -176,17 +188,42 @@
   }
 }
 
+/* 라운드 단계: radius.base에 비율을 곱해 다시 계산한다(DESIGN.md `rounded` 비율). 숫자를 직접 쓰지 않아 테마가 radius.base를 바꾸면 함께 바뀐다
+   corner-shape를 지원하는 브라우저(크롬 계열)에서만 1.45배로 키운다. Safari · Firefox는 곡선 보정이 없으므로 원래 값 그대로 그려 비슷하게 보이게 한다 */
 html:root {
-  --corner-comp: 1.45;
-  --radius-xs: calc(6px * var(--corner-comp));
-  --radius-sm: calc(8px * var(--corner-comp));
-  --radius-md: calc(12px * var(--corner-comp));
-  --radius-lg: calc(16px * var(--corner-comp));
-  --radius-xl: calc(20px * var(--corner-comp));
-  --radius-2xl: calc(24px * var(--corner-comp));
-  --button-md-rounded: calc(10px * var(--corner-comp));
-  --segmented-control-rounded: calc(10px * var(--corner-comp));
-  --segmented-control-sm-rounded: calc(8px * var(--corner-comp));
+  --corner-comp: 1;
+  --radius-xs: calc(var(--radius-base) * 0.375 * var(--corner-comp));
+  --radius-sm: calc(var(--radius-base) * 0.5 * var(--corner-comp));
+  --radius-md: calc(var(--radius-base) * 0.75 * var(--corner-comp));
+  --radius-lg: calc(var(--radius-base) * var(--corner-comp));
+  --radius-xl: calc(var(--radius-base) * 1.25 * var(--corner-comp));
+  --radius-2xl: calc(var(--radius-base) * 1.5 * var(--corner-comp));
+  /* Button md · SegmentedControl md 10(임시, radius.base의 0.625배) · SegmentedControl sm 8(radius.sm) */
+  --button-md-rounded: calc(var(--radius-base) * 0.625 * var(--corner-comp));
+  --segmented-control-rounded: calc(var(--radius-base) * 0.625 * var(--corner-comp));
+  --segmented-control-sm-rounded: var(--radius-sm);
+}
+@supports (corner-shape: superellipse(1.6)) {
+  html:root {
+    --corner-comp: 1.45;
+  }
+}
+
+/* 임시 미리보기: 라운드 Small · Medium(기본) · Large. 사이트 위 메뉴(site-shell.tsx)가 html에 data-radius를 붙인다
+   radius.base만 바꾸고 단계는 위 계산을 따른다. Large는 버튼을 완전히 둥글게(radius.full) 한다 */
+html[data-radius="small"] {
+  --radius-base: 12px;
+}
+html[data-radius="large"] {
+  --radius-base: 20px;
+  --button-lg-rounded: var(--radius-full);
+  --button-md-rounded: var(--radius-full);
+  --button-sm-rounded: var(--radius-full);
+  --button-xs-rounded: var(--radius-full);
+}
+/* 완전히 둥근 버튼은 보정하지 않고 원 그대로 둔다(radius.full 예외와 같음) */
+html[data-radius="large"] [data-slot="button"] {
+  corner-shape: round;
 }
 
 /* 부모 square 아래 자식 묶음: 자식 ghost를 부모(lg)의 상자 자리 · 간격에 맞춘다 */

@@ -136,7 +136,7 @@ function Lnb({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
   );
 }
 
-// 임시 미리보기: 메인 컬러 · 다크모드(src/styles/temp-theme.css). 고른 값은 이 브라우저에만 기억한다
+// 임시 미리보기: 메인 컬러 · 다크모드(src/styles/temp-theme.css) · 라운드(src/styles/temp-tokens.css). 고른 값은 이 브라우저에만 기억한다
 // 견본 원 색은 각 메인 컬러의 대표 단계(600)다. 사이트 틀이라 색 값을 직접 쓴다
 const brands = [
   { value: "orange", label: "Orange", swatch: "var(--palette-orange-600)" },
@@ -152,6 +152,12 @@ const modes = [
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
 ];
+// 라운드 미리보기: Medium이 기본 테마(radius.base 16). Small 12 · Large 20 + 버튼 완전히 둥글게(temp-tokens.css)
+const radii = [
+  { value: "small", label: "Small" },
+  { value: "medium", label: "Medium" },
+  { value: "large", label: "Large" },
+];
 
 function readSaved(key: string, fallback: string) {
   try {
@@ -164,10 +170,12 @@ function readSaved(key: string, fallback: string) {
 function ThemeControls() {
   const [mode, setMode] = useState("light");
   const [brand, setBrand] = useState("orange");
+  const [radius, setRadius] = useState("medium");
 
   useEffect(() => {
     setMode(readSaved("ds-mode", "light"));
     setBrand(readSaved("ds-brand", "orange"));
+    setRadius(readSaved("ds-radius", "medium"));
   }, []);
 
   useEffect(() => {
@@ -175,15 +183,19 @@ function ThemeControls() {
     root.classList.toggle("theme-dark", mode === "dark");
     if (brand === "orange") root.removeAttribute("data-brand");
     else root.setAttribute("data-brand", brand);
+    if (radius === "medium") root.removeAttribute("data-radius");
+    else root.setAttribute("data-radius", radius);
     try {
       localStorage.setItem("ds-mode", mode);
       localStorage.setItem("ds-brand", brand);
+      localStorage.setItem("ds-radius", radius);
     } catch {}
-  }, [mode, brand]);
+  }, [mode, brand, radius]);
 
   return (
     <div className="ml-auto hidden items-center gap-8 sm:flex">
       <BrandMenu value={brand} onChange={setBrand} />
+      <SegmentedControl size="sm" aria-label="라운드" options={radii} value={radius} onValueChange={setRadius} />
       <SegmentedControl size="sm" aria-label="화면 모드" options={modes} value={mode} onValueChange={setMode} />
     </div>
   );

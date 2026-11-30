@@ -8,6 +8,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Checkbox, CheckboxGroup } from "@/components/ui/checkbox";
 import { Divider } from "@/components/ui/divider";
 import { Chip, ChipGroup, ChipGroupItem } from "@/components/ui/chip";
+import { Counter } from "@/components/ui/counter";
 import { DateInput } from "@/components/ui/date-input";
 import { Input } from "@/components/ui/input";
 import { ListItem } from "@/components/ui/list-item";
@@ -348,5 +349,29 @@ export function ChipDemo() {
         </Phone>
       </Part>
     </Board>
+  );
+}
+
+export function CounterDemo() {
+  const [people, setPeople] = useState(2);
+  const [count, setCount] = useState(1);
+  return (
+    <Grid>
+      <Phone label="기본 · 최솟값에서 − 꺼짐">
+        <Counter label="수량" value={count} onValueChange={setCount} min={1} max={10} />
+      </Phone>
+      <Phone label="unit · 단위 붙이기">
+        <Counter label="인원" unit="명" value={people} onValueChange={setPeople} min={1} max={8} />
+      </Phone>
+      <Phone label="disabled">
+        <Counter label="수량" value={1} onValueChange={() => {}} disabled />
+      </Phone>
+      <Phone label="실제 화면 · 예약 인원" bare>
+        <div className="py-8">
+          <ListItem title="어른" description="만 13세 이상" suffix={<Counter label="어른" unit="명" value={people} onValueChange={setPeople} min={1} max={8} />} />
+          <ListItem title="어린이" description="만 2세 ~ 12세" suffix={<Counter label="어린이" unit="명" value={count - 1} onValueChange={(v) => setCount(v + 1)} min={0} max={8} />} />
+        </div>
+      </Phone>
+    </Grid>
   );
 }

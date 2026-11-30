@@ -4,6 +4,7 @@ import { ArrowLeftRight, Bell, ChevronRight, CreditCard, PiggyBank, Wallet } fro
 import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
+import { Carousel } from "@/components/ui/carousel";
 import { Divider } from "@/components/ui/divider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -268,6 +269,37 @@ export function AccordionDemo() {
             </AccordionItem>
           ))}
         </Accordion>
+      </Phone>
+    </Grid>
+  );
+}
+
+const slides = [
+  { title: "첫 송금하면 1,000원", tone: "bg-brand-weak text-brand-contrast" },
+  { title: "적금 금리 연 3.5%", tone: "bg-informative-weak text-informative-contrast" },
+  { title: "친구 초대하고 커피 받기", tone: "bg-positive-weak text-positive-contrast" },
+];
+
+export function CarouselDemo() {
+  return (
+    <Grid>
+      <Phone label='indicator="dots" · 배너(아래 점)'>
+        <Carousel label="이벤트 배너">
+          {slides.map((s) => (
+            <div key={s.title} className={`flex aspect-video items-end p-20 text-title-md ${s.tone}`}>
+              {s.title}
+            </div>
+          ))}
+        </Carousel>
+      </Phone>
+      <Phone label='indicator="count" · 상품 사진(오른쪽 아래 1 / 3)'>
+        <Carousel label="상품 사진" indicator="count">
+          {["사진 1", "사진 2", "사진 3"].map((t) => (
+            <div key={t} className="flex aspect-square items-center justify-center bg-neutral-weak text-label-md text-neutral-subtle">
+              {t}
+            </div>
+          ))}
+        </Carousel>
       </Phone>
     </Grid>
   );
