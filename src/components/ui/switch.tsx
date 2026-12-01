@@ -46,7 +46,7 @@ export function Switch({ id, label, size = "md", disabled, className, ...props }
         />
       </SwitchPrimitive.Root>
       {label && (
-        <label htmlFor={inputId} className={cn("cursor-pointer font-medium select-none", s.label, disabled ? "cursor-not-allowed text-disabled" : "text-neutral")}>
+        <label htmlFor={inputId} className={cn("cursor-pointer font-(--switch-label-font-weight) select-none", s.label, disabled ? "cursor-not-allowed text-disabled" : "text-neutral")}>
           {label}
         </label>
       )}

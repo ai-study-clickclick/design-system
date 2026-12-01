@@ -14,7 +14,7 @@ export type NumberKeypadProps = Omit<React.ComponentProps<"div">, "onChange"> & 
   disabled?: boolean;
 };
 
-// 채운 지우기 아이콘(Lucide는 선 아이콘만 있어 Delete 모양을 채워 그림). 가운데 X는 뚫어서 바탕색이 보인다
+// 채운 지우기 아이콘. Lucide Delete와 같은 모양을 채운 버전이다(Lucide는 선 아이콘만 있음). 가운데 X는 뚫어서 바탕색이 보인다
 function DeleteSolid({ className }: { className?: string }) {
   const id = useId();
   return (

@@ -23,7 +23,7 @@ const circleClass = {
   neutral: "bg-neutral-weak text-neutral-subtle",
 };
 
-// 원 없는 느낌표(Lucide에 없어 같은 선 굵기로 그림)
+// 원 안의 느낌표. Lucide CircleAlert의 안쪽 표시(세로 줄 + 점)를 원 없이 쓴 것이고, 원은 Result가 배경으로 그린다
 function Exclamation() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" aria-hidden>

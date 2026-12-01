@@ -38,6 +38,17 @@
   --select-plain-height: 32px;
   /* Select plain 드롭다운: 최소 폭 120(긴 항목이 있으면 내용만큼 늘어남) · 줄 높이 40 · 체크 아이콘 16 */
   --select-menu-min-width: 120px;
+  /* 버튼 로딩(DESIGN.md "로딩과 알림 시간" 값을 코드가 읽도록 토큰으로): 1초 뒤 Spinner · 한 번 보이면 최소 0.4초 유지 */
+  --loading-delay: 1000ms;
+  --loading-min-visible: 400ms;
+  /* Carousel 넘김: 이동 시간 0.25초 · 폭의 15% 넘게 끌면 다음 장 · 4px 넘게 움직여야 끌기로 봄(그 안은 누름) */
+  --carousel-duration: 250ms;
+  --carousel-swipe-threshold: 0.15;
+  --carousel-drag-slop: 4px;
+  /* 글자 굵기: Badge solid · outline 700 · weak 500, Switch 라벨 500 */
+  --badge-font-weight: 700;
+  --badge-weak-font-weight: 500;
+  --switch-label-font-weight: 500;
   --select-menu-item-height: 40px;
   --select-menu-icon-size: 16px;
 

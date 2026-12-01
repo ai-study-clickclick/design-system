@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { cn } from "./cn";
+import { cssTime } from "./css-var";
 import { usePressScale } from "./press";
 import { Spinner } from "./spinner";
 
@@ -49,8 +50,9 @@ const loadingBackground = {
 } as const;
 
 // DESIGN.md "로딩과 알림 시간": 1초가 지나야 Spinner를 보이고, 한 번 보이면 최소 0.4초는 유지한다(깜빡임 방지)
-const LOADING_DELAY = 1000;
-const LOADING_MIN_VISIBLE = 400;
+// 값은 토큰(--loading-delay · --loading-min-visible, temp-tokens.css)에서 읽는다. 괄호 안 숫자는 토큰을 못 읽을 때만 쓴다
+const loadingDelay = () => cssTime("--loading-delay", 1000);
+const loadingMinVisible = () => cssTime("--loading-min-visible", 400);
 
 export type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
@@ -81,11 +83,11 @@ export function Button({
       const timer = setTimeout(() => {
         shownAt.current = Date.now();
         setShowSpinner(true);
-      }, LOADING_DELAY);
+      }, loadingDelay());
       return () => clearTimeout(timer);
     }
     if (!showSpinner) return;
-    const timer = setTimeout(() => setShowSpinner(false), Math.max(0, LOADING_MIN_VISIBLE - (Date.now() - shownAt.current)));
+    const timer = setTimeout(() => setShowSpinner(false), Math.max(0, loadingMinVisible() - (Date.now() - shownAt.current)));
     return () => clearTimeout(timer);
   }, [loading, showSpinner]);
 

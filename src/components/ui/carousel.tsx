@@ -2,6 +2,7 @@
 
 import { Children, useEffect, useRef, useState } from "react";
 import { cn } from "./cn";
+import { cssNumber, cssTime } from "./css-var";
 
 // Carousel: 옆으로 넘기는 이미지 슬라이드(배너 · 상품 사진). MVP 19개 밖 임시 추가
 // 손가락으로 넘기고 한 장씩 멈춘다(scroll-snap). 마우스로 눌러 끌어도 넘어간다(PC 미리보기). 자동으로 넘기지 않는다(읽는 중에 바뀌지 않게)
@@ -40,7 +41,7 @@ export function Carousel({ children, indicator = "dots", label, className, ...pr
     };
     if (reduce || from === target) return done();
     const start = performance.now();
-    const duration = 250;
+    const duration = cssTime("--carousel-duration", 250);
     const step = (now: number) => {
       const t = Math.min((now - start) / duration, 1);
       el.scrollLeft = from + (target - from) * (1 - Math.pow(1 - t, 3));
@@ -64,7 +65,7 @@ export function Carousel({ children, indicator = "dots", label, className, ...pr
     const d = drag.current;
     if (!d || !track.current) return;
     const dx = e.clientX - d.x;
-    if (Math.abs(dx) > 4) d.moved = true;
+    if (Math.abs(dx) > cssNumber("--carousel-drag-slop", 4)) d.moved = true;
     track.current.scrollLeft = d.left - dx;
   };
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -74,7 +75,7 @@ export function Carousel({ children, indicator = "dots", label, className, ...pr
     drag.current = null;
     const start = Math.round(d.left / el.clientWidth);
     const dx = e.clientX - d.x;
-    const threshold = el.clientWidth * 0.15;
+    const threshold = el.clientWidth * cssNumber("--carousel-swipe-threshold", 0.15);
     const next = dx < -threshold ? start + 1 : dx > threshold ? start - 1 : start;
     animateTo(next);
     // 끈 뒤에는 슬라이드 안 링크 · 버튼이 눌리지 않게 한다

@@ -9,9 +9,9 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        solid: "font-bold",
-        weak: "font-medium",
-        outline: "border font-bold",
+        solid: "font-(--badge-font-weight)",
+        weak: "font-(--badge-weak-font-weight)",
+        outline: "border font-(--badge-font-weight)",
       },
       tone: {
         neutral: "",
