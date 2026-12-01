@@ -9,9 +9,9 @@ const sections = [
   { id: "toast", title: "Toast", description: "일시 알림. 한 번에 하나, 4초 뒤 사라진다. 글자는 왼쪽, 버튼은 오른쪽 끝, 버튼은 1개까지.", Demo: D.ToastDemo },
   { id: "banner", title: "Banner", description: "화면 전체의 상태를 알리는 지속 안내. 화면 맨 위 전체 폭, 경고 · 오류는 닫을 수 없다.", Demo: D.BannerDemo },
   { id: "spinner", title: "Spinner", description: "기다림 표시. 1초가 넘을 때만 보이고, 한 번 보이면 0.4초는 유지한다.", Demo: D.SpinnerDemo },
-  { id: "result", title: "Result", description: "결과 · 상태 화면의 가운데 묶음(완료 · 비어 있음 · 실패). 아이콘 원 → 제목 → 설명 → 버튼 순서다. MVP 밖 임시 추가다.", Demo: D.ResultDemo },
-  { id: "progress-bar", title: "ProgressBar", description: "얼마나 찼는지 보여 주는 막대(목표 달성률 · 업로드). 여러 단계 흐름의 진행은 Stepper를 쓴다. 값 글자는 막대 바깥에 둔다. MVP 밖 임시 추가다.", Demo: D.ProgressBarDemo },
-  { id: "tooltip", title: "Tooltip", description: "짧은 설명 말풍선. 휴대폰은 마우스 올리기가 없어 눌러서 연다. 한 문장 안팎으로 쓴다. MVP 밖 임시 추가다.", Demo: D.TooltipDemo },
+  { id: "result", title: "Result", temp: true, description: "결과 · 상태 화면의 가운데 묶음(완료 · 비어 있음 · 실패). 아이콘 원 → 제목 → 설명 → 버튼 순서다. MVP 밖 임시 추가다.", Demo: D.ResultDemo },
+  { id: "progress-bar", title: "ProgressBar", temp: true, description: "얼마나 찼는지 보여 주는 막대(목표 달성률 · 업로드). 여러 단계 흐름의 진행은 Stepper를 쓴다. 값 글자는 막대 바깥에 둔다. MVP 밖 임시 추가다.", Demo: D.ProgressBarDemo },
+  { id: "tooltip", title: "Tooltip", temp: true, description: "짧은 설명 말풍선. 휴대폰은 마우스 올리기가 없어 눌러서 연다. 한 문장 안팎으로 쓴다. MVP 밖 임시 추가다.", Demo: D.TooltipDemo },
   { id: "skeleton", title: "Skeleton", description: "긴 로딩(목록 · 카드)의 내용 자리. 테두리 없이 흰 면 안에 둔다.", Demo: D.SkeletonDemo },
 ];
 
@@ -25,8 +25,8 @@ export default function FeedbackPage() {
       description="상태와 결과를 알려 주는 부품이다. 언제 무엇을 쓰는지는 docs/UX.md “피드백의 종류”를 따른다."
       toc={sections.map(({ id, title }) => ({ id, title }))}
     >
-      {sections.map(({ id, title, description, Demo }) => (
-        <Section key={id} id={id} title={title} description={description}>
+      {sections.map(({ id, title, description, temp, Demo }) => (
+        <Section key={id} id={id} title={title} description={description} temp={temp}>
           <Demo />
         </Section>
       ))}
