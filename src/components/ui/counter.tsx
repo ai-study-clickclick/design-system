@@ -2,11 +2,11 @@
 
 import { Minus, Plus } from "lucide-react";
 import { cn } from "./cn";
-import { IconButton } from "./icon-button";
 
 // Counter: − / + 로 수량을 하나씩 바꾸는 부품(장바구니 · 예약 인원). MVP 19개 밖 임시 추가
 // 진행 막대인 Stepper와 다르다. 이름은 3-2 비교표에서 정하기 전 임시
-// 버튼은 IconButton sm weak(32, 누르는 영역 44), 숫자는 label-lg · 고정 폭 숫자. 최솟값 · 최댓값에서는 해당 버튼을 끈다
+// 한 덩어리: 회색 바탕(bg.neutral-weak) 안에 − · 숫자 · +. 숫자 칸은 흰 면 + 그림자 s1(SegmentedControl 고른 칸과 같은 방식)
+// 높이 40, 아이콘 16, 숫자 label-md · 고정 폭 숫자. 최솟값 · 최댓값에서는 해당 버튼을 끈다
 export type CounterProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> & {
   value: number;
   onValueChange: (value: number) => void;
@@ -20,23 +20,38 @@ export type CounterProps = Omit<React.ComponentProps<"div">, "onChange" | "defau
   disabled?: boolean;
 };
 
+const buttonClass =
+  "flex h-full w-(--counter-button-width) items-center justify-center rounded-(--counter-item-rounded) text-neutral enabled:active:bg-transparent-pressed disabled:text-disabled [&_svg]:size-(--counter-icon-size)";
+
 export function Counter({ value, onValueChange, min = 0, max = Infinity, step = 1, unit, label, disabled, className, ...props }: CounterProps) {
   const set = (next: number) => onValueChange(Math.min(Math.max(next, min), max));
   return (
-    <div data-slot="counter" role="group" aria-label={label} className={cn("inline-flex items-center gap-(--counter-gap)", className)} {...props}>
-      <IconButton size="sm" variant="weak" aria-label={`${label} 줄이기`} disabled={disabled || value <= min} onClick={() => set(value - step)}>
+    <div
+      data-slot="counter"
+      role="group"
+      aria-label={label}
+      className={cn(
+        "inline-flex h-(--counter-height) items-stretch rounded-(--counter-rounded) bg-neutral-weak p-(--counter-padding)",
+        className,
+      )}
+      {...props}
+    >
+      <button type="button" aria-label={`${label} 줄이기`} disabled={disabled || value <= min} onClick={() => set(value - step)} className={buttonClass}>
         <Minus aria-hidden />
-      </IconButton>
+      </button>
       <output
         aria-live="polite"
-        className={cn("min-w-(--counter-value-min-width) text-center text-label-lg tabular-nums", disabled ? "text-disabled" : "text-neutral")}
+        className={cn(
+          "flex min-w-(--counter-value-min-width) items-center justify-center rounded-(--counter-item-rounded) px-8 text-label-md tabular-nums",
+          disabled ? "text-disabled" : "bg-layer-default text-neutral shadow-s1",
+        )}
       >
         {value}
         {unit}
       </output>
-      <IconButton size="sm" variant="weak" aria-label={`${label} 늘리기`} disabled={disabled || value >= max} onClick={() => set(value + step)}>
+      <button type="button" aria-label={`${label} 늘리기`} disabled={disabled || value >= max} onClick={() => set(value + step)} className={buttonClass}>
         <Plus aria-hidden />
-      </IconButton>
+      </button>
     </div>
   );
 }

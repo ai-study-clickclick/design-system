@@ -4,7 +4,7 @@ import { Children, useEffect, useRef, useState } from "react";
 import { cn } from "./cn";
 
 // Carousel: 옆으로 넘기는 이미지 슬라이드(배너 · 상품 사진). MVP 19개 밖 임시 추가
-// 손가락으로 넘기고 한 장씩 멈춘다(scroll-snap). 자동으로 넘기지 않는다(읽는 중에 바뀌지 않게)
+// 손가락으로 넘기고 한 장씩 멈춘다(scroll-snap). 마우스로 눌러 끌어도 넘어간다(PC 미리보기). 자동으로 넘기지 않는다(읽는 중에 바뀌지 않게)
 // indicator dots: 아래 점(지금 장은 길게) · count: 오른쪽 아래 "1 / 3" 표시. 라운드 radius.lg(카드와 같음)
 export type CarouselProps = Omit<React.ComponentProps<"div">, "children"> & {
   children: React.ReactNode;
@@ -26,12 +26,78 @@ export function Carousel({ children, indicator = "dots", label, className, ...pr
     return () => el.removeEventListener("scroll", onScroll);
   }, []);
 
-  const go = (i: number) => track.current?.scrollTo({ left: i * track.current.clientWidth, behavior: "smooth" });
+  // 한 장으로 옮기는 움직임은 직접 그린다(브라우저마다 smooth 스크롤이 snap과 섞이면 엉뚱한 장에 멈춘다). d4 · enter 곡선과 비슷하게
+  const animateTo = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const target = Math.min(Math.max(i, 0), slides.length - 1) * el.clientWidth;
+    const from = el.scrollLeft;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.style.scrollSnapType = "none";
+    const done = () => {
+      el.scrollLeft = target;
+      el.style.scrollSnapType = "";
+    };
+    if (reduce || from === target) return done();
+    const start = performance.now();
+    const duration = 250;
+    const step = (now: number) => {
+      const t = Math.min((now - start) / duration, 1);
+      el.scrollLeft = from + (target - from) * (1 - Math.pow(1 - t, 3));
+      if (t < 1) requestAnimationFrame(step);
+      else done();
+    };
+    requestAnimationFrame(step);
+  };
+  const go = animateTo;
+
+  // 마우스 끌기: 끄는 동안은 snap을 끄고 따라 움직인 뒤, 놓으면 끈 방향으로 한 장 넘기거나 제자리로 돌아간다
+  // 손가락(touch)은 브라우저 기본 스와이프를 그대로 쓴다
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !track.current) return;
+    drag.current = { x: e.clientX, left: track.current.scrollLeft, moved: false };
+    track.current.style.scrollSnapType = "none";
+    track.current.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || !track.current) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 4) d.moved = true;
+    track.current.scrollLeft = d.left - dx;
+  };
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    const el = track.current;
+    if (!d || !el) return;
+    drag.current = null;
+    const start = Math.round(d.left / el.clientWidth);
+    const dx = e.clientX - d.x;
+    const threshold = el.clientWidth * 0.15;
+    const next = dx < -threshold ? start + 1 : dx > threshold ? start - 1 : start;
+    animateTo(next);
+    // 끈 뒤에는 슬라이드 안 링크 · 버튼이 눌리지 않게 한다
+    suppressClick.current = d.moved;
+  };
 
   return (
     <div data-slot="carousel" role="region" aria-roledescription="carousel" aria-label={label} className={cn("flex flex-col gap-(--carousel-gap)", className)} {...props}>
       <div className="relative">
-        <div ref={track} className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-(--carousel-rounded) [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          ref={track}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onDragStart={(e) => e.preventDefault()}
+          onClickCapture={(e) => {
+            if (suppressClick.current) e.preventDefault();
+            suppressClick.current = false;
+          }}
+          className="flex cursor-grab snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-(--carousel-rounded) select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {slides.map((slide, i) => (
             <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} className="w-full shrink-0 snap-start">
               {slide}

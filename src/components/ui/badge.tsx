@@ -5,7 +5,7 @@ import { cn } from "./cn";
 // variant solid · weak · outline, tone 6가지. 색 규칙은 DESIGN.md "컴포넌트별 사용 규칙"의 Badge
 // 크기 하나(최소 높이 24)라 size 없음(3-2 비교표)
 const badgeVariants = cva(
-  "inline-flex min-h-(--badge-brand-min-height) max-w-full items-center rounded-xs px-8 py-4 text-label-sm whitespace-nowrap",
+  "inline-flex min-h-(--badge-brand-min-height) max-w-full items-center rounded-(--badge-rounded) px-8 py-4 text-label-sm whitespace-nowrap",
   {
     variants: {
       variant: {

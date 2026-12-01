@@ -44,7 +44,7 @@ export function Checkbox({
         checked={checked}
         aria-invalid={invalid || undefined}
         className={cn(
-          "peer flex shrink-0 items-center justify-center rounded-xs",
+          "peer flex shrink-0 items-center justify-center rounded-(--checkbox-rounded)",
           square ? (size === "md" ? "size-(--checkbox-md-size)" : "size-(--checkbox-lg-size)") : size === "md" ? "size-(--checkbox-ghost-md-box-size)" : "size-(--checkbox-lg-size)",
           square
             ? cn(
