@@ -218,6 +218,9 @@ html:root {
   /* Select plain 드롭다운 */
   --select-menu-rounded: var(--radius-md);
   --select-menu-item-rounded: var(--radius-sm);
+  /* Chip · Calendar 날짜는 완전히 둥글게. 라운드 Small에서만 radius.md로 줄인다 */
+  --chip-rounded: var(--radius-full);
+  --calendar-day-rounded: var(--radius-full);
 }
 @supports (corner-shape: superellipse(1.6)) {
   html:root {
@@ -229,6 +232,8 @@ html:root {
    radius.base만 바꾸고 단계는 위 계산을 따른다. Large는 버튼을 완전히 둥글게(radius.full) 한다 */
 html[data-radius="small"] {
   --radius-base: 10px;
+  --chip-rounded: var(--radius-md);
+  --calendar-day-rounded: var(--radius-md);
 }
 html[data-radius="large"] {
   --radius-base: 20px;
@@ -243,9 +248,15 @@ html[data-radius="large"] {
   --segmented-control-md-item-rounded: var(--radius-full);
   --segmented-control-sm-item-rounded: var(--radius-full);
   --counter-item-rounded: var(--radius-full);
+  --tooltip-rounded: var(--radius-full);
 }
 /* 완전히 둥근 부품은 보정하지 않고 원 그대로 둔다(radius.full 예외와 같음) */
-html[data-radius="large"] :is([data-slot="button"], [data-slot="badge"], [data-slot="checkbox"] *, [data-slot="segmented-control"], [data-slot="segmented-control"] *, [data-slot="counter"], [data-slot="counter"] *) {
+html[data-radius="large"] :is([data-slot="button"], [data-slot="badge"], [data-slot="checkbox"] *, [data-slot="segmented-control"], [data-slot="segmented-control"] *, [data-slot="counter"], [data-slot="counter"] *, [data-slot="tooltip"]) {
+  corner-shape: round;
+}
+
+/* Chip · Calendar 날짜는 Small이 아니면 완전히 둥글어 보정하지 않는다 */
+html:not([data-radius="small"]) :is([data-slot="chip"], [data-slot="calendar"] td button) {
   corner-shape: round;
 }
 
@@ -316,9 +327,8 @@ html[data-radius="large"] :is([data-slot="button"], [data-slot="badge"], [data-s
   /* Result: 결과 · 상태 화면 가운데 묶음. 아이콘 원 64(아이콘 32) · 아이콘과 제목 사이 20 · 제목과 설명 사이 8 · 버튼 위 24
      화면 한가운데보다 살짝 위에 두려고 아래 여백 64를 더 준다(눈이 느끼는 가운데는 실제 가운데보다 위). 비어 있음 원은 gray-600(흰 느낌표가 보이는 단계) */
   --result-screen-lift: 64px;
-  --result-neutral-circle-color: var(--palette-gray-600);
-  --result-icon-circle-size: 64px;
-  --result-icon-size: 32px;
+  --result-icon-circle-size: 56px;
+  --result-icon-size: 28px;
   --result-icon-gap: var(--space-20);
   --result-text-gap: var(--space-8);
   --result-action-gap: var(--space-24);
@@ -331,7 +341,7 @@ html[data-radius="large"] :is([data-slot="button"], [data-slot="badge"], [data-s
   /* ProgressBar: 높이 sm 4 · md 8 */
   --progress-bar-sm-height: 4px;
   --progress-bar-md-height: 8px;
-  /* Tooltip: 진한 회색 말풍선. 최대 폭 240 · 여백 위아래 8 좌우 12 · 라운드 radius.sm · 꼬리 12 × 6 */
+  /* Tooltip: 진한 회색 말풍선. 최대 폭 240 · 여백 위아래 8 좌우 12 · 라운드 radius.sm(라운드 Large는 완전히 둥글게) · 꼬리 12 × 6 */
   --tooltip-max-width: 240px;
   --tooltip-padding-y: var(--space-8);
   --tooltip-padding-x: var(--space-12);
@@ -339,7 +349,7 @@ html[data-radius="large"] :is([data-slot="button"], [data-slot="badge"], [data-s
   --tooltip-arrow-width: 12px;
   --tooltip-arrow-height: 6px;
   /* NotificationBadge: 점 8 · 숫자 높이 18(좌우 5) */
-  --notification-badge-dot-size: 8px;
+  --notification-badge-dot-size: 7px;
   --notification-badge-count-height: 18px;
   --notification-badge-count-padding-x: 5px;
 }

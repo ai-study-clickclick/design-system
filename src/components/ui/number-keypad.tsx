@@ -1,11 +1,11 @@
 "use client";
 
-import { Delete } from "lucide-react";
+import { useId } from "react";
 import { cn } from "./cn";
 
 // NumberKeypad: 화면에 그리는 숫자 자판(간편 비밀번호 · 금액 입력). MVP 19개 밖 임시 추가
 // 휴대폰 자판을 띄우지 않고 화면 아래에 고정한다. 3 × 4: 1~9 · 왼쪽 아래 extraKey(없으면 빈칸) · 0 · 지우기
-// 키 높이 56 · 숫자 title-md(extraKey가 "00"처럼 숫자면 같은 크기, "전체 삭제"처럼 글자면 label-md) · 눌림 bg.transparent-pressed · 지우기 아이콘 24. 전체 지우기가 필요하면 extraKey로 준다
+// 키 높이 56 · 숫자 title-md(extraKey가 "00"처럼 숫자면 같은 크기, "전체 삭제"처럼 글자면 label-md) · 눌림 bg.transparent-pressed · 지우기 아이콘 24(채운 모양). 지우기 · 글자 키("전체 삭제")는 숫자보다 한 단계 연한 fg.neutral-subtle. 전체 지우기가 필요하면 extraKey로 준다
 export type NumberKeypadProps = Omit<React.ComponentProps<"div">, "onChange"> & {
   onKeyPress: (digit: string) => void;
   onDelete: () => void;
@@ -13,6 +13,20 @@ export type NumberKeypadProps = Omit<React.ComponentProps<"div">, "onChange"> & 
   extraKey?: { label: string; onPress: () => void };
   disabled?: boolean;
 };
+
+// 채운 지우기 아이콘(Lucide는 선 아이콘만 있어 Delete 모양을 채워 그림). 가운데 X는 뚫어서 바탕색이 보인다
+function DeleteSolid({ className }: { className?: string }) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className}>
+      <mask id={id}>
+        <rect width="24" height="24" fill="white" />
+        <path d="m12 9.5 5 5m0-5-5 5" stroke="black" strokeWidth={2} strokeLinecap="round" />
+      </mask>
+      <path d="M10 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H10a2 2 0 0 1-1.5-.7L2.4 13.3a2 2 0 0 1 0-2.6l6.1-6A2 2 0 0 1 10 4Z" fill="currentColor" mask={`url(#${id})`} />
+    </svg>
+  );
+}
 
 const keyClass =
   "flex h-(--number-keypad-key-height) items-center justify-center rounded-md text-title-md text-neutral select-none enabled:active:bg-transparent-pressed disabled:text-disabled";
@@ -27,7 +41,7 @@ export function NumberKeypad({ onKeyPress, onDelete, extraKey, disabled, classNa
         </button>
       ))}
       {extraKey ? (
-        <button type="button" disabled={disabled} className={cn(keyClass, !/^\d+$/.test(extraKey.label) && "text-label-md")} onClick={extraKey.onPress}>
+        <button type="button" disabled={disabled} className={cn(keyClass, !/^\d+$/.test(extraKey.label) && "text-label-md text-neutral-subtle")} onClick={extraKey.onPress}>
           {extraKey.label}
         </button>
       ) : (
@@ -36,8 +50,8 @@ export function NumberKeypad({ onKeyPress, onDelete, extraKey, disabled, classNa
       <button type="button" disabled={disabled} className={keyClass} onClick={() => onKeyPress("0")}>
         0
       </button>
-      <button type="button" disabled={disabled} aria-label="지우기" className={keyClass} onClick={onDelete}>
-        <Delete aria-hidden className="size-(--number-keypad-icon-size)" />
+      <button type="button" disabled={disabled} aria-label="지우기" className={cn(keyClass, "text-neutral-subtle")} onClick={onDelete}>
+        <DeleteSolid className="size-(--number-keypad-icon-size)" />
       </button>
     </div>
   );

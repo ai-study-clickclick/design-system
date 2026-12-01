@@ -402,7 +402,7 @@ export function NumberKeypadDemo() {
         />
       </Phone>
       <Phone label='금액 입력 · extraKey "00"' screen>
-        <div className="flex flex-1 flex-col justify-center gap-8 px-16">
+        <div className="flex flex-1 flex-col justify-center gap-8 px-20">
           <p className="text-body-md text-neutral-subtle">얼마를 보낼까요?</p>
           <p className={amount ? "text-title-lg text-neutral" : "text-title-lg text-placeholder"}>{amount ? `${Number(amount).toLocaleString()}원` : "0원"}</p>
         </div>
