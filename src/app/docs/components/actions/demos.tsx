@@ -176,7 +176,7 @@ export function TextButtonDemo() {
         </Phone>
         <Phone label="입력칸 아래 · 안내 문구와 양끝 정렬 · 다시 받기(brand)">
           <div className="flex flex-col gap-8">
-            <Input label="인증번호" placeholder="6자리" inputMode="numeric" />
+            <Input label="인증번호" placeholder="123456" inputMode="numeric" />
             <div className="flex items-center justify-between">
               <p className="text-body-sm text-neutral-subtle">3:00 안에 넣어 주세요</p>
               <TextButton tone="brand">인증번호 다시 받기</TextButton>

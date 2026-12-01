@@ -140,7 +140,7 @@ export function StepperDemo() {
           <p className="text-title-lg whitespace-pre-line">
             {["계좌를 만들려면\n이름을 알려 주세요", "본인 확인을 위해\n생년월일을 알려 주세요", "마지막으로\n휴대폰 번호를 알려 주세요", "앱에서 쓸\n비밀번호를 정해 주세요"][step - 1]}
           </p>
-          <Input aria-label="입력" placeholder={["이름", "생년월일 6자리", "휴대폰 번호", "비밀번호 6자리"][step - 1]} />
+          <Input aria-label="입력" placeholder={["김딸깍", "950101", "010-1234-5678", "••••••"][step - 1]} />
         </div>
         <div className="px-16 pt-component-default pb-16">
           <Button className="w-full" onClick={() => setStep((v) => (v === 4 ? 1 : v + 1))}>

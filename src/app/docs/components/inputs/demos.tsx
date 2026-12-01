@@ -30,7 +30,7 @@ export function InputStates() {
   return (
     <Grid>
       <Phone label="기본 · 도움말">
-        <Input label="받는 분 이름" placeholder="이름을 입력해 주세요" description="계좌 예금주 이름과 같아야 해요" />
+        <Input label="받는 분 이름" placeholder="김딸깍" description="계좌 예금주 이름과 같아야 해요" />
       </Phone>
       <Phone label="입력됨">
         <Input label="받는 분 이름" defaultValue="김딸깍" />
@@ -74,7 +74,7 @@ export function TextareaDemo() {
       <Phone label="autoSize=true(기본) · maxLength">
         <Textarea
           label="문의 내용"
-          placeholder="궁금한 점을 적어 주세요"
+          placeholder="이체 한도는 어떻게 늘리나요?"
           maxLength={300}
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -82,7 +82,7 @@ export function TextareaDemo() {
         />
       </Phone>
       <Phone label="autoSize=false · 2줄 고정">
-        <Textarea label="송금 메모" placeholder="받는 분에게 보일 메모" autoSize={false} />
+        <Textarea label="송금 메모" placeholder="점심값 고마워" autoSize={false} />
       </Phone>
       <Phone label="invalid">
         <Textarea label="해지 사유" invalid errorMessage="사유를 10자 이상 적어 주세요" defaultValue="그냥요" />
