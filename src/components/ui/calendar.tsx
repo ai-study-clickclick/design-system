@@ -42,6 +42,7 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         selected: "*:bg-brand-solid *:text-on-brand-solid *:text-label-base",
         // 기간 띠는 날짜 원(40)과 같은 높이로, 첫날은 원 가운데부터 오른쪽만 · 마지막 날은 왼쪽만 칠한다
         range_start: cn(band, "ds-range-start before:right-0 before:left-1/2"),
+        // 사이 날짜에도 달력 라이브러리가 "고른 날"(주황 원) 스타일을 붙여서, 강제 적용(!)으로 지우고 띠 안 글자로 보이게 한다
         range_middle: cn(band, "before:inset-x-0 *:bg-transparent! *:text-brand-contrast! *:text-body-lg! *:font-medium!"),
         // 하루만 고른 기간(첫날 = 마지막 날)은 띠 없이 원만 둔다
         range_end: cn(band, "before:right-1/2 before:left-0 [&.ds-range-start]:before:hidden"),

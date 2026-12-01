@@ -68,6 +68,7 @@ export function BottomSheet({
             )}
           </div>
           <div className={cn("min-h-0 flex-1 overflow-y-auto px-(--bottom-sheet-padding) pt-16", footer ? "pb-16" : "pb-(--bottom-sheet-content-bottom)")}>{children}</div>
+          {/* 화면에서 넣은 버튼에 어떤 폭이 있어도 5:5로 맞추려고 강제 적용(!)을 쓴다 */}
           {footer && <div className="flex gap-8 px-(--bottom-sheet-padding) pb-(--bottom-sheet-footer-bottom) *:flex-1!">{footer}</div>}
         </Drawer.Content>
       </Drawer.Portal>
