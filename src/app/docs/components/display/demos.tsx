@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, Bell, ChevronRight, CreditCard, PiggyBank, Wallet } from "lucide-react";
+import { ArrowLeftRight, Bell, ChevronRight, CreditCard, House, PiggyBank, Wallet } from "lucide-react";
 import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
@@ -9,7 +9,10 @@ import { Divider } from "@/components/ui/divider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardHeading, CardImageSlot, CardTitle } from "@/components/ui/card";
+import { IconButton } from "@/components/ui/icon-button";
+import { InfoList, InfoRow } from "@/components/ui/info-row";
 import { ListItem } from "@/components/ui/list-item";
+import { NotificationBadge } from "@/components/ui/notification-badge";
 import { Board, Example, Grid, Part, Phone, fakeLogos } from "../gallery";
 
 // 견본 이미지 대신 쓰는 회색 면(실제 이미지 자리). 라운드는 CardImageSlot이 정한다
@@ -302,5 +305,68 @@ export function CarouselDemo() {
         </Carousel>
       </Phone>
     </Grid>
+  );
+}
+
+export function InfoRowDemo() {
+  return (
+    <Grid>
+      <Phone label="거래 상세 · 라벨 - 값">
+        <InfoList>
+          <InfoRow label="받는 분" value="김딸깍" />
+          <InfoRow label="받는 계좌" value="국민은행 123-456-789012" />
+          <InfoRow label="보낸 날짜" value="2026년 12월 1일 오후 2:14" />
+          <InfoRow label="메모" value="점심값 고마워" />
+        </InfoList>
+      </Phone>
+      <Phone label="결제 확인 · 합계는 emphasis + 구분선">
+        <InfoList>
+          <InfoRow label="상품 금액" value="32,000원" />
+          <InfoRow label="배송비" value="3,000원" />
+          <InfoRow label="할인" value="-5,000원" />
+          <Divider />
+          <InfoRow label="결제 금액" value="30,000원" emphasis />
+        </InfoList>
+      </Phone>
+    </Grid>
+  );
+}
+
+export function NotificationBadgeDemo() {
+  return (
+    <Board column>
+      <Part title="점 · 숫자">
+        <Example label="점(count 없음)">
+          <NotificationBadge label="새 소식" />
+        </Example>
+        <Example label="count=3">
+          <NotificationBadge count={3} label="새 알림 3개" />
+        </Example>
+        <Example label="count=120 · 99+">
+          <NotificationBadge count={120} label="새 알림 120개" />
+        </Example>
+      </Part>
+      <Part title="아이콘 위에 겹치기(children)">
+        <Example label="알림 아이콘 · 숫자">
+          <NotificationBadge count={3} label="새 알림 3개">
+            <IconButton aria-label="알림">
+              <Bell aria-hidden />
+            </IconButton>
+          </NotificationBadge>
+        </Example>
+        <Example label="탭 아이콘 · 점">
+          <NotificationBadge label="새 소식">
+            <House aria-hidden className="size-24 text-neutral" />
+          </NotificationBadge>
+        </Example>
+        <Example label="count=0 · 숨김">
+          <NotificationBadge count={0}>
+            <IconButton aria-label="알림">
+              <Bell aria-hidden />
+            </IconButton>
+          </NotificationBadge>
+        </Example>
+      </Part>
+    </Board>
   );
 }

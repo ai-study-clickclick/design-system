@@ -5,12 +5,16 @@ import { addDays } from "date-fns";
 import type { DateRange } from "react-day-picker";
 import { Search } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
+import { Agreement, requiredChecked, type AgreementItem } from "@/components/ui/agreement";
+import { Button } from "@/components/ui/button";
 import { Checkbox, CheckboxGroup } from "@/components/ui/checkbox";
 import { Divider } from "@/components/ui/divider";
 import { Chip, ChipGroup, ChipGroupItem } from "@/components/ui/chip";
 import { Counter } from "@/components/ui/counter";
 import { DateInput } from "@/components/ui/date-input";
 import { Input } from "@/components/ui/input";
+import { InputOTP } from "@/components/ui/input-otp";
+import { NumberKeypad } from "@/components/ui/number-keypad";
 import { ListItem } from "@/components/ui/list-item";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio";
 import { Select } from "@/components/ui/select";
@@ -370,6 +374,91 @@ export function CounterDemo() {
         <div className="py-8">
           <ListItem title="어른" description="만 13세 이상" suffix={<Counter label="어른" unit="명" value={people} onValueChange={setPeople} min={1} max={8} />} />
           <ListItem title="어린이" description="만 2세 ~ 12세" suffix={<Counter label="어린이" unit="명" value={count - 1} onValueChange={(v) => setCount(v + 1)} min={0} max={8} />} />
+        </div>
+      </Phone>
+    </Grid>
+  );
+}
+
+export function InputOTPDemo() {
+  const [code, setCode] = useState("");
+  const [wrong, setWrong] = useState("1234");
+  const [pin, setPin] = useState("12");
+  return (
+    <Grid>
+      <Phone label='variant="box"(기본) · 인증번호 6자리'>
+        <InputOTP label="인증번호" value={code} onValueChange={setCode} description="문자로 받은 6자리를 넣어 주세요" />
+      </Phone>
+      <Phone label="invalid · 오류 문구">
+        <InputOTP label="인증번호" length={4} value={wrong} onValueChange={setWrong} invalid errorMessage="인증번호가 맞지 않아요" />
+      </Phone>
+      <Phone label='variant="dot" · 간편 비밀번호(숫자 가림)'>
+        <InputOTP aria-label="간편 비밀번호" variant="dot" value={pin} onValueChange={setPin} />
+      </Phone>
+      <Phone label="disabled">
+        <InputOTP label="인증번호" length={4} value="" onValueChange={() => {}} disabled />
+      </Phone>
+    </Grid>
+  );
+}
+
+export function NumberKeypadDemo() {
+  const [pin, setPin] = useState("");
+  const [amount, setAmount] = useState("");
+  return (
+    <Grid>
+      <Phone label="간편 비밀번호 · InputOTP dot + 자판(전체 삭제)" screen>
+        <div className="flex flex-1 flex-col items-center justify-center gap-24 px-16">
+          <p className="text-title-md text-neutral">비밀번호를 눌러 주세요</p>
+          <InputOTP variant="dot" value={pin} onValueChange={setPin} onComplete={() => setTimeout(() => setPin(""), 400)} />
+        </div>
+        <NumberKeypad
+          className="pb-16"
+          onKeyPress={(d) => setPin((v) => (v.length < 6 ? v + d : v))}
+          onDelete={() => setPin((v) => v.slice(0, -1))}
+          extraKey={{ label: "전체 삭제", onPress: () => setPin("") }}
+        />
+      </Phone>
+      <Phone label='금액 입력 · extraKey "00"' screen>
+        <div className="flex flex-1 flex-col justify-center gap-8 px-16">
+          <p className="text-body-md text-neutral-subtle">얼마를 보낼까요?</p>
+          <p className={amount ? "text-title-lg text-neutral" : "text-title-lg text-placeholder"}>{amount ? `${Number(amount).toLocaleString()}원` : "0원"}</p>
+        </div>
+        <NumberKeypad
+          onKeyPress={(d) => setAmount((v) => (v === "" && d === "0" ? v : (v + d).slice(0, 10)))}
+          onDelete={() => setAmount((v) => v.slice(0, -1))}
+          extraKey={{ label: "00", onPress: () => setAmount((v) => (v ? (v + "00").slice(0, 10) : v)) }}
+        />
+        <div className="px-16 pt-component-default pb-16">
+          <Button className="w-full" disabled={!amount}>
+            다음
+          </Button>
+        </div>
+      </Phone>
+    </Grid>
+  );
+}
+
+const agreementItems: AgreementItem[] = [
+  { id: "terms", label: "서비스 이용약관", required: true, onView: () => {} },
+  { id: "privacy", label: "개인정보 수집 · 이용", required: true, onView: () => {} },
+  { id: "age", label: "만 14세 이상이에요", required: true },
+  { id: "marketing", label: "혜택 알림 받기", onView: () => {} },
+];
+
+export function AgreementDemo() {
+  const [value, setValue] = useState<string[]>(["terms"]);
+  return (
+    <Grid>
+      <Phone label="필수 · 선택 · 보기 화살표 · 필수를 다 골라야 다음" screen>
+        <div className="flex flex-1 flex-col gap-24 px-16 pt-nav-to-large-title">
+          <p className="text-title-lg whitespace-pre-line">{"서비스 이용을 위해\n약관에 동의해 주세요"}</p>
+          <Agreement items={agreementItems} value={value} onValueChange={setValue} />
+        </div>
+        <div className="px-16 pt-component-default pb-16">
+          <Button className="w-full" disabled={!requiredChecked(agreementItems, value)}>
+            동의하고 계속하기
+          </Button>
         </div>
       </Phone>
     </Grid>

@@ -1,0 +1,44 @@
+"use client";
+
+import { Delete } from "lucide-react";
+import { cn } from "./cn";
+
+// NumberKeypad: 화면에 그리는 숫자 자판(간편 비밀번호 · 금액 입력). MVP 19개 밖 임시 추가
+// 휴대폰 자판을 띄우지 않고 화면 아래에 고정한다. 3 × 4: 1~9 · 왼쪽 아래 extraKey(없으면 빈칸) · 0 · 지우기
+// 키 높이 56 · 숫자 title-md · 눌림 bg.transparent-pressed · 지우기 아이콘 24. 전체 지우기가 필요하면 extraKey로 준다
+export type NumberKeypadProps = Omit<React.ComponentProps<"div">, "onChange"> & {
+  onKeyPress: (digit: string) => void;
+  onDelete: () => void;
+  /** 왼쪽 아래 키(예: 금액 입력의 "00", 비밀번호의 "전체 삭제") */
+  extraKey?: { label: string; onPress: () => void };
+  disabled?: boolean;
+};
+
+const keyClass =
+  "flex h-(--number-keypad-key-height) items-center justify-center rounded-md text-title-md text-neutral select-none enabled:active:bg-transparent-pressed disabled:text-disabled";
+
+export function NumberKeypad({ onKeyPress, onDelete, extraKey, disabled, className, ...props }: NumberKeypadProps) {
+  const digits = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+  return (
+    <div data-slot="number-keypad" role="group" aria-label="숫자 자판" className={cn("grid grid-cols-3 bg-layer-default", className)} {...props}>
+      {digits.map((d) => (
+        <button key={d} type="button" disabled={disabled} className={keyClass} onClick={() => onKeyPress(d)}>
+          {d}
+        </button>
+      ))}
+      {extraKey ? (
+        <button type="button" disabled={disabled} className={cn(keyClass, "text-label-md")} onClick={extraKey.onPress}>
+          {extraKey.label}
+        </button>
+      ) : (
+        <span aria-hidden />
+      )}
+      <button type="button" disabled={disabled} className={keyClass} onClick={() => onKeyPress("0")}>
+        0
+      </button>
+      <button type="button" disabled={disabled} aria-label="지우기" className={keyClass} onClick={onDelete}>
+        <Delete aria-hidden className="size-(--number-keypad-icon-size)" />
+      </button>
+    </div>
+  );
+}
