@@ -25,7 +25,7 @@ export function Switch({ id, label, size = "md", disabled, className, ...props }
   return (
     <div
       data-slot="switch"
-      className={cn("inline-flex items-center", s.gap, s.min, className)}
+      className={cn("inline-flex items-center align-top", s.gap, s.min, className)}
     >
       <SwitchPrimitive.Root
         id={inputId}

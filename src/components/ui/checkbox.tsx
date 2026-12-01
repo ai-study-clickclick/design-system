@@ -11,6 +11,7 @@ import { cn } from "./cn";
 // 미선택 테두리 · Ghost 꺼짐 체크는 stroke.unselected · fg.unselected(임시, temp-tokens.css)
 // 묶음(전체 동의 + 하위 항목)은 부모 square, 자식 ghost로 둔다
 // 라벨까지 누르는 영역이다(DESIGN.md "Checkbox · Radio · Switch")
+// 글자 줄 기준선(baseline)에 맞추지 않고 위에 붙인다(align-top). 체크 표시가 생기고 사라질 때 줄 높이가 1px씩 바뀌어 아래가 움찔하는 것을 막는다
 export type CheckboxProps = Omit<React.ComponentProps<typeof CheckboxPrimitive.Root>, "asChild"> & {
   label?: React.ReactNode;
   size?: "md" | "lg";
@@ -36,7 +37,7 @@ export function Checkbox({
   return (
     <div
       data-slot="checkbox"
-      className={cn("inline-flex items-center", square ? (size === "md" ? "gap-(--checkbox-md-gap)" : "gap-(--checkbox-lg-gap)") : "gap-(--checkbox-ghost-gap)", size === "md" ? "min-h-(--checkbox-md-min-height)" : "min-h-(--checkbox-lg-min-height)", className)}
+      className={cn("inline-flex items-center align-top", square ? (size === "md" ? "gap-(--checkbox-md-gap)" : "gap-(--checkbox-lg-gap)") : "gap-(--checkbox-ghost-gap)", size === "md" ? "min-h-(--checkbox-md-min-height)" : "min-h-(--checkbox-lg-min-height)", className)}
     >
       <CheckboxPrimitive.Root
         id={inputId}
