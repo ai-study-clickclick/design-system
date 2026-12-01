@@ -36,8 +36,8 @@
 
   /* Select plain: 테두리 없는 작은 선택 높이 32 (임시) */
   --select-plain-height: 32px;
-  /* Select plain 드롭다운: 최소 폭 160 · 줄 높이 40 · 체크 아이콘 16 */
-  --select-menu-min-width: 160px;
+  /* Select plain 드롭다운: 최소 폭 120(긴 항목이 있으면 내용만큼 늘어남) · 줄 높이 40 · 체크 아이콘 16 */
+  --select-menu-min-width: 120px;
   --select-menu-item-height: 40px;
   --select-menu-icon-size: 16px;
 
@@ -337,6 +337,8 @@ html:not([data-radius="small"]) :is([data-slot="chip"], [data-slot="calendar"] t
   /* NumberKeypad: 키 높이 56 · 지우기 아이콘 24 / 견본 화면의 비밀번호 점 12 · 점 사이 16 */
   --number-keypad-key-height: 56px;
   --number-keypad-icon-size: 24px;
+  /* 지우기 아이콘은 숫자보다 두 단계 연한 회색(BottomNavigation 미선택 아이콘과 같은 gray-500) */
+  --number-keypad-delete-icon-color: var(--palette-gray-500);
   /* ProgressBar: 높이 sm 4 · md 8 */
   --progress-bar-sm-height: 4px;
   --progress-bar-md-height: 8px;
