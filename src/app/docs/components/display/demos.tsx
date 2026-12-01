@@ -137,7 +137,7 @@ export function ListItemDemo() {
         </Example>
         <Example label="disabled" grow>
           <div className="w-[343px] rounded-md border border-neutral-weak">
-            <ListItem title="해외 송금" description="지금은 쓸 수 없어요" withArrow disabled />
+            <ListItem title="해외 송금" description="점검 중이에요. 오후 6시부터 쓸 수 있어요" withArrow disabled />
           </div>
         </Example>
       </Part>
@@ -223,7 +223,7 @@ export function DividerDemo() {
         </div>
       </Phone>
       <Phone label='orientation="vertical" · 글자 사이 세로 줄'>
-        <div className="flex items-center gap-8 text-body-sm text-neutral-subtle">
+        <div className="flex items-center gap-8 text-caption text-neutral-subtle">
           <span>국민은행</span>
           <Divider orientation="vertical" />
           <span>1234-56-789012</span>
@@ -232,7 +232,7 @@ export function DividerDemo() {
         </div>
       </Phone>
       <Phone label='variant="dot" · 글자 사이 점(bullet)'>
-        <div className="flex items-center gap-6 text-body-sm text-neutral-subtle">
+        <div className="flex items-center gap-6 text-caption text-neutral-subtle">
           <span>오늘 오전 8:42</span>
           <Divider variant="dot" />
           <span>체크카드</span>
@@ -315,7 +315,7 @@ export function InfoRowDemo() {
         <InfoList>
           <InfoRow label="받는 분" value="김딸깍" />
           <InfoRow label="받는 계좌" value="국민은행 123-456-789012" />
-          <InfoRow label="보낸 날짜" value="2026년 12월 1일 오후 2:14" />
+          <InfoRow label="보낸 날짜" value="12월 1일 오후 2:14" />
           <InfoRow label="메모" value="점심값 고마워" />
         </InfoList>
       </Phone>

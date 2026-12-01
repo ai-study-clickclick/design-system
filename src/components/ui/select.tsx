@@ -40,7 +40,7 @@ export function Select({
   value,
   defaultValue,
   onValueChange,
-  placeholder = "선택해 주세요",
+  placeholder,
   sheetTitle,
   variant = "box",
   className,

@@ -49,7 +49,6 @@ export function Carousel({ children, indicator = "dots", label, className, ...pr
     };
     requestAnimationFrame(step);
   };
-  const go = animateTo;
 
   // 마우스 끌기: 끄는 동안은 snap을 끄고 따라 움직인 뒤, 놓으면 끈 방향으로 한 장 넘기거나 제자리로 돌아간다
   // 손가락(touch)은 브라우저 기본 스와이프를 그대로 쓴다
@@ -92,6 +91,14 @@ export function Carousel({ children, indicator = "dots", label, className, ...pr
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onDragStart={(e) => e.preventDefault()}
+          // 키보드: 슬라이드 묶음에 머문 채 왼쪽 · 오른쪽 화살표로 넘긴다(점은 누르지 않는 표시라서)
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") animateTo(index + 1);
+            else if (e.key === "ArrowLeft") animateTo(index - 1);
+            else return;
+            e.preventDefault();
+          }}
           onClickCapture={(e) => {
             if (suppressClick.current) e.preventDefault();
             suppressClick.current = false;
@@ -111,16 +118,13 @@ export function Carousel({ children, indicator = "dots", label, className, ...pr
         )}
       </div>
       {indicator === "dots" && (
-        <div className="flex justify-center gap-(--carousel-dot-gap)">
+        // 점은 지금 몇 번째인지 보여 주는 표시만 한다(누르는 영역 24 × 24를 만들 수 없는 크기라 버튼으로 두지 않음). 넘기기는 밀기 · 끌기 · 화살표 키
+        <div aria-hidden className="flex justify-center gap-(--carousel-dot-gap)">
           {slides.map((_, i) => (
-            <button
+            <span
               key={i}
-              type="button"
-              aria-label={`${i + 1}번째 보기`}
-              aria-current={i === index ? "true" : undefined}
-              onClick={() => go(i)}
               className={cn(
-                "h-(--carousel-dot-size) rounded-full transition-[width,background-color] duration-(--duration-d3)",
+                "h-(--carousel-dot-size) shrink-0 rounded-full transition-[width,background-color] duration-(--duration-d3)",
                 i === index ? "w-(--carousel-dot-active-width) bg-neutral-solid" : "w-(--carousel-dot-size) bg-(--carousel-dot-color)",
               )}
             />

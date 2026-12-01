@@ -58,13 +58,13 @@ export function DateInputDemo() {
   return (
     <Grid>
       <Phone label="기본 · 누르면 바텀시트 캘린더">
-        <DateInput label="이체 예약일" description="오늘 이후 날짜만 고를 수 있어요" disabledDates={{ before: new Date() }} />
+        <DateInput label="이체 예약일" placeholder="2026.12.31" description="오늘 이후 날짜만 고를 수 있어요" disabledDates={{ before: new Date() }} />
       </Phone>
       <Phone label="입력됨">
         <DateInput label="생년월일" defaultValue={new Date(1995, 4, 12)} />
       </Phone>
       <Phone label="invalid">
-        <DateInput label="만기일" invalid errorMessage="만기일을 골라 주세요" />
+        <DateInput label="만기일" placeholder="2027.06.30" invalid errorMessage="만기일을 골라 주세요" />
       </Phone>
     </Grid>
   );
@@ -99,7 +99,7 @@ export function SelectDemo() {
     <Board column>
       <Part>
         <Phone label="variant=box · 기본">
-          <Select label="은행" options={banks} placeholder="은행을 골라 주세요" />
+          <Select label="은행" options={banks} placeholder="국민은행" />
         </Phone>
         <Phone label="variant=box · 선택됨">
           <Select label="은행" options={banks} defaultValue="shinhan" />
@@ -241,7 +241,7 @@ export function RadioDemo() {
             <RadioGroupItem value="account" label="연결 계좌 · 국민은행 1234" />
             <RadioGroupItem value="card" label="신용카드 · 딸깍카드" />
             <RadioGroupItem value="point" label="딸깍 포인트 · 12,300P" />
-            <RadioGroupItem value="phone" label="휴대폰 결제(지금 쓸 수 없어요)" disabled />
+            <RadioGroupItem value="phone" label="휴대폰 결제 · 점검 중이라 다른 수단을 골라 주세요" disabled />
           </RadioGroup>
         </Phone>
       </Part>
@@ -424,7 +424,7 @@ export function NumberKeypadDemo() {
 const agreementItems: AgreementItem[] = [
   { id: "terms", label: "서비스 이용약관", required: true, onView: () => {} },
   { id: "privacy", label: "개인정보 수집 · 이용", required: true, onView: () => {} },
-  { id: "age", label: "만 14세 이상이에요", required: true },
+  { id: "age", label: "만 14세 이상입니다", required: true },
   { id: "marketing", label: "혜택 알림 받기", onView: () => {} },
 ];
 
@@ -434,7 +434,7 @@ export function AgreementDemo() {
     <Grid>
       <Phone label="필수 · 선택 · 보기 화살표 · 필수를 다 골라야 다음" screen>
         <div className="flex flex-1 flex-col gap-24 px-16 pt-nav-to-large-title">
-          <p className="text-title-lg whitespace-pre-line">{"서비스 이용을 위해\n약관에 동의해 주세요"}</p>
+          <p className="text-title-lg whitespace-pre-line">{"서비스를 이용하려면\n약관에 동의해야 합니다"}</p>
           <Agreement items={agreementItems} value={value} onValueChange={setValue} />
         </div>
         <div className="px-16 pt-component-default pb-16">

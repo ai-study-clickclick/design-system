@@ -216,10 +216,10 @@ export function BannerDemo() {
         <Banner tone="positive" title="연결 완료" description="국민은행 계좌가 연결됐어요" />
       </Phone>
       <Phone label='tone="warning" · 닫기 없음'>
-        <Banner tone="warning" description="비밀번호를 바꾼 지 6개월이 지났어요" />
+        <Banner tone="warning" description="비밀번호를 바꾼 지 6개월이 지났어요. 설정에서 새 비밀번호로 바꿔 주세요." />
       </Phone>
       <Phone label='tone="critical" · 제목 있음 · 닫기 없음'>
-        <Banner tone="critical" title="자동이체 실패" description="잔액이 부족해 적금이 빠져나가지 못했어요" />
+        <Banner tone="critical" title="자동이체 실패" description="잔액이 부족해 적금이 빠져나가지 못했어요. 오늘 밤 12시까지 채우면 다시 빠져나가요." />
       </Phone>
       <Phone label='tone="neutral" · dismissible'>
         <Banner tone="neutral" description="새로운 송금 화면을 써 보세요" dismissible />
@@ -327,7 +327,7 @@ export function ProgressBarDemo() {
           <div className="flex flex-col gap-8">
             <div className="flex items-baseline justify-between">
               <span className="text-label-base text-neutral">여행 자금</span>
-              <span className="text-body-sm text-neutral-subtle">
+              <span className="text-caption text-neutral-subtle">
                 <span className="text-label-base text-brand">1,200,000원</span> / 2,000,000원
               </span>
             </div>

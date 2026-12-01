@@ -55,12 +55,12 @@ export function Field({
             <p
               id={messageId}
               role={invalid && errorMessage ? "alert" : undefined}
-              className={cn("min-w-0 flex-1 text-body-sm", invalid && errorMessage ? "text-critical" : "text-neutral-subtle")}
+              className={cn("min-w-0 flex-1 text-body-sm", invalid && errorMessage ? "text-critical" : "text-neutral-muted")}
             >
               {message}
             </p>
           )}
-          {trailing && <span className="ml-auto shrink-0 text-body-sm text-neutral-subtle">{trailing}</span>}
+          {trailing && <span className="ml-auto shrink-0 text-body-sm text-neutral-muted">{trailing}</span>}
         </div>
       )}
     </div>

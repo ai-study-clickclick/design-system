@@ -158,10 +158,10 @@ export function TextButtonDemo() {
       </Part>
       <Part title='tone="brand" · 강조'>
         <Example label="size=md">
-          <TextButton tone="brand">인증번호 다시 받기</TextButton>
+          <TextButton tone="brand">다시 받기</TextButton>
         </Example>
         <Example label="disabled">
-          <TextButton tone="brand" disabled>인증번호 다시 받기</TextButton>
+          <TextButton tone="brand" disabled>다시 받기</TextButton>
         </Example>
       </Part>
       <Part title="실제 화면">
@@ -178,8 +178,8 @@ export function TextButtonDemo() {
           <div className="flex flex-col gap-8">
             <Input label="인증번호" placeholder="123456" inputMode="numeric" />
             <div className="flex items-center justify-between">
-              <p className="text-body-sm text-neutral-subtle">3:00 안에 넣어 주세요</p>
-              <TextButton tone="brand">인증번호 다시 받기</TextButton>
+              <p className="text-caption text-neutral-subtle">3:00 안에 넣어 주세요</p>
+              <TextButton tone="brand">다시 받기</TextButton>
             </div>
           </div>
         </Phone>

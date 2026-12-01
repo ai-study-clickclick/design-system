@@ -56,7 +56,7 @@ export function BottomSheet({
             <div className="min-w-0 flex-1">
               <Drawer.Title className="text-title-md">{title}</Drawer.Title>
               {description ? (
-                <Drawer.Description className="mt-6 text-body-md text-neutral-subtle">{description}</Drawer.Description>
+                <Drawer.Description className="mt-6 text-body-md text-neutral-muted">{description}</Drawer.Description>
               ) : (
                 <Drawer.Description className="sr-only">{title}</Drawer.Description>
               )}

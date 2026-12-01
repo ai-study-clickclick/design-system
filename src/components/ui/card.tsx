@@ -33,7 +33,7 @@ export function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
 }
 
 export function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="card-description" className={cn("text-body-md text-neutral-subtle", className)} {...props} />;
+  return <p data-slot="card-description" className={cn("text-body-md text-neutral-muted", className)} {...props} />;
 }
 
 /** 제목 오른쪽 보조 행동(아이콘 버튼 등) */

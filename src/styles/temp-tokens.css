@@ -153,8 +153,7 @@
   --bottom-sheet-min-height: 240px;
   /* 카드 안 이미지: 바깥 − 여백이 0 이하라 최소값 radius.sm 8(임시 기준, DESIGN.md "Shapes"는 0) */
   --card-image-rounded: var(--radius-sm);
-  /* Counter(수량 조절, 임시): 버튼과 숫자 사이 12, 숫자 칸 최소 폭 32(두 자리 + 단위가 흔들리지 않게) */
-  /* Counter: 회색 바탕 한 덩어리 안에 − · 숫자 · +. 숫자 칸은 흰 면(SegmentedControl 고른 칸과 같은 방식) */
+  /* Counter(수량 조절, 임시): 회색 바탕 한 덩어리 안에 − · 흰 숫자 칸(그림자 없음) · +. 높이 40 · 안쪽 여백 4 · 버튼 폭 36 · 숫자 칸 최소 폭 48 · 아이콘 16 */
   --counter-height: 40px;
   --counter-padding: var(--space-4);
   --counter-button-width: 36px;
@@ -322,10 +321,10 @@ html:not([data-radius="small"]) :is([data-slot="chip"], [data-slot="calendar"] t
   [data-slot="toast"], [data-slot="modal"], [data-slot="accordion-content"], [data-slot="modal-overlay"], [data-vaul-overlay], [data-vaul-drawer] { animation: none !important; }
 }
 
-/* ── 리뷰 추천으로 더한 임시 컴포넌트 8개(토스 TDS · 당근 SEED 목록 비교). DESIGN.md · 3-2 비교표에 들어가면 옮긴다 ── */
+/* ── 리뷰 추천으로 더한 임시 컴포넌트 7개(토스 TDS · 당근 SEED 목록 비교). DESIGN.md · 3-2 비교표에 들어가면 옮긴다 ── */
 :root {
-  /* Result: 결과 · 상태 화면 가운데 묶음. 아이콘 원 64(아이콘 32) · 아이콘과 제목 사이 20 · 제목과 설명 사이 8 · 버튼 위 24
-     화면 한가운데보다 살짝 위에 두려고 아래 여백 64를 더 준다(눈이 느끼는 가운데는 실제 가운데보다 위). 비어 있음 원은 gray-600(흰 느낌표가 보이는 단계) */
+  /* Result: 결과 · 상태 화면 가운데 묶음. 연한 색 원 56(진한 표시 28) · 아이콘과 제목 사이 20 · 제목과 설명 사이 8 · 버튼 위 24
+     화면 한가운데보다 살짝 위에 두려고 아래 여백 64를 더 준다(눈이 느끼는 가운데는 실제 가운데보다 위). 원은 bg.*-weak, 표시는 fg.brand · fg.critical · fg.neutral-subtle */
   --result-screen-lift: 64px;
   --result-icon-circle-size: 56px;
   --result-icon-size: 28px;
@@ -348,7 +347,7 @@ html:not([data-radius="small"]) :is([data-slot="chip"], [data-slot="calendar"] t
   --tooltip-rounded: var(--radius-sm);
   --tooltip-arrow-width: 12px;
   --tooltip-arrow-height: 6px;
-  /* NotificationBadge: 점 8 · 숫자 높이 18(좌우 5) */
+  /* NotificationBadge: 점 7 · 숫자 높이 18(좌우 5) */
   --notification-badge-dot-size: 7px;
   --notification-badge-count-height: 18px;
   --notification-badge-count-padding-x: 5px;

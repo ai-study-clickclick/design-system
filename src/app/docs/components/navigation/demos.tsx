@@ -128,23 +128,51 @@ export function SegmentedControlDemo() {
   );
 }
 
+const stepFields = [
+  { title: "계좌를 만들려면\n이름을 알려 주세요", label: "이름", placeholder: "김딸깍" },
+  { title: "본인 확인을 위해\n생년월일을 알려 주세요", label: "생년월일 6자리", placeholder: "950101" },
+  { title: "마지막으로\n휴대폰 번호를 알려 주세요", label: "휴대폰 번호", placeholder: "010-1234-5678" },
+  { title: "앱에서 쓸\n비밀번호를 정해 주세요", label: "비밀번호 6자리", placeholder: "••••••" },
+];
+
 export function StepperDemo() {
   const [step, setStep] = useState(1);
+  const [values, setValues] = useState(["", "", "", ""]);
+  const field = stepFields[step - 1];
+  const value = values[step - 1];
   return (
     <Grid>
-      <Phone label="실제 화면(375 × 812) · TopBar 바로 아래 · 다음을 누르면 늘어남" screen>
+      <Phone label="실제 화면(375 × 812) · TopBar 바로 아래 · 입력하고 다음을 누르면 늘어남" screen>
         <TopBar title="계좌 개설" left={<TopBarBackButton onClick={() => setStep((v) => Math.max(1, v - 1))} />} />
         <Stepper value={step} total={4} />
-        {/* 큰 제목 화면(임시 기준, DESIGN.md 반영 전): 제목은 의미 단위로 2줄, 위 40 · 아래 24 */}
+        {/* 큰 제목 화면(임시 기준, DESIGN.md 반영 전): 제목은 의미 단위로 2줄, 위 40 · 아래 24. 본문 맨 위에 "1/4"(docs/PATTERNS.md 여러 단계 흐름) */}
         <div className="flex flex-1 flex-col gap-24 px-16 pt-nav-to-large-title">
-          <p className="text-title-lg whitespace-pre-line">
-            {["계좌를 만들려면\n이름을 알려 주세요", "본인 확인을 위해\n생년월일을 알려 주세요", "마지막으로\n휴대폰 번호를 알려 주세요", "앱에서 쓸\n비밀번호를 정해 주세요"][step - 1]}
-          </p>
-          <Input aria-label="입력" placeholder={["김딸깍", "950101", "010-1234-5678", "••••••"][step - 1]} />
+          <div className="flex flex-col gap-8">
+            <p className="text-label-md text-brand-contrast tabular-nums">
+              {step}/4
+            </p>
+            <p className="text-title-lg whitespace-pre-line">{field.title}</p>
+          </div>
+          <Input
+            key={step}
+            label={field.label}
+            placeholder={field.placeholder}
+            value={value}
+            onChange={(e) => setValues((v) => v.map((x, i) => (i === step - 1 ? e.target.value : x)))}
+          />
         </div>
         <div className="px-16 pt-component-default pb-16">
-          <Button className="w-full" onClick={() => setStep((v) => (v === 4 ? 1 : v + 1))}>
-            {step === 4 ? "처음부터" : "다음"}
+          <Button
+            className="w-full"
+            disabled={step < 4 && !value}
+            onClick={() => {
+              if (step === 4) {
+                setStep(1);
+                setValues(["", "", "", ""]);
+              } else setStep(step + 1);
+            }}
+          >
+            {step === 4 ? "처음부터 보기" : "다음"}
           </Button>
         </div>
       </Phone>

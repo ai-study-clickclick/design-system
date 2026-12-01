@@ -33,7 +33,7 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         caption_label: "text-title-sm",
         month_grid: "w-full border-collapse",
         weekdays: "flex",
-        weekday: "flex h-(--calendar-day-size) flex-1 items-center justify-center text-label-sm text-neutral-subtle",
+        weekday: "flex h-(--calendar-day-size) flex-1 items-center justify-center text-label-sm text-neutral-muted",
         week: "flex",
         day: "flex h-(--calendar-day-size) flex-1 items-center justify-center p-0 text-body-lg",
         day_button:

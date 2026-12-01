@@ -32,7 +32,7 @@ export function DateInput({
   value,
   defaultValue,
   onValueChange,
-  placeholder = "날짜를 골라 주세요",
+  placeholder,
   disabledDates,
   className,
 }: DateInputProps) {

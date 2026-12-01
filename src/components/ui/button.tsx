@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { cn } from "./cn";
@@ -48,7 +48,9 @@ const loadingBackground = {
   staticWhiteWeak: "bg-static-white-weak-pressed",
 } as const;
 
+// DESIGN.md "로딩과 알림 시간": 1초가 지나야 Spinner를 보이고, 한 번 보이면 최소 0.4초는 유지한다(깜빡임 방지)
 const LOADING_DELAY = 1000;
+const LOADING_MIN_VISIBLE = 400;
 
 export type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
@@ -66,35 +68,53 @@ export function Button({
   disabled,
   className,
   children,
+  onClick,
   ...props
 }: ButtonProps) {
   const press = usePressScale<HTMLButtonElement>();
   const [showSpinner, setShowSpinner] = useState(false);
 
+  const shownAt = useRef(0);
+
   useEffect(() => {
-    if (!loading) {
-      setShowSpinner(false);
+    if (loading) {
+      const timer = setTimeout(() => {
+        shownAt.current = Date.now();
+        setShowSpinner(true);
+      }, LOADING_DELAY);
+      return () => clearTimeout(timer);
+    }
+    if (!showSpinner) return;
+    const timer = setTimeout(() => setShowSpinner(false), Math.max(0, LOADING_MIN_VISIBLE - (Date.now() - shownAt.current)));
+    return () => clearTimeout(timer);
+  }, [loading, showSpinner]);
+
+  // 처리 중(Spinner 유지 시간 포함)에는 마우스 · 터치 · 키보드 모두 다시 누를 수 없다(docs/UX.md "처리 중인 행동")
+  const busy = loading || showSpinner;
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (busy) {
+      event.preventDefault();
       return;
     }
-    const timer = setTimeout(() => setShowSpinner(true), LOADING_DELAY);
-    return () => clearTimeout(timer);
-  }, [loading]);
+    onClick?.(event);
+  };
 
   const Comp = asChild ? Slot.Root : "button";
   return (
     <Comp
       data-slot="button"
-      aria-busy={loading || undefined}
-      aria-disabled={loading || undefined}
+      aria-busy={busy || undefined}
+      aria-disabled={busy || undefined}
       disabled={disabled}
       className={cn(
         buttonVariants({ variant, size }),
-        loading && "pointer-events-none",
+        busy && "pointer-events-none",
         showSpinner && loadingBackground[variant ?? "primary"],
         className,
       )}
-      {...(disabled || loading ? {} : press)}
+      {...(disabled || busy ? {} : press)}
       {...props}
+      onClick={handleClick}
     >
       {showSpinner ? (
         <>
