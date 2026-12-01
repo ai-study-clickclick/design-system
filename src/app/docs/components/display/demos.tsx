@@ -347,24 +347,31 @@ export function NotificationBadgeDemo() {
         </Example>
       </Part>
       <Part title="아이콘 위에 겹치기(children)">
-        <Example label="알림 아이콘 · 숫자">
-          <NotificationBadge count={3} label="새 알림 3개">
-            <IconButton aria-label="알림">
+        <Example label="알림 아이콘 · 숫자(IconButton 안 아이콘에)">
+          <IconButton aria-label="알림, 새 알림 3개">
+            <NotificationBadge count={3}>
               <Bell aria-hidden />
-            </IconButton>
-          </NotificationBadge>
+            </NotificationBadge>
+          </IconButton>
         </Example>
         <Example label="탭 아이콘 · 점">
           <NotificationBadge label="새 소식">
             <House aria-hidden className="size-24 text-neutral" />
           </NotificationBadge>
         </Example>
-        <Example label="count=0 · 숨김">
-          <NotificationBadge count={0}>
-            <IconButton aria-label="알림">
+        <Example label="알림 아이콘 · 점">
+          <IconButton aria-label="알림, 새 소식 있음">
+            <NotificationBadge>
               <Bell aria-hidden />
-            </IconButton>
-          </NotificationBadge>
+            </NotificationBadge>
+          </IconButton>
+        </Example>
+        <Example label="count=0 · 숨김">
+          <IconButton aria-label="알림">
+            <NotificationBadge count={0}>
+              <Bell aria-hidden />
+            </NotificationBadge>
+          </IconButton>
         </Example>
       </Part>
     </Board>

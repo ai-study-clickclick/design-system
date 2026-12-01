@@ -313,7 +313,10 @@ html[data-radius="large"] :is([data-slot="button"], [data-slot="badge"], [data-s
 
 /* ── 리뷰 추천으로 더한 임시 컴포넌트 8개(토스 TDS · 당근 SEED 목록 비교). DESIGN.md · 3-2 비교표에 들어가면 옮긴다 ── */
 :root {
-  /* Result: 결과 · 상태 화면 가운데 묶음. 아이콘 원 64(아이콘 32) · 아이콘과 제목 사이 20 · 제목과 설명 사이 8 · 버튼 위 24 */
+  /* Result: 결과 · 상태 화면 가운데 묶음. 아이콘 원 64(아이콘 32) · 아이콘과 제목 사이 20 · 제목과 설명 사이 8 · 버튼 위 24
+     화면 한가운데보다 살짝 위에 두려고 아래 여백 64를 더 준다(눈이 느끼는 가운데는 실제 가운데보다 위). 비어 있음 원은 gray-600(흰 느낌표가 보이는 단계) */
+  --result-screen-lift: 64px;
+  --result-neutral-circle-color: var(--palette-gray-600);
   --result-icon-circle-size: 64px;
   --result-icon-size: 32px;
   --result-icon-gap: var(--space-20);
@@ -322,16 +325,7 @@ html[data-radius="large"] :is([data-slot="button"], [data-slot="badge"], [data-s
   /* InfoRow: 라벨 - 값 한 줄. 줄 사이 12 · 라벨과 값 사이 최소 16 */
   --info-list-gap: var(--space-12);
   --info-row-gap: var(--space-16);
-  /* InputOTP: 칸 44 × 56 · 칸 사이 8 · 라운드 radius.md / 점(비밀번호) 14 · 점 사이 16 */
-  --input-otp-cell-width: 44px;
-  --input-otp-cell-height: 56px;
-  --input-otp-gap: var(--space-8);
-  --input-otp-rounded: var(--radius-md);
-  --input-otp-dot-size: 14px;
-  --input-otp-dot-gap: var(--space-16);
-  /* 빈 점은 Carousel 점과 같은 gray-400(bg.neutral-weak는 흰 바탕에서 거의 안 보임) */
-  --input-otp-dot-empty-color: var(--palette-gray-400);
-  /* NumberKeypad: 키 높이 56 · 지우기 아이콘 24 */
+  /* NumberKeypad: 키 높이 56 · 지우기 아이콘 24 / 견본 화면의 비밀번호 점 12 · 점 사이 16 */
   --number-keypad-key-height: 56px;
   --number-keypad-icon-size: 24px;
   /* ProgressBar: 높이 sm 4 · md 8 */
@@ -344,8 +338,17 @@ html[data-radius="large"] :is([data-slot="button"], [data-slot="badge"], [data-s
   --tooltip-rounded: var(--radius-sm);
   --tooltip-arrow-width: 12px;
   --tooltip-arrow-height: 6px;
-  /* NotificationBadge: 점 8 · 숫자 높이 16(좌우 4) */
+  /* NotificationBadge: 점 8 · 숫자 높이 18(좌우 5) */
   --notification-badge-dot-size: 8px;
-  --notification-badge-count-height: 16px;
-  --notification-badge-count-padding-x: var(--space-4);
+  --notification-badge-count-height: 18px;
+  --notification-badge-count-padding-x: 5px;
+}
+
+/* Result 등장: 원이 커지며 나타나고(d6 enter-expressive) 안의 표시가 조금 늦게 튀어나온다 */
+@keyframes ds-result-circle-in { from { opacity: 0; transform: scale(0.6); } }
+@keyframes ds-result-mark-in { 0% { opacity: 0; transform: scale(0.4); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: scale(1); } }
+[data-slot="result-icon"] { animation: ds-result-circle-in var(--duration-d6) var(--timing-function-enter-expressive) both; }
+[data-slot="result-icon"] > * { animation: ds-result-mark-in var(--duration-d6) var(--timing-function-enter) 150ms both; }
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="result-icon"], [data-slot="result-icon"] > * { animation: none; }
 }

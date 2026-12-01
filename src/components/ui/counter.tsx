@@ -5,7 +5,7 @@ import { cn } from "./cn";
 
 // Counter: − / + 로 수량을 하나씩 바꾸는 부품(장바구니 · 예약 인원). MVP 19개 밖 임시 추가
 // 진행 막대인 Stepper와 다르다. 이름은 3-2 비교표에서 정하기 전 임시
-// 한 덩어리: 회색 바탕(bg.neutral-weak) 안에 − · 숫자 · +. 숫자 칸은 흰 면 + 그림자 s1(SegmentedControl 고른 칸과 같은 방식)
+// 한 덩어리: 회색 바탕(bg.neutral-weak) 안에 − · 숫자 · +. 폭은 내용만큼(w-fit, 부모가 늘려도 꽉 차지 않음)
 // 높이 40, 아이콘 16, 숫자 label-md · 고정 폭 숫자. 최솟값 · 최댓값에서는 해당 버튼을 끈다
 export type CounterProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> & {
   value: number;
@@ -31,7 +31,7 @@ export function Counter({ value, onValueChange, min = 0, max = Infinity, step = 
       role="group"
       aria-label={label}
       className={cn(
-        "inline-flex h-(--counter-height) items-stretch rounded-(--counter-rounded) bg-neutral-weak p-(--counter-padding)",
+        "inline-flex h-(--counter-height) w-fit items-stretch rounded-(--counter-rounded) bg-neutral-weak p-(--counter-padding)",
         className,
       )}
       {...props}
@@ -42,8 +42,8 @@ export function Counter({ value, onValueChange, min = 0, max = Infinity, step = 
       <output
         aria-live="polite"
         className={cn(
-          "flex min-w-(--counter-value-min-width) items-center justify-center rounded-(--counter-item-rounded) px-8 text-label-md tabular-nums",
-          disabled ? "text-disabled" : "bg-layer-default text-neutral shadow-s1",
+          "flex min-w-(--counter-value-min-width) items-center justify-center px-8 text-label-md tabular-nums",
+          disabled ? "text-disabled" : "text-neutral",
         )}
       >
         {value}

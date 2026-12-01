@@ -5,7 +5,7 @@ import { cn } from "./cn";
 
 // NumberKeypad: 화면에 그리는 숫자 자판(간편 비밀번호 · 금액 입력). MVP 19개 밖 임시 추가
 // 휴대폰 자판을 띄우지 않고 화면 아래에 고정한다. 3 × 4: 1~9 · 왼쪽 아래 extraKey(없으면 빈칸) · 0 · 지우기
-// 키 높이 56 · 숫자 title-md · 눌림 bg.transparent-pressed · 지우기 아이콘 24. 전체 지우기가 필요하면 extraKey로 준다
+// 키 높이 56 · 숫자 title-md(extraKey가 "00"처럼 숫자면 같은 크기, "전체 삭제"처럼 글자면 label-md) · 눌림 bg.transparent-pressed · 지우기 아이콘 24. 전체 지우기가 필요하면 extraKey로 준다
 export type NumberKeypadProps = Omit<React.ComponentProps<"div">, "onChange"> & {
   onKeyPress: (digit: string) => void;
   onDelete: () => void;
@@ -27,7 +27,7 @@ export function NumberKeypad({ onKeyPress, onDelete, extraKey, disabled, classNa
         </button>
       ))}
       {extraKey ? (
-        <button type="button" disabled={disabled} className={cn(keyClass, "text-label-md")} onClick={extraKey.onPress}>
+        <button type="button" disabled={disabled} className={cn(keyClass, !/^\d+$/.test(extraKey.label) && "text-label-md")} onClick={extraKey.onPress}>
           {extraKey.label}
         </button>
       ) : (

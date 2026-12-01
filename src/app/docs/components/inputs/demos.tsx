@@ -13,7 +13,6 @@ import { Chip, ChipGroup, ChipGroupItem } from "@/components/ui/chip";
 import { Counter } from "@/components/ui/counter";
 import { DateInput } from "@/components/ui/date-input";
 import { Input } from "@/components/ui/input";
-import { InputOTP } from "@/components/ui/input-otp";
 import { NumberKeypad } from "@/components/ui/number-keypad";
 import { ListItem } from "@/components/ui/list-item";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio";
@@ -380,37 +379,20 @@ export function CounterDemo() {
   );
 }
 
-export function InputOTPDemo() {
-  const [code, setCode] = useState("");
-  const [wrong, setWrong] = useState("1234");
-  const [pin, setPin] = useState("12");
-  return (
-    <Grid>
-      <Phone label='variant="box"(기본) · 인증번호 6자리'>
-        <InputOTP label="인증번호" value={code} onValueChange={setCode} description="문자로 받은 6자리를 넣어 주세요" />
-      </Phone>
-      <Phone label="invalid · 오류 문구">
-        <InputOTP label="인증번호" length={4} value={wrong} onValueChange={setWrong} invalid errorMessage="인증번호가 맞지 않아요" />
-      </Phone>
-      <Phone label='variant="dot" · 간편 비밀번호(숫자 가림)'>
-        <InputOTP aria-label="간편 비밀번호" variant="dot" value={pin} onValueChange={setPin} />
-      </Phone>
-      <Phone label="disabled">
-        <InputOTP label="인증번호" length={4} value="" onValueChange={() => {}} disabled />
-      </Phone>
-    </Grid>
-  );
-}
-
 export function NumberKeypadDemo() {
   const [pin, setPin] = useState("");
   const [amount, setAmount] = useState("");
   return (
     <Grid>
-      <Phone label="간편 비밀번호 · InputOTP dot + 자판(전체 삭제)" screen>
+      <Phone label="간편 비밀번호 · 자판(전체 삭제)" screen>
         <div className="flex flex-1 flex-col items-center justify-center gap-24 px-16">
           <p className="text-title-md text-neutral">비밀번호를 눌러 주세요</p>
-          <InputOTP variant="dot" value={pin} onValueChange={setPin} onComplete={() => setTimeout(() => setPin(""), 400)} />
+          {/* 견본용 비밀번호 점: 넣은 자리는 채운 점, 남은 자리는 테두리 점 */}
+          <div aria-label={`6자리 중 ${pin.length}자리 입력`} role="status" className="flex gap-16">
+            {Array.from({ length: 6 }, (_, i) => (
+              <span key={i} className={i < pin.length ? "size-12 rounded-full bg-neutral-solid" : "size-12 rounded-full border-2 border-neutral-weak"} />
+            ))}
+          </div>
         </div>
         <NumberKeypad
           className="pb-16"

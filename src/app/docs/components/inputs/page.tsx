@@ -8,7 +8,6 @@ const sections = [
   { id: "date-input", title: "DateInput", description: "날짜 입력. 누르면 바텀시트로 캘린더가 열린다. MVP 밖 임시 추가다.", Demo: D.DateInputDemo },
   { id: "textarea", title: "Textarea", description: "여러 줄 입력. autoSize를 켜면 3줄에서 시작해 늘어나고, 끄면 2줄 높이에서 안쪽으로 스크롤한다.", Demo: D.TextareaDemo },
   { id: "select", title: "Select", description: "누르면 바텀시트로 선택 목록이 열린다. plain(임시 추가)은 버튼 아래 작은 드롭다운으로 열린다(정렬 · 기간 필터).", Demo: D.SelectDemo },
-  { id: "input-otp", title: "InputOTP", description: "한 글자씩 나뉜 칸에 숫자를 넣는다(인증번호 · 간편 비밀번호). 붙여 넣기와 문자 자동 채움이 된다. dot은 숫자를 가린다. MVP 밖 임시 추가다.", Demo: D.InputOTPDemo },
   { id: "number-keypad", title: "NumberKeypad", description: "화면에 그리는 숫자 자판(간편 비밀번호 · 금액 입력). 화면 아래에 고정한다. MVP 밖 임시 추가다.", Demo: D.NumberKeypadDemo },
   { id: "checkbox", title: "Checkbox", description: "여러 개를 고르거나 하나를 켜고 끈다. 라벨까지 누르는 영역이다.", Demo: D.CheckboxDemo },
   { id: "agreement", title: "Agreement", description: "약관 동의 묶음. 전체 동의 → 구분선 → [필수] · [선택] 항목, 전문은 오른쪽 화살표로 연다. 필수를 다 골라야 다음 버튼이 켜진다. MVP 밖 임시 추가다.", Demo: D.AgreementDemo },

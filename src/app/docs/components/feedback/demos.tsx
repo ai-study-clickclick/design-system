@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, AlertCircle, CircleHelp, SearchX } from "lucide-react";
+import { CheckCircle2, AlertCircle, CircleHelp } from "lucide-react";
 import { useState } from "react";
 import { Banner } from "@/components/ui/banner";
 import { BottomSheet, BottomSheetClose } from "@/components/ui/bottom-sheet";
@@ -277,16 +277,17 @@ export function ResultDemo() {
   return (
     <Grid>
       <Phone label='tone="positive" · 완료(화면 가운데 + 하단 고정 버튼)' screen>
-        <div className="flex flex-1 flex-col justify-center px-16">
+        {/* 한가운데보다 살짝 위: 아래 여백 --result-screen-lift */}
+        <div className="flex flex-1 flex-col justify-center px-16 pb-(--result-screen-lift)">
           <Result title="50,000원을 보냈어요" description={"김딸깍님 국민은행 계좌로\n바로 입금돼요"} />
         </div>
         <div className="px-16 pt-component-default pb-16">
           <Button className="w-full">확인</Button>
         </div>
       </Phone>
-      <Phone label='tone="neutral" · 비어 있음 · icon 바꾸기'>
+      <Phone label='tone="neutral" · 비어 있음'>
         <div className="py-40">
-          <Result tone="neutral" icon={<SearchX />} title="검색 결과가 없어요" description="다른 이름으로 찾아보세요" />
+          <Result tone="neutral" title="검색 결과가 없어요" description="다른 이름으로 찾아보세요" />
         </div>
       </Phone>
       <Phone label='tone="critical" · 실패 + 다시 시도(outline md)'>
