@@ -241,8 +241,10 @@ export function RadioDemo() {
             <RadioGroupItem value="account" label="연결 계좌 · 국민은행 1234" />
             <RadioGroupItem value="card" label="신용카드 · 딸깍카드" />
             <RadioGroupItem value="point" label="딸깍 포인트 · 12,300P" />
-            <RadioGroupItem value="phone" label="휴대폰 결제 · 점검 중이라 다른 수단을 골라 주세요" disabled />
+            <RadioGroupItem value="phone" label="휴대폰 결제" disabled />
           </RadioGroup>
+          {/* 쓸 수 없는 이유는 흐린 비활성 글자가 아니라 따로 읽히는 글자로 둔다 */}
+          <p className="text-caption text-neutral-muted">휴대폰 결제는 점검 중이라 지금 쓸 수 없어요. 다른 수단을 골라 주세요.</p>
         </Phone>
       </Part>
     </Board>
@@ -403,7 +405,7 @@ export function NumberKeypadDemo() {
       </Phone>
       <Phone label='금액 입력 · extraKey "00"' screen>
         <div className="flex flex-1 flex-col justify-center gap-8 px-20">
-          <p className="text-body-md text-neutral-subtle">얼마를 보낼까요?</p>
+          <p className="text-body-md text-neutral-muted">얼마를 보낼까요?</p>
           <p className={amount ? "text-title-lg text-neutral" : "text-title-lg text-placeholder"}>{amount ? `${Number(amount).toLocaleString()}원` : "0원"}</p>
         </div>
         <NumberKeypad

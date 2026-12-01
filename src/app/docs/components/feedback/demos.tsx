@@ -328,7 +328,7 @@ export function ProgressBarDemo() {
             <div className="flex items-baseline justify-between">
               <span className="text-label-base text-neutral">여행 자금</span>
               <span className="text-caption text-neutral-subtle">
-                <span className="text-label-base text-brand">1,200,000원</span> / 2,000,000원
+                <span className="text-label-base text-brand-contrast">1,200,000원</span> / 2,000,000원
               </span>
             </div>
             <ProgressBar label="여행 자금 달성률" value={60} />

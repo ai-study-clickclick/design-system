@@ -110,7 +110,7 @@ export function Select({
                     key={o.value}
                     value={o.value}
                     disabled={o.disabled}
-                    className="flex h-(--select-menu-item-height) cursor-pointer items-center justify-between gap-12 rounded-(--select-menu-item-rounded) px-12 text-label-md outline-none data-disabled:text-disabled data-highlighted:bg-transparent-pressed data-[state=checked]:text-brand"
+                    className="flex h-(--select-menu-item-height) cursor-pointer items-center justify-between gap-12 rounded-(--select-menu-item-rounded) px-12 text-label-md outline-none data-disabled:text-disabled data-highlighted:bg-transparent-pressed data-[state=checked]:text-brand-contrast"
                   >
                     {o.label}
                     <DropdownMenu.ItemIndicator>
