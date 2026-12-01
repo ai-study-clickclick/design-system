@@ -5,6 +5,11 @@
 
 /* 토큰 값은 src/styles/tokens.css(DESIGN.md에서 자동 생성)를 쓴다 */
 
+/* 갤러리 견본 폭: 기준 화면 폭에서 좌우 화면 여백을 뺀 내용 폭(375 − 16 × 2). 숫자 대신 토큰으로 계산한다 */
+:root {
+  --gallery-content-width: calc(var(--space-screen-width) - var(--space-screen-margin) * 2);
+}
+
 body {
   font-family: var(--font-family-base);
   background: var(--bg-layer-default);

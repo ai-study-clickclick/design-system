@@ -59,7 +59,7 @@ export function TabsDemo() {
     <Board column>
       <Part title='아래 줄 · 고르면 줄이 미끄러져 이동' column>
         <Example label="size=md · layout=fill · 5개 이하" grow>
-          <Tabs defaultValue="all" className="w-[343px]">
+          <Tabs defaultValue="all" className="w-(--gallery-content-width)">
             <TabsList>
               <TabsTrigger value="all">전체</TabsTrigger>
               <TabsTrigger value="in">입금</TabsTrigger>
@@ -77,7 +77,7 @@ export function TabsDemo() {
           </Tabs>
         </Example>
         <Example label="size=sm · layout=hug · 6개 이상" grow>
-          <Tabs defaultValue="0" size="sm" layout="hug" className="w-[343px]">
+          <Tabs defaultValue="0" size="sm" layout="hug" className="w-(--gallery-content-width)">
             <TabsList>
               {["전체", "예금", "적금", "대출", "카드", "투자", "보험"].map((t, i) => (
                 <TabsTrigger key={t} value={String(i)}>
@@ -106,12 +106,12 @@ export function SegmentedControlDemo() {
     <Board column>
       <Part title="size=md · 높이 44 · 놓인 자리 폭을 똑같이 나눔" column>
         <Example label="2개" grow>
-          <div className="w-[343px]">
+          <div className="w-(--gallery-content-width)">
             <SegmentedControl aria-label="송금 종류" options={two} />
           </div>
         </Example>
         <Example label="3개" grow>
-          <div className="w-[343px]">
+          <div className="w-(--gallery-content-width)">
             <SegmentedControl aria-label="조회 기간" options={three} />
           </div>
         </Example>

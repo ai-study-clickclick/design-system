@@ -100,7 +100,7 @@ export function CardDemo() {
 function SelectableRows() {
   const [value, setValue] = useState("국민은행 1234");
   return (
-    <div className="w-[343px] rounded-md border border-neutral-weak">
+    <div className="w-(--gallery-content-width) rounded-md border border-neutral-weak">
       {["국민은행 1234", "신한은행 5678"].map((a) => (
         <ListItem key={a} title={a} selected={value === a} onClick={() => setValue(a)} />
       ))}
@@ -113,7 +113,7 @@ export function ListItemDemo() {
     <Board column>
       <Part title="한 줄 구성" column>
         <Example label="title만" grow>
-          <div className="w-[343px] rounded-md border border-neutral-weak">
+          <div className="w-(--gallery-content-width) rounded-md border border-neutral-weak">
             <ListItem title="계좌 관리" />
           </div>
         </Example>
@@ -121,22 +121,22 @@ export function ListItemDemo() {
           <SelectableRows />
         </Example>
         <Example label="title + description + withArrow(이동)" grow>
-          <div className="w-[343px] rounded-md border border-neutral-weak">
+          <div className="w-(--gallery-content-width) rounded-md border border-neutral-weak">
             <ListItem title="이체 한도" description="1회 500만 원 · 1일 1,000만 원" withArrow onClick={() => {}} />
           </div>
         </Example>
         <Example label="prefix 아이콘 + suffix 값" grow>
-          <div className="w-[343px] rounded-md border border-neutral-weak">
+          <div className="w-(--gallery-content-width) rounded-md border border-neutral-weak">
             <ListItem title="포인트" prefix={<PiggyBank aria-hidden className="size-24" />} suffix={<span className="text-label-base">12,300P</span>} />
           </div>
         </Example>
         <Example label="prefix Avatar + suffix Badge" grow>
-          <div className="w-[343px] rounded-md border border-neutral-weak">
+          <div className="w-(--gallery-content-width) rounded-md border border-neutral-weak">
             <ListItem title="김딸깍" description="오늘 오후 2:30" prefix={<Avatar size="sm" src={fakeLogos.person} fallback="김" />} suffix={<Badge tone="positive">완료</Badge>} />
           </div>
         </Example>
         <Example label="disabled" grow>
-          <div className="w-[343px] rounded-md border border-neutral-weak">
+          <div className="w-(--gallery-content-width) rounded-md border border-neutral-weak">
             <ListItem title="해외 송금" description="점검 중이에요. 오후 6시부터 쓸 수 있어요" withArrow disabled />
           </div>
         </Example>

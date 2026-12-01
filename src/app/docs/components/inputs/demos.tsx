@@ -324,7 +324,7 @@ export function ChipDemo() {
       </Part>
       <Part title='ChipGroup type="multiple" · variant="outline" · 여러 개 고르기(카테고리)' column>
         <Example label='layout="scroll" · 가로로 넘김' grow>
-          <div className="w-[343px]">
+          <div className="w-(--gallery-content-width)">
             <ChipGroup type="multiple" layout="scroll" defaultValue={["food"]} aria-label="카테고리">
               {["식비", "카페", "교통", "쇼핑", "문화", "의료", "통신"].map((l, i) => (
                 <ChipGroupItem key={l} value={i === 0 ? "food" : l}>
