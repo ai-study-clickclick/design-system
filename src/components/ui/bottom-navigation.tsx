@@ -3,9 +3,9 @@
 import { Slot } from "radix-ui";
 import { cn } from "./cn";
 
-// BottomNavigation: 앱 최상위 화면 사이를 오가는 하단 탭 바. MVP 19개 밖 임시 추가
+// BottomNavigation: 앱 최상위 화면 사이를 오가는 하단 탭 바. 9차 미팅에서 MVP에 넣음
 // 항목 3~5개, 아이콘 24 + 글자 12(label-sm). 높이 56 + 기기 안전 영역, 위 줄 stroke.neutral-muted, bg.layer-default
-// 선택 fg.neutral + 아이콘 선 조금 굵게(2.25) · 미선택 글자 fg.neutral-subtle · 아이콘 gray-500(임시). 대표 컬러는 쓰지 않는다
+// 선택 fg.neutral + 아이콘 선 조금 굵게(2.25) · 미선택 글자 fg.neutral-subtle · 아이콘 fg.unselected. 대표 컬러는 쓰지 않는다
 // 최상위 화면(홈 · 혜택 · 전체 등)에만 두고, 들어간 화면에는 두지 않는다
 export type BottomNavigationItem = { value: string; label: string; icon: React.ReactNode };
 

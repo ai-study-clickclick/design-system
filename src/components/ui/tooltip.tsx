@@ -3,7 +3,7 @@
 import { Popover } from "radix-ui";
 import { cn } from "./cn";
 
-// Tooltip: 짧은 설명 말풍선(용어 설명 · 처음 쓰는 기능 안내). MVP 19개 밖 임시 추가
+// Tooltip: 짧은 설명 말풍선(용어 설명 · 처음 쓰는 기능 안내). 9차 미팅에서 MVP에 넣음
 // 휴대폰에는 마우스 올리기가 없어 눌러서 열고, 바깥을 누르면 닫힌다(그래서 Radix Tooltip이 아닌 Popover로 만든다)
 // 진한 회색 면(bg.neutral-solid) + 흰 글자 label-sm, 최대 폭 240 · 라운드 radius.sm · 꼬리 12 × 6. 한 문장 안팎으로 쓴다
 // 처음 안내처럼 열린 채로 보여 줄 때는 open · onOpenChange로 직접 연다

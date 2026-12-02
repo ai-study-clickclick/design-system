@@ -189,19 +189,6 @@ export function ToastDemo() {
       >
         실패 · 한 문장 + 다시 시도
       </Button>
-      <Button
-        size="md"
-        variant="secondary"
-        onClick={() =>
-          toast("저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요", {
-            icon: <AlertCircle aria-hidden />,
-            action: { label: "다시 시도", onClick: () => {} },
-            duration: 6000,
-          })
-        }
-      >
-        두 문장 · 2줄 이상
-      </Button>
     </Board>
   );
 }

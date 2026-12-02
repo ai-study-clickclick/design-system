@@ -8,8 +8,8 @@ import { cssTime } from "./css-var";
 import { usePressScale } from "./press";
 import { Spinner } from "./spinner";
 
-// Button: variant primary · primaryWeak · neutral · secondary · critical · outline · staticWhiteWeak, size xs(32, 임시) · sm(36, 임시) · md(44) · lg(52)
-// primaryWeak(연한 대표 컬러) · neutral(진한 회색) · staticWhiteWeak(어두운 면 위 흰 막)은 3-2 비교표 · DESIGN.md에 없는 임시 추가
+// Button: variant primary · primaryWeak · neutral · secondary · critical · outline · staticWhiteWeak, size xs(32) · sm(36) · md(44) · lg(52)
+// primaryWeak(연한 대표 컬러) · neutral(진한 회색) · staticWhiteWeak(어두운 면 위 흰 막)은 3-2 비교표에 없는 임시 추가
 // 폭은 Button이 아니라 놓는 자리가 정한다(fullWidth 없음, 3-2 비교표 결정 3)
 // 채움 버튼은 한 화면에 하나(DESIGN.md "컴포넌트별 사용 규칙")
 const buttonVariants = cva(
@@ -24,7 +24,7 @@ const buttonVariants = cva(
         critical: "bg-critical-solid text-on-critical-solid active:bg-critical-solid-pressed disabled:bg-disabled disabled:text-disabled",
         // 어두운 면(Toast 등) 위에 놓는 흰 막 버튼(임시)
         staticWhiteWeak: "bg-static-white-weak text-static-white active:bg-static-white-weak-pressed disabled:bg-disabled disabled:text-disabled",
-        // outline 테두리는 stroke.neutral-weak(DESIGN.md는 neutral-muted, 너무 흐려 한 단계 진하게 바꿈, 임시)
+        // outline 테두리는 stroke.neutral-weak(neutral-muted는 너무 흐려 한 단계 진하게)
         outline: "border border-neutral-weak bg-transparent text-neutral active:bg-transparent-pressed disabled:text-disabled",
       },
       size: {
@@ -50,7 +50,7 @@ const loadingBackground = {
 } as const;
 
 // DESIGN.md "로딩과 알림 시간": 1초가 지나야 Spinner를 보이고, 한 번 보이면 최소 0.4초는 유지한다(깜빡임 방지)
-// 값은 토큰(--loading-delay · --loading-min-visible, temp-tokens.css)에서 읽는다. 괄호 안 숫자는 토큰을 못 읽을 때만 쓴다
+// 값은 토큰(--loading-delay · --loading-min-visible, DESIGN.md loading)에서 읽는다. 괄호 안 숫자는 토큰을 못 읽을 때만 쓴다
 const loadingDelay = () => cssTime("--loading-delay", 1000);
 const loadingMinVisible = () => cssTime("--loading-min-visible", 400);
 

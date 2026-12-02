@@ -10,7 +10,7 @@ import { cn } from "./cn";
 import { Field, fieldBoxClass, fieldIconClass, useFieldIds, type FieldProps } from "./field";
 
 // DateInput: 날짜 입력. Input 모양이고 누르면 BottomSheet로 Calendar가 열린다(Select와 같은 방식)
-// MVP 19개 밖 임시 추가(Calendar와 함께 8차 미팅에서 확정)
+// 9차 미팅에서 MVP에 넣음(Calendar와 함께 8차 미팅에서 확정)
 export type DateInputProps = FieldProps & {
   id?: string;
   value?: Date;

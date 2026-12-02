@@ -43,6 +43,12 @@ function resolveRef(value, design) {
   const match = value.match(/^\{(\w+)\.(.+)\}$/);
   if (!match) return value;
   const [, group, key] = match;
+  // 컴포넌트 값끼리 가리킬 때: "{components.checkbox-md.size}" → var(--checkbox-md-size)
+  if (group === "components") {
+    const [component, prop] = key.split(".");
+    if (!(prop in (design.components?.[component] ?? {}))) throw new Error(`없는 토큰을 가리킨다: ${value}`);
+    return `var(--${component}-${prop.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)})`;
+  }
   if (!design[group] || !(key in design[group])) throw new Error(`없는 토큰을 가리킨다: ${value}`);
   if (group === "typography") return { typography: key };
   return `var(${cssName(key)})`;
@@ -191,6 +197,10 @@ function baseVariables(design, warnings) {
 
   lines.push(section("간격"));
   for (const [key, value] of Object.entries(spacing)) lines.push(`${cssName(key)}: ${value};`);
+
+  // 움직임: "duration.d4" → --duration-d4, "timing-function.enter" → --timing-function-enter
+  lines.push(section("움직임"));
+  for (const [key, value] of Object.entries(design.motion ?? {})) lines.push(`${cssName(key)}: ${value};`);
 
   // 그림자도 Tailwind 이름(--shadow-*)과 같아서 @theme static에 둔다
   shared.push("--shadow-*: initial;");

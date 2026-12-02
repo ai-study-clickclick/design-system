@@ -11,7 +11,7 @@ const cards = [
   { href: "/docs/tokens/spacing", title: "Spacing", description: "여백과 간격 단계", bg: "bg-(--palette-green-200)", thumb: <SpacingThumb /> },
   { href: "/docs/tokens/radius", title: "Radius", description: "모서리 단계와 기준값", bg: "bg-(--palette-red-200)", thumb: <RadiusThumb /> },
   { href: "/docs/tokens/shadow", title: "Shadow", description: "떠 있는 면의 그림자", bg: "bg-(--palette-orange-200)", thumb: <ShadowThumb /> },
-  { href: "/docs/components", title: "Components", description: "MVP 컴포넌트 19개와 임시 추가", bg: "bg-(--palette-blue-200)", thumb: <ComponentsThumb /> },
+  { href: "/docs/components", title: "Components", description: "MVP 컴포넌트 38개", bg: "bg-(--palette-blue-200)", thumb: <ComponentsThumb /> },
 ];
 
 export default function DocsPage() {

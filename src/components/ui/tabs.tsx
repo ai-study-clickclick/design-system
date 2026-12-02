@@ -7,7 +7,7 @@ import { cn } from "./cn";
 
 // Tabs: 같은 화면 안에서 내용을 나눠 보여 준다
 // size md(44, 16px) · sm(40, 14px), layout fill(5개 이하) · hug(6개 이상이거나 라벨이 길 때)
-// 선택 fg.neutral · 굵기 700, 미선택 fg.neutral-subtle · 굵기 600, 비활성 gray-500(임시). line 선택 줄 md 2 · sm 3(임시)
+// 선택 fg.neutral · 굵기 700, 미선택 fg.neutral-subtle · 굵기 600, 비활성 fg.disabled-subtle. line 선택 줄 md 2 · sm 3
 // 둥근 칩 모양 고르기는 Tabs가 아니라 ChipGroup을 쓴다
 type TabsStyle = { size: "sm" | "md"; layout: "fill" | "hug" };
 const TabsStyleContext = createContext<TabsStyle>({ size: "md", layout: "fill" });
@@ -59,10 +59,10 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
       data-slot="tabs-trigger"
       className={cn(
         "relative flex items-center justify-center whitespace-nowrap disabled:text-disabled",
-        "px-10 font-(--tabs-unselected-font-weight) transition-colors duration-(--duration-d4) aria-selected:text-neutral",
+        "px-10 transition-colors duration-(--duration-d4) aria-selected:text-neutral",
         size === "md"
-          ? "h-(--tabs-md-height) text-label-base aria-selected:font-(--tabs-md-typography-font-weight) text-(--tabs-md-unselected-text-color) disabled:text-(--tabs-md-disabled-text-color)"
-          : "h-(--tabs-sm-height) text-label-md aria-selected:font-(--tabs-sm-typography-font-weight) text-(--tabs-sm-unselected-text-color) disabled:text-(--tabs-sm-disabled-text-color)",
+          ? "h-(--tabs-md-height) text-label-base font-(--tabs-md-unselected-font-weight) aria-selected:font-(--tabs-md-typography-font-weight) text-(--tabs-md-unselected-text-color) disabled:text-(--tabs-md-disabled-text-color)"
+          : "h-(--tabs-sm-height) text-label-md font-(--tabs-sm-unselected-font-weight) aria-selected:font-(--tabs-sm-typography-font-weight) text-(--tabs-sm-unselected-text-color) disabled:text-(--tabs-sm-disabled-text-color)",
         layout === "fill" && "flex-1",
         className,
       )}

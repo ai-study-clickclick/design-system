@@ -1,6 +1,6 @@
 import { cn } from "./cn";
 
-// ProgressBar: 얼마나 찼는지 보여 주는 막대(목표 달성률 · 업로드 · 한도 사용량). MVP 19개 밖 임시 추가
+// ProgressBar: 얼마나 찼는지 보여 주는 막대(목표 달성률 · 업로드 · 한도 사용량). 9차 미팅에서 MVP에 넣음
 // 여러 단계 흐름의 진행 표시는 Stepper(화면 폭 · Top bar 아래)를 쓰고, 내용 안의 값은 ProgressBar를 쓴다
 // 높이 sm 4 · md 8, 끝이 둥근 막대. 트랙 bg.neutral-weak · 채움 tone(brand 기본 · critical: 한도 초과 등)
 // 값 글자는 막대에 넣지 않고 바깥(위 · 오른쪽)에 둔다. label은 화면 읽기 프로그램용 이름

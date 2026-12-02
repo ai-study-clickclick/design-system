@@ -4,7 +4,7 @@ import { Accordion as AccordionPrimitive } from "radix-ui";
 import { ChevronDown } from "lucide-react";
 import { cn } from "./cn";
 
-// Accordion: 눌러서 펼치고 접는 묶음(자주 묻는 질문 · 약관 · 유의 사항). MVP 19개 밖 임시 추가
+// Accordion: 눌러서 펼치고 접는 묶음(자주 묻는 질문 · 약관 · 유의 사항). 9차 미팅에서 MVP에 넣음
 // 뼈대는 shadcn Accordion(Radix). type single(하나만 펼침) · multiple
 // 제목 16 · 굵기 500(ListItem 제목과 같음), 위아래 16, 화살표 20(fg.neutral-subtle, 펼치면 뒤집힘)
 // 내용 14 fg.neutral-muted, 아래 여백 16. 항목 사이는 Divider line과 같은 줄
@@ -26,7 +26,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group flex min-h-touch-min flex-1 items-center gap-12 py-16 text-left text-body-lg font-(--list-item-typography-font-weight) text-neutral disabled:text-disabled",
+          "group flex min-h-touch-min flex-1 items-center gap-12 py-16 text-left text-emphasis-lg text-neutral disabled:text-disabled",
           className,
         )}
         {...props}
