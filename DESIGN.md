@@ -820,7 +820,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - 기본 테마는 SEED 값을 기준으로 한다. 화면 작업에서 라운드가 작게 느껴지면 `radius.base`를 다시 정한다.
 - Button `lg` · 입력 · Toast `radius.md`(12), Button `md` 10(`radius.base` × 0.625), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않는다.
 - 면이 크고 위로 뜰수록 라운드가 커진다(Vercel Geist 참고): 배지 6 < Button `sm` 8 < Button `md` 10 < Button `lg` · 입력 · Toast 12 < 카드 16 < Modal 20 < Bottom sheet 24. 같은 컴포넌트에서 크기가 작아지면 라운드도 작게 한다.
-- 웹에서는 corner smoothing 보정을 늘 적용한다: 곡선(superellipse) + 라운드 1.45배. 곡선 보정을 지원하는 브라우저에서만 1.45배로 그리고, 완전히 둥근 모서리(`radius.full`)는 보정하지 않는다. 토큰 값은 피그마와 같고 보정은 그릴 때만 한다(`src/styles/web.css`).
+- 웹에서는 corner smoothing 보정을 늘 적용한다: 곡선(superellipse) + 라운드 1.45배. 곡선 보정을 지원하는 브라우저에서만 1.45배로 그리고, 완전히 둥근 모서리(`radius.full`)는 보정하지 않는다. 토큰 값은 피그마와 같고 보정은 그릴 때만 한다(`src/app/globals.css`).
 - Skeleton은 글자 줄 `radius.sm`(8), 카드 · 썸네일 `radius.lg`(16), 아바타 `radius.full`이다
 - 라운드가 있는 상자 안에 라운드가 있는 요소를 넣을 때는 안쪽 라운드 = 바깥 라운드 − 안쪽 여백이다. 두 곡선의 중심이 같아져 모서리 틈이 고르게 보인다.
 - 계산값이 토큰에 없으면 바로 아래 단계 토큰을 쓴다. 더 둥근 쪽은 모서리 틈이 눈에 띈다. 여백이 바깥 라운드보다 크면 안쪽은 0이다. 예: 카드 16 − 여백 8 = `radius.sm`(8), 카드 16 − 여백 6 = 10 → `radius.sm`(8).

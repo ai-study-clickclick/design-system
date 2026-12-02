@@ -34,8 +34,8 @@
 - 컴포넌트 크기 표기는 줄임말(`sm` · `md` · `lg`)로 정했다(`docs/CONVENTIONS.md` "코드·피그마"). `DESIGN.md` 본문 · YAML 토큰 이름도 v0.6에서 맞췄다(`button-medium` → `button-primary-md` 등). 옛 이름을 쓰는 코드는 새 이름으로 바꾼다.
 - 6차 미팅에서 이름 · 표기처럼 작은 결정은 그 내용을 적는 문서의 담당자가 정하기로 함(`AGENTS.md` "확정된 기준")
 - 규칙 담당 결정: 하단 고정 버튼은 새 컴포넌트가 아니라 Button 배치 패턴이다(컴포넌트 수에 넣지 않음). 여백 · 안전 영역 · 버튼 뒤 배경 값은 `DESIGN.md` "Layout"의 하단 고정 영역을 따른다.
-- 2-3 임시 값(`temp-tokens.css`)은 `DESIGN.md` v0.7로 옮기고 파일을 지웠다. 웹에서만 쓰는 계산 값(calc · env) · corner smoothing 보정 · 라운드 미리보기 · 움직임(keyframes)은 `src/styles/web.css`에 있다(토큰 아님). 3-2 비교표(이름 · 속성)에 아직 없는 속성(Button `sm` · `xs` · `primaryWeak` 등)은 3-2에서 맞춘다.
-- 2-3에서 사이트 위 메뉴에 메인 컬러(주황 기본 · 파랑 · 초록 · 빨강 · 노랑 · 보라 · 핑크 · 하늘)와 Light / Dark를 고르는 임시 미리보기를 넣었다(`src/styles/temp-theme.css`). 라운드 Small(`radius.base` 10) · Medium(16) · Large(20, Button · Badge · Checkbox · SegmentedControl · Counter · Tooltip은 완전히 둥글게, Small은 Chip · Calendar 날짜를 radius.md로)도 같은 메뉴에서 고른다(`src/styles/web.css`). 다크모드는 MVP 밖이라 느낌만 보는 용도이고, 정식으로 할지는 9차 미팅에서 정한다. 사이트 설명 문구는 모두 "~한다"체로 쓴다.
+- 2-3 임시 값(`temp-tokens.css`)은 `DESIGN.md` v0.7로 옮기고 파일을 지웠다. 웹에서만 쓰는 계산 값(calc · env) · corner smoothing 보정 · 라운드 미리보기 · 움직임(keyframes)은 `src/app/globals.css`에 있다(토큰 아님). 3-2 비교표(이름 · 속성)에 아직 없는 속성(Button `sm` · `xs` · `primaryWeak` 등)은 3-2에서 맞춘다.
+- 2-3에서 사이트 위 메뉴에 메인 컬러(주황 기본 · 파랑 · 초록 · 빨강 · 노랑 · 보라 · 핑크 · 하늘)와 Light / Dark를 고르는 임시 미리보기를 넣었다(`src/styles/temp-theme.css`). 라운드 Small(`radius.base` 10) · Medium(16) · Large(20, Button · Badge · Checkbox · SegmentedControl · Counter · Tooltip은 완전히 둥글게, Small은 Chip · Calendar 날짜를 radius.md로)도 같은 메뉴에서 고른다(`src/app/globals.css`). 다크모드는 MVP 밖이라 느낌만 보는 용도이고, 정식으로 할지는 9차 미팅에서 정한다. 사이트 설명 문구는 모두 "~한다"체로 쓴다.
 - 7차 미팅에서 `docs/PATTERNS.md`의 `[결정 필요]` 3묶음은 규칙 담당이 정하기로 함. 새 화면 성격 5개를 확정했고, 상태 화면 버튼은 `button-outline-md`로 정했다. `button-outline-md`는 `DESIGN.md` v0.6에 추가했다.
 - 규칙 문서 형식 통일은 `docs/CONVENTIONS.md` "MD 작성"을 따른다
 - 4-2(`/ui-review`)가 머지되면 `AGENTS.md`에 두 가지를 더한다: 규칙 지도의 `docs/EVAL.md` 줄, "역할과 작업 범위"의 "화면 1개 = `screen/` 브랜치 1개"에 평가는 평가 브랜치 하나에 모은다는 예외. 두 브랜치가 같은 파일을 고치지 않게 4-2 뒤로 미뤘다.

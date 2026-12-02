@@ -10,7 +10,7 @@ import { Button } from "./button";
 // 글자는 왼쪽(굵기 500, 임시), 버튼은 오른쪽 끝에 둔다. 글자가 길면 여러 줄로 내려간다
 // 버튼은 Button xs(32) staticWhiteWeak(어두운 면 위 흰 막, 임시). 위아래 여백 14(임시)
 const DURATION = 4000;
-// 사라지는 시간: DESIGN.md "나타나고 사라지는 값" Toast d2. 움직임 값은 DESIGN.md motion · 움직임 규칙은 web.css
+// 사라지는 시간: DESIGN.md "나타나고 사라지는 값" Toast d2. 움직임 값은 DESIGN.md motion · 움직임 규칙은 globals.css
 const EXIT_MS = 100;
 
 export type ToastOptions = {
