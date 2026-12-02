@@ -59,10 +59,10 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
       data-slot="tabs-trigger"
       className={cn(
         "relative flex items-center justify-center whitespace-nowrap disabled:text-disabled",
-        "px-10 font-(--tabs-unselected-font-weight) transition-colors duration-(--duration-d4) aria-selected:text-neutral",
+        "px-10 transition-colors duration-(--duration-d4) aria-selected:text-neutral",
         size === "md"
-          ? "h-(--tabs-md-height) text-label-base aria-selected:font-(--tabs-md-typography-font-weight) text-(--tabs-md-unselected-text-color) disabled:text-(--tabs-md-disabled-text-color)"
-          : "h-(--tabs-sm-height) text-label-md aria-selected:font-(--tabs-sm-typography-font-weight) text-(--tabs-sm-unselected-text-color) disabled:text-(--tabs-sm-disabled-text-color)",
+          ? "h-(--tabs-md-height) text-label-base font-(--tabs-md-unselected-font-weight) aria-selected:font-(--tabs-md-typography-font-weight) text-(--tabs-md-unselected-text-color) disabled:text-(--tabs-md-disabled-text-color)"
+          : "h-(--tabs-sm-height) text-label-md font-(--tabs-sm-unselected-font-weight) aria-selected:font-(--tabs-sm-typography-font-weight) text-(--tabs-sm-unselected-text-color) disabled:text-(--tabs-sm-disabled-text-color)",
         layout === "fill" && "flex-1",
         className,
       )}

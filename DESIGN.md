@@ -95,6 +95,7 @@ colors:
   "palette.static-black-alpha-900": "#000000d0"
   "palette.static-white": "#ffffff"
   "palette.static-white-alpha-300": "#ffffff2e"   # Spinner staticWhite 트랙
+  "palette.static-white-alpha-400": "#ffffff47"   # 어두운 면 위 흰 막 버튼 눌림
 
   # ── 대표 컬러 ──
   "brand.primary": "{colors.palette.orange-600}"
@@ -189,12 +190,12 @@ colors:
   "stroke.warning-solid": "{colors.palette.yellow-700}"
   "stroke.warning-weak": "{colors.palette.yellow-300}"
 
-  # 상태 · 버튼 보조 색(2-3에서 정함)
+  # 상태 · 버튼 보조 색
   "fg.disabled-subtle": "{colors.palette.gray-500}"
   "stroke.unselected": "{colors.palette.gray-500}"
   "fg.unselected": "{colors.palette.gray-500}"
   "bg.static-white-weak": "{colors.palette.static-white-alpha-300}"
-  "bg.static-white-weak-pressed": "#ffffff47"
+  "bg.static-white-weak-pressed": "{colors.palette.static-white-alpha-400}"
   "bg.button-weak": "{colors.palette.gray-300}"
   "bg.button-weak-pressed": "{colors.palette.gray-400}"
 
@@ -571,7 +572,7 @@ components:
     minHeight: 32px
     gap: "{spacing.space.10}"
 
-  # ── 2-3에서 정한 값(9차 미팅에서 MVP에 넣기로 함). 크기 · 상태가 여럿이면 속성 이름에 붙인다 ──
+  # ── 위에 없는 MVP 컴포넌트 값. 크기 · 상태가 여럿이면 속성 이름에 붙인다 ──
   button:
     lgRounded: "{rounded.radius.md}"
     smRounded: "{rounded.radius.sm}"
@@ -593,13 +594,13 @@ components:
     ghostDisabledColor: "{colors.fg.disabled-subtle}"
   chip:
     height: 36px
-    outlineSelectedColor: "{colors.palette.brand-600}"
+    outlineSelectedColor: "{colors.fg.brand}"
     outlineSelectedRingWidth: 0.5px
   bottom-navigation:
     height: 56px
     iconSize: 24px
     selectedIconStroke: 2.25
-    unselectedIconColor: "{colors.palette.gray-500}"
+    unselectedIconColor: "{colors.fg.unselected}"
   select:
     plainHeight: 32px
     menuMinWidth: 120px
@@ -617,23 +618,23 @@ components:
     dotSize: 6px
     dotActiveWidth: 16px
     dotGap: "{spacing.space.6}"
-    dotColor: "{colors.palette.gray-400}"
+    dotColor: "{colors.stroke.neutral-weak}"
     countInset: "{spacing.space.12}"
   badge:
     fontWeight: 700
     weakFontWeight: 500
     outlineNeutralBorderColor: "{colors.stroke.neutral-weak}"
-    weakNeutralBackgroundColor: "{colors.palette.gray-300}"
-    weakBrandBackgroundColor: "{colors.palette.brand-200}"
-    weakInformativeBackgroundColor: "{colors.palette.blue-200}"
-    weakPositiveBackgroundColor: "{colors.palette.green-200}"
-    weakWarningBackgroundColor: "{colors.palette.yellow-200}"
-    weakCriticalBackgroundColor: "{colors.palette.red-200}"
+    weakNeutralBackgroundColor: "{colors.bg.neutral-weak-pressed}"
+    weakBrandBackgroundColor: "{colors.bg.brand-weak-pressed}"
+    weakInformativeBackgroundColor: "{colors.bg.informative-weak-pressed}"
+    weakPositiveBackgroundColor: "{colors.bg.positive-weak-pressed}"
+    weakWarningBackgroundColor: "{colors.bg.warning-weak-pressed}"
+    weakCriticalBackgroundColor: "{colors.bg.critical-weak-pressed}"
   switch:
     labelFontWeight: 500
-    disabledOffTrackColor: "{colors.palette.gray-400}"
-    disabledOnTrackColor: "{colors.palette.brand-300}"
-    disabledThumbColor: "{colors.palette.gray-100}"
+    disabledOffTrackColor: "{colors.stroke.neutral-weak}"
+    disabledOnTrackColor: "{colors.stroke.brand-weak}"
+    disabledThumbColor: "{colors.bg.neutral-muted}"
   textarea:
     autoMinHeight: 95px
     fixedHeight: 70px
@@ -646,9 +647,10 @@ components:
     daySize: 44px
     disabledTextColor: "{colors.fg.disabled}"
   radio:
-    disabledDotColor: "{colors.palette.gray-400}"
+    disabledDotColor: "{colors.stroke.neutral-weak}"
   tabs:
-    unselectedFontWeight: 600
+    mdUnselectedFontWeight: 600
+    smUnselectedFontWeight: 600
     mdIndicatorWidth: 2px
     smIndicatorWidth: 3px
   field:
@@ -663,7 +665,7 @@ components:
     neutralFontWeight: 600
   checkbox:
     ghostGap: "{spacing.space.4}"
-    ghostMdBoxSize: "var(--checkbox-md-size)"
+    ghostMdBoxSize: "{components.checkbox-md.size}"
   counter:
     height: 40px
     padding: "{spacing.space.4}"
@@ -684,7 +686,7 @@ components:
   number-keypad:
     keyHeight: 56px
     iconSize: 24px
-    deleteIconColor: "{colors.palette.gray-500}"
+    deleteIconColor: "{colors.fg.unselected}"
   progress-bar:
     smHeight: 4px
     mdHeight: 8px
@@ -967,7 +969,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Skeleton | 라운드 8 · 16 · full |
 | Card | 라운드 16 · 여백 16 · 배경 `bg.layer-default` · 테두리 `stroke.neutral-weak` 1px · 그림자 없음 · 안 이미지 라운드 `radius.sm` |
 
-- 위 표에 없는 MVP 38개의 세부 값(크기 · 간격 · 색)은 YAML `components`의 "2-3에서 정한 값" 묶음이 기준이다
+- 위 표에 없는 MVP 38개의 세부 값(크기 · 간격 · 색)은 YAML `components`의 "위에 없는 MVP 컴포넌트 값" 묶음이 기준이다
 
 ### 컴포넌트별 사용 규칙
 

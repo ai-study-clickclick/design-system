@@ -13,9 +13,9 @@ import { Board, Example, Part, Phone, fakeLogos } from "../gallery";
 const variants = ["primary", "primaryWeak", "neutral", "secondary", "critical", "outline"] as const;
 const sizeTitle = {
   lg: "size=lg · 높이 52 · 라운드 12 · 글자 18 · 하단 고정",
-  md: "size=md · 높이 44 · 라운드 10(임시) · 글자 14 · 본문 · 상태 화면",
-  sm: "size=sm · 높이 36 · 라운드 8 · 글자 14(임시) · 카드 · 목록 안",
-  xs: "size=xs · 높이 32 · 라운드 6 · 글자 14(임시) · Toast · 좁은 자리",
+  md: "size=md · 높이 44 · 라운드 10 · 글자 14 · 본문 · 상태 화면",
+  sm: "size=sm · 높이 36 · 라운드 8 · 글자 14 · 카드 · 목록 안",
+  xs: "size=xs · 높이 32 · 라운드 8 · 글자 14 · Toast · 좁은 자리",
 };
 const labels = { primary: "송금하기", primaryWeak: "혜택 보기", neutral: "계좌 연결", secondary: "취소", critical: "해지하기", outline: "다시 시도" };
 

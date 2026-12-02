@@ -82,6 +82,7 @@
   --palette-static-black-alpha-900: #000000d0;
   --palette-static-white: #ffffff;
   --palette-static-white-alpha-300: #ffffff2e;
+  --palette-static-white-alpha-400: #ffffff47;
   /* 대표 컬러 */
   --brand-primary: var(--palette-orange-600);
   /* 2단 쓰임새 색 */
@@ -173,7 +174,7 @@
   --stroke-unselected: var(--palette-gray-500);
   --fg-unselected: var(--palette-gray-500);
   --bg-static-white-weak: var(--palette-static-white-alpha-300);
-  --bg-static-white-weak-pressed: #ffffff47;
+  --bg-static-white-weak-pressed: var(--palette-static-white-alpha-400);
   --bg-button-weak: var(--palette-gray-300);
   --bg-button-weak-pressed: var(--palette-gray-400);
   /* 글자 */
@@ -524,12 +525,12 @@
   --icon-button-md-icon-size: 24px;
   --icon-button-ghost-disabled-color: var(--fg-disabled-subtle);
   --chip-height: 36px;
-  --chip-outline-selected-color: var(--palette-brand-600);
+  --chip-outline-selected-color: var(--fg-brand);
   --chip-outline-selected-ring-width: 0.5px;
   --bottom-navigation-height: 56px;
   --bottom-navigation-icon-size: 24px;
   --bottom-navigation-selected-icon-stroke: 2.25;
-  --bottom-navigation-unselected-icon-color: var(--palette-gray-500);
+  --bottom-navigation-unselected-icon-color: var(--fg-unselected);
   --select-plain-height: 32px;
   --select-menu-min-width: 120px;
   --select-menu-item-height: 40px;
@@ -544,21 +545,21 @@
   --carousel-dot-size: 6px;
   --carousel-dot-active-width: 16px;
   --carousel-dot-gap: var(--space-6);
-  --carousel-dot-color: var(--palette-gray-400);
+  --carousel-dot-color: var(--stroke-neutral-weak);
   --carousel-count-inset: var(--space-12);
   --badge-font-weight: 700;
   --badge-weak-font-weight: 500;
   --badge-outline-neutral-border-color: var(--stroke-neutral-weak);
-  --badge-weak-neutral-background-color: var(--palette-gray-300);
-  --badge-weak-brand-background-color: var(--palette-brand-200);
-  --badge-weak-informative-background-color: var(--palette-blue-200);
-  --badge-weak-positive-background-color: var(--palette-green-200);
-  --badge-weak-warning-background-color: var(--palette-yellow-200);
-  --badge-weak-critical-background-color: var(--palette-red-200);
+  --badge-weak-neutral-background-color: var(--bg-neutral-weak-pressed);
+  --badge-weak-brand-background-color: var(--bg-brand-weak-pressed);
+  --badge-weak-informative-background-color: var(--bg-informative-weak-pressed);
+  --badge-weak-positive-background-color: var(--bg-positive-weak-pressed);
+  --badge-weak-warning-background-color: var(--bg-warning-weak-pressed);
+  --badge-weak-critical-background-color: var(--bg-critical-weak-pressed);
   --switch-label-font-weight: 500;
-  --switch-disabled-off-track-color: var(--palette-gray-400);
-  --switch-disabled-on-track-color: var(--palette-brand-300);
-  --switch-disabled-thumb-color: var(--palette-gray-100);
+  --switch-disabled-off-track-color: var(--stroke-neutral-weak);
+  --switch-disabled-on-track-color: var(--stroke-brand-weak);
+  --switch-disabled-thumb-color: var(--bg-neutral-muted);
   --textarea-auto-min-height: 95px;
   --textarea-fixed-height: 70px;
   --segmented-control-md-item-height: 36px;
@@ -567,8 +568,9 @@
   --segmented-control-sm-padding: var(--space-2);
   --calendar-day-size: 44px;
   --calendar-disabled-text-color: var(--fg-disabled);
-  --radio-disabled-dot-color: var(--palette-gray-400);
-  --tabs-unselected-font-weight: 600;
+  --radio-disabled-dot-color: var(--stroke-neutral-weak);
+  --tabs-md-unselected-font-weight: 600;
+  --tabs-sm-unselected-font-weight: 600;
   --tabs-md-indicator-width: 2px;
   --tabs-sm-indicator-width: 3px;
   --field-icon-size: 20px;
@@ -595,7 +597,7 @@
   --info-row-gap: var(--space-16);
   --number-keypad-key-height: 56px;
   --number-keypad-icon-size: 24px;
-  --number-keypad-delete-icon-color: var(--palette-gray-500);
+  --number-keypad-delete-icon-color: var(--fg-unselected);
   --progress-bar-sm-height: 4px;
   --progress-bar-md-height: 8px;
   --tooltip-max-width: 240px;

@@ -9,9 +9,9 @@ import { Field, fieldBoxClass, fieldIconClass, useFieldIds, type FieldProps } fr
 import { ListItem } from "./list-item";
 
 // Select: 입력 버튼(고른 값만 보임)을 누르면 BottomSheet로 선택 목록이 열린다(box)
-// plain(임시)은 버튼 바로 아래에 작은 드롭다운으로 연다. 정렬 · 필터처럼 고를 것이 적고 화면 흐름을 끊지 않아야 할 때
+// plain은 버튼 바로 아래에 작은 드롭다운으로 연다. 정렬 · 필터처럼 고를 것이 적고 화면 흐름을 끊지 않아야 할 때
 // label · placeholder · errorMessage · invalid · disabled(3-2 비교표)
-// variant box(입력칸, 기본) · plain(테두리 없는 작은 글자, 정렬 · 필터 등). plain은 3-2 · DESIGN.md에 없는 임시 추가
+// variant box(입력칸, 기본) · plain(테두리 없는 작은 글자, 정렬 · 필터 등). plain 드롭다운은 DESIGN.md Select 예외(9차 미팅)
 // plain 글자는 fg.neutral-muted(box 값보다 한 단계 연하게), 화살표는 box와 같은 fieldIconClass
 // 시트 안 선택 목록은 ListItem selected(오른쪽 끝 체크: 꺼짐 · 켜짐)
 export type SelectOption = { value: string; label: React.ReactNode; disabled?: boolean };
