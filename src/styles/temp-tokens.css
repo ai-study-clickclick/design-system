@@ -1,0 +1,376 @@
+/* 임시 토큰. DESIGN.md에 값이 아직 없어 SEED 값으로 둔다(2-3) */
+/* DESIGN.md에 들어가면 이 파일에서 지우고 /sync로 만든 tokens.css 값을 쓴다 */
+/* 이름은 docs/CONVENTIONS.md "디자인 토큰"을 따른다 */
+
+:root {
+  /* Button md 라운드 10(DESIGN.md 8에서 바꾸기로 함, 8차 확정 전). outline md도 같은 크기. 값은 아래 "라운드 단계"에서 계산 */
+  /* 버튼 크기별 라운드: lg radius.md · sm · xs radius.sm(작아지면 라운드도 작게) */
+  --button-lg-rounded: var(--radius-md);
+  --button-sm-rounded: var(--radius-sm);
+  --button-xs-rounded: var(--radius-sm);
+  /* Button sm: 높이 36 · 라운드 8 · 좌우 14 · 글자 14 (SEED ActionButton small, 3-2 · DESIGN.md 추가 요청) */
+  --button-sm-height: 36px;
+  /* Button xs: 높이 32 · 라운드 8(sm과 같음, 더 크게는 두지 않음) · 좌우 12 · 글자 14. Toast 버튼 등 */
+  --button-xs-height: 32px;
+
+
+  /* MVP 19개 밖 임시 추가 컴포넌트(Divider · Accordion · Stepper · IconButton · TextButton · Chip · BottomNavigation) */
+  --divider-thick-height: var(--space-8);
+  /* Divider 세로 줄: 굵기 2 · 높이 12, 점(bullet) 3 */
+  --divider-vertical-width: 2px;
+  --divider-vertical-height: 12px;
+  --divider-dot-size: 3px;
+  --stepper-height: var(--space-4);
+  /* IconButton: 보이는 크기 sm 32 · md 40, 누르는 영역은 44까지 넓힌다((44 − 크기) ÷ 2) */
+  --icon-button-sm-size: 32px;
+  --icon-button-md-size: 40px;
+  --icon-button-sm-icon-size: 20px;
+  --icon-button-md-icon-size: 24px;
+  --icon-button-sm-hit-inset: calc((var(--space-touch-min) - var(--icon-button-sm-size)) / 2);
+  --icon-button-md-hit-inset: calc((var(--space-touch-min) - var(--icon-button-md-size)) / 2);
+  --chip-height: 36px;
+  --bottom-navigation-height: 56px;
+  --bottom-navigation-icon-size: 24px;
+  --bottom-navigation-selected-icon-stroke: 2.25;
+  --bottom-navigation-bottom: env(safe-area-inset-bottom);
+
+  /* Select plain: 테두리 없는 작은 선택 높이 32 (임시) */
+  --select-plain-height: 32px;
+  /* Select plain 드롭다운: 최소 폭 120(긴 항목이 있으면 내용만큼 늘어남) · 줄 높이 40 · 체크 아이콘 16 */
+  --select-menu-min-width: 120px;
+  /* 버튼 로딩(DESIGN.md "로딩과 알림 시간" 값을 코드가 읽도록 토큰으로): 1초 뒤 Spinner · 한 번 보이면 최소 0.4초 유지 */
+  --loading-delay: 1000ms;
+  --loading-min-visible: 400ms;
+  /* Carousel 넘김: 이동 시간 0.25초 · 폭의 15% 넘게 끌면 다음 장 · 4px 넘게 움직여야 끌기로 봄(그 안은 누름) */
+  --carousel-duration: 250ms;
+  --carousel-swipe-threshold: 0.15;
+  --carousel-drag-slop: 4px;
+  /* 글자 굵기: Badge solid · outline 700 · weak 500, Switch 라벨 500 */
+  --badge-font-weight: 700;
+  --badge-weak-font-weight: 500;
+  --switch-label-font-weight: 500;
+  --select-menu-item-height: 40px;
+  --select-menu-icon-size: 16px;
+
+
+
+  /* BottomSheet: 최대 높이 = 화면 − 위 여백 48. 최소 높이는 아래 bottom-sheet-min-height(240) */
+  /* 아래 여백: 버튼이 없으면 내용 아래 24, 버튼이 있으면 버튼 아래 16. 둘 다 기기 안전 영역만큼 더한다 */
+  --bottom-sheet-max-height: calc(100dvh - 48px);
+  --bottom-sheet-content-bottom: calc(24px + env(safe-area-inset-bottom));
+  --bottom-sheet-footer-bottom: calc(16px + env(safe-area-inset-bottom));
+
+  /* Textarea: DESIGN.md 본문 값(YAML 토큰 없음). autoSize 켬 최소 3줄 95, 끔 2줄 70 */
+  --textarea-auto-min-height: 95px;
+  --textarea-fixed-height: 70px;
+
+  /* SegmentedControl: 안쪽 칸 높이 md 36 · sm 28, 바깥 라운드 md 10 (MVP 밖 임시). 바깥 높이 = 칸 + 여백 2개(md 44 · sm 32) */
+  --segmented-control-md-item-height: 36px;
+  --segmented-control-sm-item-height: 28px;
+
+  /* Calendar (SEED 값 참고, MVP 밖 추가 컴포넌트) */
+  --calendar-day-size: 44px;
+}
+
+
+/* 상태 색 기준(한나 요청, DESIGN.md "상태와 피드백" 반영 전)
+   비활성: 상자 gray-200 → 300(글자 fg.disabled는 tokens.css gray-600 그대로). 버튼 · 입력 · 체크박스 · 라디오 등 bg.disabled를 쓰는 곳이 모두 함께 바뀐다
+   비활성 글자 · 아이콘은 두 단계: 글자와 함께 있는 요소 fg.disabled(gray-600) · 아이콘 · 탭처럼 혼자 있는 요소 fg.disabled-subtle(gray-500)
+   미선택 · 꺼짐: 체크박스 · 라디오 테두리, Ghost 체크, 목록 선택 체크(꺼짐)가 같은 색(gray-500)을 쓴다 */
+:root {
+  --bg-disabled: var(--palette-gray-300);
+  --fg-disabled-subtle: var(--palette-gray-500);
+  --stroke-unselected: var(--palette-gray-500);
+  --fg-unselected: var(--palette-gray-500);
+  /* 라디오 비활성 안쪽 점: 비활성 상자보다 한 단계 진하게(상자 gray-300 · 점 gray-400) */
+  --radio-disabled-dot-color: var(--palette-gray-400);
+  /* Calendar 지난 날 · 다른 달 날짜 */
+  --calendar-disabled-text-color: var(--fg-disabled);
+  /* Tabs 미선택: 굵기 600(색은 tokens.css fg.neutral-subtle 그대로), 비활성은 gray-500으로 미선택보다 연하게 */
+  --tabs-unselected-font-weight: 600;
+  /* Tabs line 선택 줄 굵기: md 2 · sm 3 */
+  --tabs-md-indicator-width: 2px;
+  --tabs-sm-indicator-width: 3px;
+  /* Avatar sm: 목록 줄 앞 40 */
+  --avatar-sm-size: 40px;
+  /* ListItem 앞 요소와 제목 사이 10 */
+  --list-item-prefix-gap: var(--space-10);
+  /* Badge outline neutral 테두리: stroke.neutral-muted → stroke.neutral-weak */
+  --badge-outline-neutral-border-color: var(--stroke-neutral-weak);
+  /* Badge weak 배경: 톤마다 한 단계 진하게(100 → 200, neutral 200 → 300) */
+  --badge-weak-neutral-background-color: var(--palette-gray-300);
+  --badge-weak-brand-background-color: var(--palette-brand-200);
+  --badge-weak-informative-background-color: var(--palette-blue-200);
+  --badge-weak-positive-background-color: var(--palette-green-200);
+  --badge-weak-warning-background-color: var(--palette-yellow-200);
+  --badge-weak-critical-background-color: var(--palette-red-200);
+  --tabs-md-disabled-text-color: var(--fg-disabled-subtle);
+  --tabs-sm-disabled-text-color: var(--fg-disabled-subtle);
+  /* ListItem 제목: 굵기 Medium(500) */
+  --list-item-typography-font-weight: 500;
+  /* Toast 본문: 한 단계 굵게(emphasis 500) */
+  --toast-typography-font-weight: var(--typography-emphasis-md-font-weight);
+  /* 어두운 면(Toast 등) 위의 흰 막 버튼 */
+  --bg-static-white-weak: var(--palette-static-white-alpha-300);
+  --bg-static-white-weak-pressed: #ffffff47;
+  /* 입력칸 오른쪽 아이콘(Select · DateInput): 크기 · 색 하나로 */
+  --field-icon-size: 20px;
+  --field-icon-color: var(--fg-neutral-subtle);
+  /* ListItem 이동 화살표 · Card 이동 화살표: 24 → 20 */
+  --chevron-size: 20px;
+  /* ListItem 오른쪽 값과 이동 화살표 사이: 목록 간격 12의 반 */
+  --list-item-suffix-gap: var(--space-6);
+  /* SegmentedControl 바깥 라운드: md 10 · sm 8(작은 크기는 라운드도 작게). 여백 md 4 · sm 2. 칸 라운드 = 바깥 라운드 − 여백(같은 중심, DESIGN.md "Shapes" 안쪽 라운드) */
+  --segmented-control-md-padding: var(--space-4);
+  --segmented-control-sm-padding: var(--space-2);
+  --segmented-control-md-item-rounded: calc(var(--segmented-control-rounded) - var(--segmented-control-md-padding));
+  --segmented-control-sm-item-rounded: calc(var(--segmented-control-sm-rounded) - var(--segmented-control-sm-padding));
+  /* TopBar 아이콘: 기본 24, 선 하나짜리(꺾쇠 · X)는 면적이 작아 보여 26으로 시각 보정. 선 굵기는 크기와 상관없이 2px(icon-fixed-stroke) */
+  --top-bar-icon-size: 24px;
+  --top-bar-icon-optical-size: 26px;
+  /* 입력칸 라벨: 굵기 700 → 600 */
+  --field-label-font-weight: 600;
+  /* 입력칸 placeholder: 굵기 한 단계(500) */
+  --input-placeholder-font-weight: 500;
+  /* 회색 연한 버튼(Button secondary · IconButton weak): gray-200 → 300, 눌림 300 → 400 */
+  --bg-button-weak: var(--palette-gray-300);
+  --bg-button-weak-pressed: var(--palette-gray-400);
+  /* TextButton neutral: fg.neutral-subtle → fg.neutral-muted(한 단계 진하게) */
+  --text-button-neutral-color: var(--fg-neutral-muted);
+  /* Toast: 버튼 Button xs(32), 위아래 여백 14 */
+  --toast-padding-y: var(--space-14);
+  /* BottomNavigation 미선택 아이콘: gray-500(글자는 fg.neutral-subtle), 눌림 면은 위아래 4 · 좌우 8 띄우고 라운드 radius.sm */
+  --bottom-navigation-unselected-icon-color: var(--palette-gray-500);
+  /* 큰 제목 화면: Top bar 아래 ~ 제목 위 40(임시 기준, DESIGN.md 반영 전) */
+  --space-nav-to-large-title: var(--space-40);
+  /* BottomSheet 안쪽 좌우 여백 16 → 20. 시트 안 ListItem도 같은 여백으로 맞춘다 */
+  --bottom-sheet-padding: var(--space-20);
+  /* Chip outline 켜짐: 테두리 1.5(1 + 안쪽 링 0.5) · 줄과 글자 brand-600 */
+  --chip-outline-selected-color: var(--palette-brand-600);
+  --chip-outline-selected-ring-width: 0.5px;
+  /* IconButton ghost 비활성 아이콘: fg.disabled보다 한 단계 연하게 */
+  --icon-button-ghost-disabled-color: var(--fg-disabled-subtle);
+  /* TextButton neutral 굵기: 700 → 600(brand는 700 그대로) */
+  --text-button-neutral-font-weight: 600;
+  /* Checkbox ghost: 체크와 글자 사이 4(square는 8). 상자 자리는 md 20 · lg 24
+     CheckboxGroup(부모 square 아래 자식 묶음) 안에서는 자식 ghost의 상자 자리 · 간격을 부모 lg(24 · 8)에 맞춰 체크 가운데와 글자 시작을 맞춘다 */
+  --checkbox-ghost-gap: var(--space-4);
+  --checkbox-ghost-md-box-size: var(--checkbox-md-size);
+  /* Switch 비활성: 투명도 대신 색으로. 꺼짐 트랙 gray-400 · 켜짐 트랙 brand-300 · 손잡이 gray-100(그림자 없음) */
+  --switch-disabled-off-track-color: var(--palette-gray-400);
+  --switch-disabled-on-track-color: var(--palette-brand-300);
+  --switch-disabled-thumb-color: var(--palette-gray-100);
+  /* BottomSheet 최소 높이 */
+  --bottom-sheet-min-height: 240px;
+  /* 카드 안 이미지: 바깥 − 여백이 0 이하라 최소값 radius.sm 8(임시 기준, DESIGN.md "Shapes"는 0) */
+  --card-image-rounded: var(--radius-sm);
+  /* Counter(수량 조절, 임시): 회색 바탕 한 덩어리 안에 − · 흰 숫자 칸(그림자 없음) · +. 높이 40 · 안쪽 여백 4 · 버튼 폭 36 · 숫자 칸 최소 폭 48 · 아이콘 16 */
+  --counter-height: 40px;
+  --counter-padding: var(--space-4);
+  --counter-button-width: 36px;
+  --counter-value-min-width: 48px;
+  --counter-icon-size: 16px;
+  /* Carousel(이미지 슬라이드, 임시): 라운드 radius.lg(카드와 같음), 점 6 · 지금 장 16 · 점 사이 6 · 슬라이드와 점 사이 12, "1 / 3" 표시는 모서리에서 12 */
+  --carousel-rounded: var(--radius-lg);
+  --carousel-gap: var(--space-12);
+  --carousel-dot-size: 6px;
+  --carousel-dot-active-width: 16px;
+  --carousel-dot-gap: var(--space-6);
+  --carousel-dot-color: var(--palette-gray-400);
+  --carousel-count-inset: var(--space-12);
+}
+
+@theme inline {
+  --border-color-unselected: var(--stroke-unselected);
+  --text-color-unselected: var(--fg-unselected);
+  --text-color-disabled-subtle: var(--fg-disabled-subtle);
+  --background-color-static-white-weak: var(--bg-static-white-weak);
+  --background-color-static-white-weak-pressed: var(--bg-static-white-weak-pressed);
+  --spacing-nav-to-large-title: var(--space-nav-to-large-title);
+  --background-color-button-weak: var(--bg-button-weak);
+  --background-color-button-weak-pressed: var(--bg-button-weak-pressed);
+}
+
+/* corner smoothing: 8차 미팅 결정으로 보정 버전(Adjusted)을 늘 적용한다
+   superellipse + 라운드 1.45배. 피그마 60%처럼 곡선이 라운드 값 바깥에서 시작하는 것을 흉내 낸다(근사값)
+   토큰 값(피그마와 같은 값)은 바꾸지 않고, 보정은 웹에서 그릴 때만 한다
+   예외: 완전히 둥근 모서리(radius.full 9999)는 보정하지 않고 원 그대로 둔다 */
+@layer base {
+  * {
+    corner-shape: superellipse(1.6);
+  }
+  .rounded-full,
+  .rounded-l-full,
+  .rounded-r-full {
+    corner-shape: round;
+  }
+}
+
+/* 라운드 단계: radius.base에 비율을 곱해 다시 계산한다(DESIGN.md `rounded` 비율). 숫자를 직접 쓰지 않아 테마가 radius.base를 바꾸면 함께 바뀐다
+   corner-shape를 지원하는 브라우저(크롬 계열)에서만 1.45배로 키운다. Safari · Firefox는 곡선 보정이 없으므로 원래 값 그대로 그려 비슷하게 보이게 한다 */
+html:root {
+  --corner-comp: 1;
+  --radius-xs: calc(var(--radius-base) * 0.375 * var(--corner-comp));
+  --radius-sm: calc(var(--radius-base) * 0.5 * var(--corner-comp));
+  --radius-md: calc(var(--radius-base) * 0.75 * var(--corner-comp));
+  --radius-lg: calc(var(--radius-base) * var(--corner-comp));
+  --radius-xl: calc(var(--radius-base) * 1.25 * var(--corner-comp));
+  --radius-2xl: calc(var(--radius-base) * 1.5 * var(--corner-comp));
+  /* Button md · SegmentedControl md 10(임시, radius.base의 0.625배) · SegmentedControl sm 8(radius.sm) */
+  --button-md-rounded: calc(var(--radius-base) * 0.625 * var(--corner-comp));
+  --segmented-control-rounded: calc(var(--radius-base) * 0.625 * var(--corner-comp));
+  --segmented-control-sm-rounded: var(--radius-sm);
+  /* Counter는 SegmentedControl md와 같은 라운드를 따른다 */
+  --counter-rounded: var(--segmented-control-rounded);
+  --counter-item-rounded: var(--segmented-control-md-item-rounded);
+  --badge-rounded: var(--radius-xs);
+  --checkbox-rounded: var(--radius-xs);
+  /* Select plain 드롭다운 */
+  --select-menu-rounded: var(--radius-md);
+  --select-menu-item-rounded: var(--radius-sm);
+  /* Chip · Calendar 날짜는 완전히 둥글게. 라운드 Small에서만 radius.md로 줄인다 */
+  --chip-rounded: var(--radius-full);
+  --calendar-day-rounded: var(--radius-full);
+}
+@supports (corner-shape: superellipse(1.6)) {
+  html:root {
+    --corner-comp: 1.45;
+  }
+}
+
+/* 임시 미리보기: 라운드 Small · Medium(기본) · Large. 사이트 위 메뉴(site-shell.tsx)가 html에 data-radius를 붙인다
+   radius.base만 바꾸고 단계는 위 계산을 따른다. Large는 버튼을 완전히 둥글게(radius.full) 한다 */
+html[data-radius="small"] {
+  --radius-base: 10px;
+  --chip-rounded: var(--radius-md);
+  --calendar-day-rounded: var(--radius-md);
+}
+html[data-radius="large"] {
+  --radius-base: 20px;
+  --button-lg-rounded: var(--radius-full);
+  --button-md-rounded: var(--radius-full);
+  --button-sm-rounded: var(--radius-full);
+  --button-xs-rounded: var(--radius-full);
+  --badge-rounded: var(--radius-full);
+  --checkbox-rounded: var(--radius-full);
+  --segmented-control-rounded: var(--radius-full);
+  --segmented-control-sm-rounded: var(--radius-full);
+  --segmented-control-md-item-rounded: var(--radius-full);
+  --segmented-control-sm-item-rounded: var(--radius-full);
+  --counter-item-rounded: var(--radius-full);
+  --tooltip-rounded: var(--radius-full);
+}
+/* 완전히 둥근 부품은 보정하지 않고 원 그대로 둔다(radius.full 예외와 같음) */
+html[data-radius="large"] :is([data-slot="button"], [data-slot="badge"], [data-slot="checkbox"] *, [data-slot="segmented-control"], [data-slot="segmented-control"] *, [data-slot="counter"], [data-slot="counter"] *, [data-slot="tooltip"]) {
+  corner-shape: round;
+}
+
+/* Chip · Calendar 날짜는 Small이 아니면 완전히 둥글어 보정하지 않는다 */
+html:not([data-radius="small"]) :is([data-slot="chip"], [data-slot="calendar"] td button) {
+  corner-shape: round;
+}
+
+/* 부모 square 아래 자식 묶음: 자식 ghost를 부모(lg)의 상자 자리 · 간격에 맞춘다 */
+[data-slot="checkbox-group"] {
+  --checkbox-ghost-md-box-size: var(--checkbox-lg-size);
+  --checkbox-ghost-gap: var(--checkbox-lg-gap);
+}
+
+/* Bottom sheet 안 ListItem은 시트 좌우 여백(20)에 맞춘다 */
+[data-slot="bottom-sheet"] {
+  --list-item-padding-x: var(--bottom-sheet-padding);
+}
+
+/* 아이콘을 키워도 선 굵기는 그대로(2px) 두는 클래스. 크기를 보정한 아이콘(TopBar 뒤로가기 · 닫기)에 쓴다 */
+.icon-fixed-stroke * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* 움직임: DESIGN.md 본문 "움직임 값" · "나타나고 사라지는 값" 표 값. YAML에 들어가면 tokens.css로 옮긴다 */
+:root {
+  --duration-d2: 100ms;
+  --duration-d3: 150ms;
+  --duration-d4: 200ms;
+  --duration-d6: 300ms;
+  --timing-function-enter: cubic-bezier(0, 0, 0.15, 1);
+  --timing-function-exit: cubic-bezier(0.35, 0, 1, 1);
+  --timing-function-enter-expressive: cubic-bezier(0.03, 0.4, 0.1, 1);
+}
+
+@keyframes ds-fade-in { from { opacity: 0; } }
+@keyframes ds-fade-out { to { opacity: 0; } }
+@keyframes ds-toast-in { from { opacity: 0; transform: scale(0.8); } }
+@keyframes ds-toast-out { to { opacity: 0; transform: scale(0.8); } }
+/* Accordion: 펼침 d4 enter, 접힘 d3 exit. 높이는 Radix가 준 값 */
+@keyframes ds-accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes ds-accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+[data-slot="accordion-content"][data-state="open"] { animation: ds-accordion-down var(--duration-d4) var(--timing-function-enter); }
+[data-slot="accordion-content"][data-state="closed"] { animation: ds-accordion-up var(--duration-d3) var(--timing-function-exit); }
+
+/* Modal은 가운데 정렬용 translate(-50%)를 함께 둔다 */
+@keyframes ds-modal-in { from { opacity: 0; transform: translate(-50%, -50%) scale(1.3); } }
+@keyframes ds-modal-out { to { opacity: 0; } }
+
+/* Toast: 나타남 d3 enter, 사라짐 d2 exit */
+[data-slot="toast"][data-state="open"] { animation: ds-toast-in var(--duration-d3) var(--timing-function-enter); }
+[data-slot="toast"][data-state="closed"] { animation: ds-toast-out var(--duration-d2) var(--timing-function-exit) forwards; }
+
+/* Modal: 뒤 배경 d2 enter, 내용 크기 1.3 → 1 d4 enter-expressive. 사라짐은 둘 다 d2 exit */
+[data-slot="modal-overlay"][data-state="open"] { animation: ds-fade-in var(--duration-d2) var(--timing-function-enter); }
+[data-slot="modal"][data-state="open"] { animation: ds-modal-in var(--duration-d4) var(--timing-function-enter-expressive); }
+[data-slot="modal-overlay"][data-state="closed"],
+[data-slot="modal"][data-state="closed"] { animation: ds-modal-out var(--duration-d2) var(--timing-function-exit) forwards; }
+
+/* Bottom sheet: vaul 기본 움직임(0.5초)을 덮어쓴다. 나타남 d6(뒤 배경 enter, 내용 enter-expressive), 사라짐 d4 exit */
+[data-vaul-overlay][data-state="open"] { animation-duration: var(--duration-d6); animation-timing-function: var(--timing-function-enter); }
+[data-vaul-drawer][data-state="open"] { animation-duration: var(--duration-d6); animation-timing-function: var(--timing-function-enter-expressive); }
+[data-vaul-overlay][data-state="closed"],
+[data-vaul-drawer][data-state="closed"] { animation-duration: var(--duration-d4); animation-timing-function: var(--timing-function-exit); }
+
+/* 동작 줄이기: 나타나고 사라지는 움직임을 끈다(docs/UX.md "사용자를 방해하지 않기") */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="toast"], [data-slot="modal"], [data-slot="accordion-content"], [data-slot="modal-overlay"], [data-vaul-overlay], [data-vaul-drawer] { animation: none !important; }
+}
+
+/* ── 리뷰 추천으로 더한 임시 컴포넌트 7개(토스 TDS · 당근 SEED 목록 비교). DESIGN.md · 3-2 비교표에 들어가면 옮긴다 ── */
+:root {
+  /* Result: 결과 · 상태 화면 가운데 묶음. 연한 색 원 56(진한 표시 28) · 아이콘과 제목 사이 20 · 제목과 설명 사이 8 · 버튼 위 24
+     화면 한가운데보다 살짝 위에 두려고 아래 여백 64를 더 준다(눈이 느끼는 가운데는 실제 가운데보다 위). 원은 bg.*-weak, 표시는 fg.brand · fg.critical · fg.neutral-subtle */
+  --result-screen-lift: 64px;
+  --result-icon-circle-size: 56px;
+  --result-icon-size: 28px;
+  --result-icon-gap: var(--space-20);
+  --result-text-gap: var(--space-8);
+  --result-action-gap: var(--space-24);
+  /* InfoRow: 라벨 - 값 한 줄. 줄 사이 12 · 라벨과 값 사이 최소 16 */
+  --info-list-gap: var(--space-12);
+  --info-row-gap: var(--space-16);
+  /* NumberKeypad: 키 높이 56 · 지우기 아이콘 24 / 견본 화면의 비밀번호 점 12 · 점 사이 16 */
+  --number-keypad-key-height: 56px;
+  --number-keypad-icon-size: 24px;
+  /* 지우기 아이콘은 숫자보다 두 단계 연한 회색(BottomNavigation 미선택 아이콘과 같은 gray-500) */
+  --number-keypad-delete-icon-color: var(--palette-gray-500);
+  /* ProgressBar: 높이 sm 4 · md 8 */
+  --progress-bar-sm-height: 4px;
+  --progress-bar-md-height: 8px;
+  /* Tooltip: 진한 회색 말풍선. 최대 폭 240 · 여백 위아래 8 좌우 12 · 라운드 radius.sm(라운드 Large는 완전히 둥글게) · 꼬리 12 × 6 */
+  --tooltip-max-width: 240px;
+  --tooltip-padding-y: var(--space-8);
+  --tooltip-padding-x: var(--space-12);
+  --tooltip-rounded: var(--radius-sm);
+  --tooltip-arrow-width: 12px;
+  --tooltip-arrow-height: 6px;
+  /* NotificationBadge: 점 7 · 숫자 높이 18(좌우 5) */
+  --notification-badge-dot-size: 7px;
+  --notification-badge-count-height: 18px;
+  --notification-badge-count-padding-x: 5px;
+}
+
+/* Result 등장: 원이 커지며 나타나고(d6 enter-expressive) 안의 표시가 조금 늦게 튀어나온다 */
+@keyframes ds-result-circle-in { from { opacity: 0; transform: scale(0.6); } }
+@keyframes ds-result-mark-in { 0% { opacity: 0; transform: scale(0.4); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: scale(1); } }
+[data-slot="result-icon"] { animation: ds-result-circle-in var(--duration-d6) var(--timing-function-enter-expressive) both; }
+[data-slot="result-icon"] > * { animation: ds-result-mark-in var(--duration-d6) var(--timing-function-enter) 150ms both; }
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="result-icon"], [data-slot="result-icon"] > * { animation: none; }
+}

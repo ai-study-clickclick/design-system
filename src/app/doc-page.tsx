@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
 import { neighbors } from "./site-nav";
 import TocNav from "./toc-nav";
 
@@ -12,6 +13,7 @@ export default function DocPage({
   title,
   description,
   toc,
+  wide,
   children,
 }: {
   href: string;
@@ -19,13 +21,15 @@ export default function DocPage({
   title: string;
   description: string;
   toc: TocItem[];
+  /** 컴포넌트 갤러리처럼 견본이 넓은 문서는 본문 최대 폭과 오른쪽 목차를 두지 않는다 */
+  wide?: boolean;
   children: React.ReactNode;
 }) {
   const { prev, next } = neighbors(href);
 
   return (
     <div className="flex gap-40">
-      <article className="min-w-0 max-w-[760px] flex-1 py-40">
+      <article className={`min-w-0 flex-1 py-40 ${wide ? "" : "max-w-[760px]"}`}>
         <p className="text-label-md text-neutral-muted">{category}</p>
         <h1 className="mt-8 text-title-lg">{title}</h1>
         <p className="mt-8 text-body-md text-neutral-muted">{description}</p>
@@ -53,7 +57,7 @@ export default function DocPage({
         )}
       </article>
 
-      {toc.length > 0 && (
+      {!wide && toc.length > 0 && (
         <aside className="sticky top-56 hidden h-fit w-[180px] shrink-0 py-40 xl:block">
           <TocNav toc={toc} />
         </aside>
@@ -63,10 +67,18 @@ export default function DocPage({
 }
 
 // 본문 안의 장 제목. 목차 링크가 이 id로 이동한다(위 메뉴 높이만큼 띄워 멈춤)
-export function Section({ id, title, description, children }: { id: string; title: string; description?: string; children: React.ReactNode }) {
+// temp: MVP 19개 밖에서 임시로 더한 컴포넌트. 제목 오른쪽에 "임시 추가" 태그를 붙인다(팀 확정 전)
+export function Section({ id, title, description, temp, children }: { id: string; title: string; description?: string; temp?: boolean; children: React.ReactNode }) {
   return (
     <section id={id} className="mt-56 scroll-mt-64 first:mt-0">
-      <h2 className="text-title-sm">{title}</h2>
+      <h2 className="flex items-center gap-8 text-title-sm">
+        {title}
+        {temp && (
+          <Badge variant="weak" tone="warning">
+            임시 추가
+          </Badge>
+        )}
+      </h2>
       {description && <p className="mt-4 text-body-md text-neutral-muted">{description}</p>}
       <div className="mt-16">{children}</div>
     </section>
