@@ -1,11 +1,11 @@
 import { Check } from "lucide-react";
 import { cn } from "./cn";
 
-// Result: 결과 · 상태 화면 가운데 묶음(완료 · 비어 있음 · 실패 · 이용 불가). MVP 19개 밖 임시 추가
+// Result: 결과 · 상태 화면 가운데 묶음(완료 · 비어 있음 · 실패 · 이용 불가). 9차 미팅에서 MVP에 넣음
 // 상태별 장면은 docs/PATTERNS.md "화면 성격별 상태 장면", 문구는 docs/WRITING.md를 따른다
 // 연한 원 56(진한 표시 28) → 제목 title-lg → 설명 body-md fg.neutral-muted → 버튼(선택). 모두 가운데 정렬
 // tone positive(완료): 연한 브랜드 원 + 브랜드 체크 · critical(실패): 연한 빨간 원 + 빨간 느낌표 · neutral(비어 있음 · 안내): 연한 회색 원 + 회색 느낌표
-// 나타날 때 원이 커지고 표시가 조금 늦게 튀어나온다(temp-tokens.css "Result 등장", 동작 줄이기면 끈다)
+// 나타날 때 원이 커지고 표시가 조금 늦게 튀어나온다(globals.css "Result 등장", 동작 줄이기면 끈다)
 // 화면에 둘 때는 한가운데보다 살짝 위에 둔다(감싸는 영역 아래에 --result-screen-lift 여백)
 export type ResultProps = Omit<React.ComponentProps<"div">, "title"> & {
   tone?: "positive" | "critical" | "neutral";

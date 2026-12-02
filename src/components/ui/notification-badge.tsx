@@ -1,6 +1,6 @@
 import { cn } from "./cn";
 
-// NotificationBadge: 새 소식이 있다는 빨간 점 · 숫자(하단 탭 · 알림 아이콘 위). MVP 19개 밖 임시 추가
+// NotificationBadge: 새 소식이 있다는 빨간 점 · 숫자(하단 탭 · 알림 아이콘 위). 9차 미팅에서 MVP에 넣음
 // 상태 · 분류를 적는 Badge와 다르다. 이름은 당근 SEED Notification Badge를 따른다
 // count가 없으면 점 7, 있으면 높이 18 숫자(좌우 5, 99 넘으면 "99+"). 색 bg.critical-solid + fg.on-critical-solid
 // children에는 버튼이 아니라 아이콘(24)을 넣는다. 버튼(40)에 붙이면 아이콘과 떨어져 보인다(IconButton 안에서 아이콘을 감싼다)

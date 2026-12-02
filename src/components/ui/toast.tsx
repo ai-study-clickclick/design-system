@@ -6,11 +6,11 @@ import { Button } from "./button";
 // Toast: 일시 알림. 한 번에 하나, 기본 4초, 손을 대면 멈춘다(docs/UX.md "일시 알림")
 // message · action(최대 1개) · duration · icon. variant 없음(3-2 비교표). icon은 임시 추가
 // 라운드 12 · 여백 좌우 16 · 위아래 10 · 최소 높이 44 · 최대 폭 464 · 글자 14 · bg.neutral-solid
-// 라운드 · 좌우 여백은 DESIGN.md(8 · 10)보다 키운 임시 값
-// 글자는 왼쪽(굵기 500, 임시), 버튼은 오른쪽 끝에 둔다. 글자가 길면 여러 줄로 내려간다
-// 버튼은 Button xs(32) staticWhiteWeak(어두운 면 위 흰 막, 임시). 위아래 여백 14(임시)
+// 라운드 12 · 좌우 여백 16 · 10(DESIGN.md toast)
+// 글자는 왼쪽(emphasis-md, 굵기 500), 버튼은 오른쪽 끝에 둔다. 글자가 길면 여러 줄로 내려간다
+// 버튼은 Button xs(32) staticWhiteWeak(어두운 면 위 흰 막). 위아래 여백 14
 const DURATION = 4000;
-// 사라지는 시간: DESIGN.md "나타나고 사라지는 값" Toast d2. 움직임 값은 temp-tokens.css
+// 사라지는 시간: DESIGN.md "나타나고 사라지는 값" Toast d2. 움직임 값은 DESIGN.md motion · 움직임 규칙은 globals.css
 const EXIT_MS = 100;
 
 export type ToastOptions = {

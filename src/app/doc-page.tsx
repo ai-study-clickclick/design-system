@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { neighbors } from "./site-nav";
 import TocNav from "./toc-nav";
 
@@ -67,18 +66,10 @@ export default function DocPage({
 }
 
 // 본문 안의 장 제목. 목차 링크가 이 id로 이동한다(위 메뉴 높이만큼 띄워 멈춤)
-// temp: MVP 19개 밖에서 임시로 더한 컴포넌트. 제목 오른쪽에 "임시 추가" 태그를 붙인다(팀 확정 전)
-export function Section({ id, title, description, temp, children }: { id: string; title: string; description?: string; temp?: boolean; children: React.ReactNode }) {
+export function Section({ id, title, description, children }: { id: string; title: string; description?: string; children: React.ReactNode }) {
   return (
     <section id={id} className="mt-56 scroll-mt-64 first:mt-0">
-      <h2 className="flex items-center gap-8 text-title-sm">
-        {title}
-        {temp && (
-          <Badge variant="weak" tone="warning">
-            임시 추가
-          </Badge>
-        )}
-      </h2>
+      <h2 className="text-title-sm">{title}</h2>
       {description && <p className="mt-4 text-body-md text-neutral-muted">{description}</p>}
       <div className="mt-16">{children}</div>
     </section>

@@ -4,7 +4,7 @@ import { Children, useEffect, useRef, useState } from "react";
 import { cn } from "./cn";
 import { cssNumber, cssTime } from "./css-var";
 
-// Carousel: 옆으로 넘기는 이미지 슬라이드(배너 · 상품 사진). MVP 19개 밖 임시 추가
+// Carousel: 옆으로 넘기는 이미지 슬라이드(배너 · 상품 사진). 9차 미팅에서 MVP에 넣음
 // 손가락으로 넘기고 한 장씩 멈춘다(scroll-snap). 마우스로 눌러 끌어도 넘어간다(PC 미리보기). 자동으로 넘기지 않는다(읽는 중에 바뀌지 않게)
 // indicator dots: 아래 점(지금 장은 길게) · count: 오른쪽 아래 "1 / 3" 표시. 라운드 radius.lg(카드와 같음)
 export type CarouselProps = Omit<React.ComponentProps<"div">, "children"> & {

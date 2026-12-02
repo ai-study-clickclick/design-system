@@ -4,7 +4,7 @@ import { Avatar as AvatarPrimitive } from "radix-ui";
 import { User } from "lucide-react";
 import { cn } from "./cn";
 
-// Avatar: 사람 · 가게를 나타내는 동그란 사진. size md 48(기본) · sm 40(목록 줄 앞, 임시)
+// Avatar: 사람 · 가게를 나타내는 동그란 사진. size md 48(기본) · sm 40(목록 줄 앞)
 // 사진을 못 불러오면 fallback(글자)이나 기본 아이콘을 보여 준다
 export type AvatarProps = React.ComponentProps<typeof AvatarPrimitive.Root> & {
   src?: string;
