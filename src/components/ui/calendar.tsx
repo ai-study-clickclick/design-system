@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "./cn";
 
 // Calendar: 날짜 고르기. 9차 미팅에서 MVP에 넣음
-// 뼈대는 shadcn Calendar(react-day-picker), 값은 SEED 참고 임시. 날짜 칸 44(누르는 영역)
+// 뼈대는 shadcn Calendar(react-day-picker), 값은 DESIGN.md calendar. 날짜 칸 44(누르는 영역)
 // mode="single" · "range" · "multiple"은 react-day-picker 속성을 그대로 쓴다
 // 폭은 놓인 자리를 꽉 채우고 7칸을 똑같이 나눈다. 칸 높이 44, 날짜 원 40
 export type CalendarProps = React.ComponentProps<typeof DayPicker>;

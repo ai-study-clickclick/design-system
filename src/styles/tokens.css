@@ -526,6 +526,7 @@
   --icon-button-ghost-disabled-color: var(--fg-disabled-subtle);
   --chip-height: 36px;
   --chip-outline-selected-color: var(--fg-brand);
+  --chip-outline-selected-text-color: var(--fg-brand-contrast);
   --chip-outline-selected-ring-width: 0.5px;
   --bottom-navigation-height: 56px;
   --bottom-navigation-icon-size: 24px;

@@ -594,7 +594,8 @@ components:
     ghostDisabledColor: "{colors.fg.disabled-subtle}"
   chip:
     height: 36px
-    outlineSelectedColor: "{colors.fg.brand}"
+    outlineSelectedColor: "{colors.fg.brand}"  # 켜짐 테두리 · 안쪽 링
+    outlineSelectedTextColor: "{colors.fg.brand-contrast}"  # 켜짐 글자(fg.brand는 글자색으로 쓰지 않음)
     outlineSelectedRingWidth: 0.5px
   bottom-navigation:
     height: 56px

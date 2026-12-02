@@ -67,7 +67,7 @@ export function Field({
   );
 }
 
-// 입력칸 오른쪽 아이콘(Select 화살표 · DateInput 달력): 크기 · 색을 하나로 맞춘다(임시 field-icon 토큰)
+// 입력칸 오른쪽 아이콘(Select 화살표 · DateInput 달력): 크기 · 색을 하나로 맞춘다(field-icon 토큰)
 export const fieldIconClass = "size-(--field-icon-size) shrink-0 text-(--field-icon-color)";
 
 // 입력칸 테두리: 기본 1px stroke.neutral-weak, 포커스 2px stroke.neutral-contrast, 오류 2px stroke.critical-solid(포커스 중에도)
