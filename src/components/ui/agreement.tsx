@@ -5,7 +5,7 @@ import { Checkbox, CheckboxGroup } from "./checkbox";
 import { Divider } from "./divider";
 import { IconButton } from "./icon-button";
 
-// Agreement: 약관 동의 묶음(가입 · 계좌 개설). MVP 19개 밖 임시 추가. 이름은 토스 TDS Agreement를 따른다
+// Agreement: 약관 동의 묶음(가입 · 계좌 개설). 9차 미팅에서 MVP에 넣음. 이름은 토스 TDS Agreement를 따른다
 // 전체 동의(Checkbox square lg) → 구분선 → 항목(Checkbox ghost md). 항목은 "[필수]" · "[선택]"을 앞에 붙이고
 // 전문을 볼 수 있으면 오른쪽 화살표(IconButton sm ghost)로 연다. 일부만 고르면 전체 동의는 indeterminate
 // 필수를 다 골랐는지는 화면이 requiredChecked로 판단해 다음 버튼을 켠다

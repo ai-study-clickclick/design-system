@@ -67,7 +67,7 @@ export default function DocPage({
 }
 
 // 본문 안의 장 제목. 목차 링크가 이 id로 이동한다(위 메뉴 높이만큼 띄워 멈춤)
-// temp: MVP 19개 밖에서 임시로 더한 컴포넌트. 제목 오른쪽에 "임시 추가" 태그를 붙인다(팀 확정 전)
+// temp: 2-3에서 더하고 9차 미팅에서 MVP에 넣은 컴포넌트. 제목 오른쪽에 "새로 추가" 태그를 붙인다(피그마 컴포넌트가 나오기 전까지)
 export function Section({ id, title, description, temp, children }: { id: string; title: string; description?: string; temp?: boolean; children: React.ReactNode }) {
   return (
     <section id={id} className="mt-56 scroll-mt-64 first:mt-0">
@@ -75,7 +75,7 @@ export function Section({ id, title, description, temp, children }: { id: string
         {title}
         {temp && (
           <Badge variant="weak" tone="warning">
-            임시 추가
+            새로 추가
           </Badge>
         )}
       </h2>

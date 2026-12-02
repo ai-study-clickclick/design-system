@@ -8,7 +8,7 @@ import { cn } from "./cn";
 // Checkbox: 여러 개를 고르거나 하나를 켜고 끈다
 // label · checked(indeterminate 포함) · disabled · invalid / size md · lg / variant square · ghost(3-2 비교표)
 // 상자 md 20 · lg 24, 줄 높이 md 32 · lg 36, 라운드 radius.xs. DESIGN.md checkbox-* 토큰
-// 미선택 테두리 · Ghost 꺼짐 체크는 stroke.unselected · fg.unselected(임시, temp-tokens.css)
+// 미선택 테두리 · Ghost 꺼짐 체크는 stroke.unselected · fg.unselected
 // 묶음(전체 동의 + 하위 항목)은 부모 square, 자식 ghost로 둔다
 // 라벨까지 누르는 영역이다(DESIGN.md "Checkbox · Radio · Switch")
 // 글자 줄 기준선(baseline)에 맞추지 않고 위에 붙인다(align-top). 체크 표시가 생기고 사라질 때 줄 높이가 1px씩 바뀌어 아래가 움찔하는 것을 막는다

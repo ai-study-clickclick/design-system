@@ -50,7 +50,7 @@ const loadingBackground = {
 } as const;
 
 // DESIGN.md "로딩과 알림 시간": 1초가 지나야 Spinner를 보이고, 한 번 보이면 최소 0.4초는 유지한다(깜빡임 방지)
-// 값은 토큰(--loading-delay · --loading-min-visible, temp-tokens.css)에서 읽는다. 괄호 안 숫자는 토큰을 못 읽을 때만 쓴다
+// 값은 토큰(--loading-delay · --loading-min-visible, DESIGN.md loading)에서 읽는다. 괄호 안 숫자는 토큰을 못 읽을 때만 쓴다
 const loadingDelay = () => cssTime("--loading-delay", 1000);
 const loadingMinVisible = () => cssTime("--loading-min-visible", 400);
 

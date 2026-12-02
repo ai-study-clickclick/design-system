@@ -4,7 +4,7 @@ import { createContext, useContext, useState } from "react";
 import { ToggleGroup } from "radix-ui";
 import { cn } from "./cn";
 
-// Chip: 누르면 켜지고 꺼지는 둥근 칩(기간 · 카테고리 필터 등). MVP 19개 밖 임시 추가
+// Chip: 누르면 켜지고 꺼지는 둥근 칩(기간 · 카테고리 필터 등). 9차 미팅에서 MVP에 넣음
 // 높이 36 · 좌우 14 · 글자 14(label-md)
 // variant solid(탭처럼 하나만 고를 때, 단독 칩): 꺼짐 bg.neutral-weak + fg.neutral-muted · 켜짐 bg.neutral-solid + fg.on-neutral-solid
 // variant outline(여러 개 고를 때): 꺼짐 bg.layer-default + stroke.neutral-weak · 켜짐 brand-600 줄 1.5(1 + 안쪽 링 0.5) + 글자(임시)

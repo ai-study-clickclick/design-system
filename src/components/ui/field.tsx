@@ -55,7 +55,7 @@ export function Field({
             <p
               id={messageId}
               role={invalid && errorMessage ? "alert" : undefined}
-              className={cn("min-w-0 flex-1 text-body-sm", invalid && errorMessage ? "text-critical" : "text-neutral-muted")}
+              className={cn("min-w-0 flex-1 text-body-sm", invalid && errorMessage ? "font-(--field-error-font-weight) text-critical" : "text-neutral-muted")}
             >
               {message}
             </p>
