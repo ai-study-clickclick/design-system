@@ -51,7 +51,7 @@ export function ListItem({
       <span className="flex min-w-0 flex-1 items-center gap-(--list-item-prefix-gap)">
         {prefix && <span className="flex shrink-0 items-center">{prefix}</span>}
         <span className="flex min-w-0 flex-1 flex-col gap-2">
-          <span className={cn(size === "lg" ? "text-body-lg font-(--list-item-font-weight)" : "text-emphasis-md", disabled ? "text-disabled" : "text-neutral")}>{title}</span>
+          <span className={cn(size === "lg" ? "text-emphasis-lg" : "text-emphasis-md", disabled ? "text-disabled" : "text-neutral")}>{title}</span>
           {/* 비활성이어도 설명은 흐리게 하지 않는다. 쓸 수 없는 이유 · 다른 길을 설명에 적기 때문이다(docs/UX.md 흐린 글자에 꼭 알아야 할 정보를 두지 않음) */}
           {description && <span className="text-body-sm text-neutral-subtle">{description}</span>}
         </span>

@@ -26,7 +26,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group flex min-h-touch-min flex-1 items-center gap-12 py-16 text-left text-body-lg font-(--list-item-font-weight) text-neutral disabled:text-disabled",
+          "group flex min-h-touch-min flex-1 items-center gap-12 py-16 text-left text-emphasis-lg text-neutral disabled:text-disabled",
           className,
         )}
         {...props}

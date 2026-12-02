@@ -213,7 +213,8 @@ typography:
   body-lg: { fontFamily: Pretendard, fontSize: 16px, fontWeight: 400, lineHeight: 22px }
   body-md: { fontFamily: Pretendard, fontSize: 14px, fontWeight: 400, lineHeight: 19px }
   body-sm: { fontFamily: Pretendard, fontSize: 13px, fontWeight: 400, lineHeight: 18px }
-  emphasis-md: { fontFamily: Pretendard, fontSize: 14px, fontWeight: 500, lineHeight: 19px }   # Banner 내용
+  emphasis-lg: { fontFamily: Pretendard, fontSize: 16px, fontWeight: 500, lineHeight: 22px }   # List item 제목 · Accordion 제목
+  emphasis-md: { fontFamily: Pretendard, fontSize: 14px, fontWeight: 500, lineHeight: 19px }   # Banner 내용 · Toast 본문
   caption: { fontFamily: Pretendard, fontSize: 12px, fontWeight: 700, lineHeight: 16px }
   label-lg: { fontFamily: Pretendard, fontSize: 18px, fontWeight: 700, lineHeight: 24px }
   label-base: { fontFamily: Pretendard, fontSize: 16px, fontWeight: 700, lineHeight: 22px }
@@ -447,8 +448,7 @@ components:
   list-item:
     backgroundColor: "{colors.bg.transparent}"
     textColor: "{colors.fg.neutral}"
-    typography: "{typography.body-lg}"
-    fontWeight: 500
+    typography: "{typography.emphasis-lg}"
     padding: "{spacing.space.16}"
     paddingX: "{spacing.space.16}"
     paddingY: "{spacing.space.12}"
@@ -760,7 +760,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 ## Typography
 
 - 글꼴은 Pretendard 하나만 쓴다. 앱 화면 전체에 웹폰트로 넣는다.
-- 위계: 화면 제목 `title-lg`, 섹션 제목 `title-md` · `title-sm`, 본문 `body-lg` · `body-md`, 목록 보조 글자 `body-sm`, Banner 내용 `emphasis-md`, 보조 `caption`, 버튼 · 탭 · 라벨 `label-*`
+- 위계: 화면 제목 `title-lg`, 섹션 제목 `title-md` · `title-sm`, 본문 `body-lg` · `body-md`, 목록 보조 글자 `body-sm`, 목록 · Accordion 제목 `emphasis-lg`, Banner 내용 · Toast 본문 `emphasis-md`, 보조 `caption`, 버튼 · 탭 · 라벨 `label-*`
 - 제목과 본문의 계층을 분명히 나눈다. 한 화면에서 쓰는 글자 크기는 4단계 이내다.
 - 기기 글자 크기 설정을 따르는 규칙은 `docs/UX.md` "글자 크기와 콘텐츠 길이"와 "개인 설정 존중"을 따른다
 - 라벨 굵기: `label-lg` · `label-base` · `label-md`는 700(bold), 배지 weak에 쓰는 `label-sm`은 500(medium)이다. Button `lg` 라벨은 18px(`label-lg`), Tabs `md` 라벨은 16px(`label-base`)다.
@@ -957,7 +957,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Modal | 라운드 20 · 최대 폭 272 · 여백 20 · 제목 20 bold · 내용 16 |
 | Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 버튼 2개는 5:5 |
 | Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12(weak 500, solid · outline 700) |
-| List item | 위아래 12 · 좌우 16 · 제목 16(`body-lg` 굵기 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
+| List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
 | Top bar | 높이 44 · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정 |
 | Avatar | 크기 48 · `sm` 40(목록 줄 앞) |
 | Spinner | `md` 40 · 두께 5(전체 페이지 로딩용), `sm` 24 · 두께 3(요소 안) |

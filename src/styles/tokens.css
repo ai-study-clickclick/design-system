@@ -196,6 +196,9 @@
   --typography-body-sm-font-size: 13px;
   --typography-body-sm-font-weight: 400;
   --typography-body-sm-line-height: 18px;
+  --typography-emphasis-lg-font-size: 16px;
+  --typography-emphasis-lg-font-weight: 500;
+  --typography-emphasis-lg-line-height: 22px;
   --typography-emphasis-md-font-size: 14px;
   --typography-emphasis-md-font-weight: 500;
   --typography-emphasis-md-line-height: 19px;
@@ -404,10 +407,9 @@
   --modal-padding: var(--space-20);
   --list-item-background-color: var(--bg-transparent);
   --list-item-text-color: var(--fg-neutral);
-  --list-item-typography-font-size: var(--typography-body-lg-font-size);
-  --list-item-typography-font-weight: var(--typography-body-lg-font-weight);
-  --list-item-typography-line-height: var(--typography-body-lg-line-height);
-  --list-item-font-weight: 500;
+  --list-item-typography-font-size: var(--typography-emphasis-lg-font-size);
+  --list-item-typography-font-weight: var(--typography-emphasis-lg-font-weight);
+  --list-item-typography-line-height: var(--typography-emphasis-lg-line-height);
   --list-item-padding: var(--space-16);
   --list-item-padding-x: var(--space-16);
   --list-item-padding-y: var(--space-12);
@@ -776,6 +778,9 @@
   --text-body-sm: var(--typography-body-sm-font-size);
   --text-body-sm--line-height: var(--typography-body-sm-line-height);
   --text-body-sm--font-weight: var(--typography-body-sm-font-weight);
+  --text-emphasis-lg: var(--typography-emphasis-lg-font-size);
+  --text-emphasis-lg--line-height: var(--typography-emphasis-lg-line-height);
+  --text-emphasis-lg--font-weight: var(--typography-emphasis-lg-font-weight);
   --text-emphasis-md: var(--typography-emphasis-md-font-size);
   --text-emphasis-md--line-height: var(--typography-emphasis-md-line-height);
   --text-emphasis-md--font-weight: var(--typography-emphasis-md-font-weight);
