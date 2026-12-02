@@ -197,6 +197,16 @@ colors:
   "bg.static-white-weak": "{colors.palette.static-white-alpha-300}"
   "bg.static-white-weak-pressed": "{colors.palette.static-white-alpha-400}"
   "bg.button-weak": "{colors.palette.gray-300}"
+  # Badge weak 배경: 톤마다 weak보다 한 단계 진한 면(200, neutral 300)
+  "bg.neutral-tint": "{colors.palette.gray-300}"
+  "bg.brand-tint": "{colors.palette.brand-200}"
+  "bg.informative-tint": "{colors.palette.blue-200}"
+  "bg.positive-tint": "{colors.palette.green-200}"
+  "bg.warning-tint": "{colors.palette.yellow-200}"
+  "bg.critical-tint": "{colors.palette.red-200}"
+  "bg.unselected": "{colors.palette.gray-400}"  # 미선택 표시 면(Carousel 점)
+  "bg.disabled-strong": "{colors.palette.gray-400}"  # 비활성 안의 한 단계 진한 면(Radio 점 · Switch 꺼짐 트랙)
+  "bg.brand-disabled": "{colors.palette.brand-300}"  # 켜진 채 비활성인 브랜드 면(Switch 켜짐 트랙)
   "bg.button-weak-pressed": "{colors.palette.gray-400}"
 
 # 테마 프리셋. brand.primary와 radius.base만 정한다
@@ -619,22 +629,22 @@ components:
     dotSize: 6px
     dotActiveWidth: 16px
     dotGap: "{spacing.space.6}"
-    dotColor: "{colors.stroke.neutral-weak}"
+    dotColor: "{colors.bg.unselected}"
     countInset: "{spacing.space.12}"
   badge:
     fontWeight: 700
     weakFontWeight: 500
     outlineNeutralBorderColor: "{colors.stroke.neutral-weak}"
-    weakNeutralBackgroundColor: "{colors.bg.neutral-weak-pressed}"
-    weakBrandBackgroundColor: "{colors.bg.brand-weak-pressed}"
-    weakInformativeBackgroundColor: "{colors.bg.informative-weak-pressed}"
-    weakPositiveBackgroundColor: "{colors.bg.positive-weak-pressed}"
-    weakWarningBackgroundColor: "{colors.bg.warning-weak-pressed}"
-    weakCriticalBackgroundColor: "{colors.bg.critical-weak-pressed}"
+    weakNeutralBackgroundColor: "{colors.bg.neutral-tint}"
+    weakBrandBackgroundColor: "{colors.bg.brand-tint}"
+    weakInformativeBackgroundColor: "{colors.bg.informative-tint}"
+    weakPositiveBackgroundColor: "{colors.bg.positive-tint}"
+    weakWarningBackgroundColor: "{colors.bg.warning-tint}"
+    weakCriticalBackgroundColor: "{colors.bg.critical-tint}"
   switch:
     labelFontWeight: 500
-    disabledOffTrackColor: "{colors.stroke.neutral-weak}"
-    disabledOnTrackColor: "{colors.stroke.brand-weak}"
+    disabledOffTrackColor: "{colors.bg.disabled-strong}"
+    disabledOnTrackColor: "{colors.bg.brand-disabled}"
     disabledThumbColor: "{colors.bg.neutral-muted}"
   textarea:
     autoMinHeight: 95px
@@ -648,7 +658,7 @@ components:
     daySize: 44px
     disabledTextColor: "{colors.fg.disabled}"
   radio:
-    disabledDotColor: "{colors.stroke.neutral-weak}"
+    disabledDotColor: "{colors.bg.disabled-strong}"
   tabs:
     mdUnselectedFontWeight: 600
     smUnselectedFontWeight: 600
@@ -842,7 +852,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | 눌림 | 배경을 `-pressed` 토큰으로 바꾸고 2px 줄어든다. 투명 배경은 `bg.transparent-pressed`. |
 | 선택 | 체크박스 · 라디오 `bg.brand-solid` + 체크 · 안쪽 점 `fg.on-brand-solid`, 테두리 없음. Ghost 체크박스는 상자 없이 체크만 `fg.brand`. 스위치 트랙 `bg.brand-solid` + 손잡이 `fg.on-brand-solid`, 손잡이 크기 1(꺼짐 0.8). 연한 배경(`bg.brand-weak`)은 선택 표시에 쓰지 않는다. |
 | 미선택 · 꺼짐 | 체크박스 · 라디오 상자 `bg.layer-default` + 테두리 `stroke.unselected` 1px. Ghost 체크박스와 목록 선택 체크(꺼짐)는 `fg.unselected`. 스위치 트랙 `bg.neutral-weak-pressed` + 손잡이 `bg.layer-default`(크기 0.8, 그림자 `shadow.s1`). |
-| 비활성 | 버튼 · 체크박스 · 라디오는 `bg.disabled` + `fg.disabled`(테두리 없음). 라디오 안쪽 점은 `radio` `disabledDotColor`(gray-400). 윤곽 버튼은 배경 투명 + 테두리 `stroke.neutral-muted`. 스위치는 색으로 구분한다(꺼짐 트랙 gray-400 · 켜짐 트랙 brand-300 · 손잡이 gray-100). 라벨도 비활성 색. 글자와 함께 있는 요소는 `fg.disabled`, 아이콘 · 탭처럼 혼자 있는 요소는 한 단계 연한 `fg.disabled-subtle`. |
+| 비활성 | 버튼 · 체크박스 · 라디오는 `bg.disabled` + `fg.disabled`(테두리 없음). 라디오 안쪽 점은 `bg.disabled-strong`. 윤곽 버튼은 배경 투명 + 테두리 `stroke.neutral-muted`. 스위치는 색으로 구분한다(꺼짐 트랙 `bg.disabled-strong` · 켜짐 트랙 `bg.brand-disabled` · 손잡이 `bg.neutral-muted`). 라벨도 비활성 색. 글자와 함께 있는 요소는 `fg.disabled`, 아이콘 · 탭처럼 혼자 있는 요소는 한 단계 연한 `fg.disabled-subtle`. |
 | 로딩 | 1초 안에는 모양을 그대로 두고 추가 입력만 막는다. 1초가 넘으면 버튼 배경이 `-pressed` 토큰으로 고정되고 버튼 이름 자리에 Spinner(`spinner-sm`, 24px)를 보인다. 너비를 유지하고 `aria-busy`를 둔다. 비활성과는 따로 다룬다. |
 | 포커스 | 입력은 테두리 `stroke.neutral-contrast` 2px. 버튼 · 체크박스 · 라디오 · 스위치는 `stroke.focus-ring` 2px 선 + 2px 띄움. |
 | 오류 | 입력은 `stroke.critical-solid` 2px(포커스 중에도 유지) |
@@ -995,11 +1005,11 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 **Badge**
 
 - 톤 6가지: neutral · brand · informative · positive · warning · critical. 스타일 3가지: solid(배경이 복잡하거나 이미지 위, 강하게 강조), outline(중간 강조), weak(반복되는 화면, 카테고리 태그 · 보조 정보).
-- 톤별 색: solid = `bg.<톤>-solid` + `fg.on-<톤>-solid`, weak = `bg.<톤>-weak` + `fg.<톤>-contrast`, outline = 테두리 `stroke.<톤>-weak` + 글자 `fg.<톤>`. 예외: brand outline 글자는 `fg.brand-contrast`(`fg.brand`는 글자색으로 쓰지 않음), neutral weak는 `bg.neutral-weak` + `fg.neutral-muted`, neutral outline은 `stroke.neutral-muted` + `fg.neutral-muted`.
+- 톤별 색: solid = `bg.<톤>-solid` + `fg.on-<톤>-solid`, weak = `bg.<톤>-tint` + `fg.<톤>-contrast`, outline = 테두리 `stroke.<톤>-weak` + 글자 `fg.<톤>`. 예외: brand outline 글자는 `fg.brand-contrast`(`fg.brand`는 글자색으로 쓰지 않음), neutral weak는 `bg.neutral-tint` + `fg.neutral-muted`, neutral outline은 `stroke.neutral-muted` + `fg.neutral-muted`.
 - `[결정 필요]` neutral solid 배경. 쓰임새 토큰이 없어서 임시로 `bg.neutral-solid` + `fg.on-neutral-solid`를 쓴다.
 - weak는 색이 있는 배경 위에 쓰지 않는다. 브랜드 톤은 브랜드를 드러내는 곳에만 아껴 쓴다.
 - 한 대상에 1~2개까지, 라벨은 2~3단어이고 10자를 넘으면 말줄임이다. 눌러지는 요소가 아니다. 실행은 Button, 켜고 끄기는 Switch · Checkbox, 고르기는 Tabs · Radio를 쓴다. 고르는 필터는 Chip을 쓴다.
-- 글자 굵기와 대비는 SEED Badge를 그대로 따르는 예외다. weak 라벨은 12px · 굵기 500(medium)이고 solid · outline 라벨은 bold(700)다. weak 배경은 톤마다 한 단계 진하게(200, neutral 300) 쓴다. 브랜드 weak(`fg.brand-contrast` 글자, `bg.brand-weak` 배경)는 Lc 59.7로 60에 조금 못 미친다.
+- 글자 굵기와 대비는 SEED Badge를 그대로 따르는 예외다. weak 라벨은 12px · 굵기 500(medium)이고 solid · outline 라벨은 bold(700)다. weak 배경은 톤마다 한 단계 진한 `bg.<톤>-tint`를 쓴다. 브랜드 weak(`fg.brand-contrast` 글자, `bg.brand-weak` 배경)는 Lc 59.7로 60에 조금 못 미친다.
 
 **Checkbox · Radio · Switch**
 
