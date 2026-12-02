@@ -5,22 +5,27 @@
 
 ## 지금 단계
 
-**1 Rules MD 마무리 · 2 Code 시작** — 규칙 문서 `[결정 필요]` 정리, 컴포넌트 코드 · 피그마 Variables 시작
+**2 Code 마무리 · 3 Figma · 4 Agent 시작** — 2-3 컴포넌트 머지, 9차 미팅 결정을 규칙 문서에 반영, 피그마 컴포넌트 · `/generate-screen` 시작
+
+## 리뷰 모드
+
+**`busy`(승인 1명)** — 9차 미팅에서 일부 인원이 제안 업무로 바쁜 기간에 쓰기로 함. 끝나면 `normal`(승인 2명)로 되돌린다(`.claude/rules/git.md` "리뷰 모드")
 
 ## 진행 중 · 다음 할 일
 
 | Step | 할 일 | 상태 |
 |---|---|---|
-| 2-3 | MVP 컴포넌트 19개 + 임시 추가 19개 코드 · 2-4 갤러리(`/docs/components`) · 메인 컬러 · 라운드 · 다크모드 임시 미리보기. 값이 없는 부분은 임시 토큰 | 리뷰 중 (한나) |
-| 1-2 | `DESIGN.md` 남은 `[결정 필요]`: 글자가 아닌 요소의 대비 기준값 · neutral solid 배경 | 다음 할 일 (예은) |
-| 1-4 | `WRITING.md` 엄격한 화면 기준 | 다음 할 일 (예은) |
+| 1-2 | `DESIGN.md`에 9차 결정 · 2-3 임시 값 반영, 남은 `[결정 필요]`(글자가 아닌 요소의 대비 기준값 · neutral solid 배경). 9차에서 임시로 한나 담당 | 다음 할 일 (한나) |
+| 4-3 | `/generate-screen` | 다음 할 일 (한나) |
+| 1-6 · 4-1 | `BRIEF.md` v0.6 | 진행 중 (지수) |
 | 4-2 | `/ui-review` | 다음 할 일 (유진) |
-| 3-2 | 코드 기준 피그마 컴포넌트(2-3 미리보기로 시작) | 다음 할 일 (수진) |
-| 1-6-1 | 브리프 재테스트(v0.5) | 다음 할 일 (전원) |
+| 3-2 | 코드 기준 피그마 컴포넌트 | 다음 할 일 (지수) |
+| 1-6-1 | 브리프 재테스트(클로드로 대량 실행) | 다음 할 일 (지수 · 한나) |
 
 ## 주의 사항
 
-- 저장소는 organization(`ai-study-clickclick/design-system`)으로 이전해 공개. main 보호: PR 필수 · 승인 2명 · Squash merge만.
+- 9차 미팅 결정: 임시 컴포넌트 19개도 MVP에 넣음(38개) · Select는 글자만 있는 작은 선택에 한해 작은 드롭다운 허용 · 정보만 알리는 버튼 하나짜리 Modal은 "확인" 허용 · 16px 미만 연한 글자 굵기 기준 700 → 500 이상 · `body-sm` 사용처에 입력칸 도움말 · Switch `sm` 라벨 추가 · `DESIGN.md`와 `PATTERNS.md` Stepper 문장은 임시로 한나가 고침. 규칙 문서 반영은 1-2(`DESIGN.md` · `AGENTS.md` · `PATTERNS.md`, 한나) · 1-4(`WRITING.md`, 예은)에서 한다.
+- 저장소는 organization(`ai-study-clickclick/design-system`)으로 이전해 공개. main 보호: PR 필수 · 승인은 "리뷰 모드" 인원 · Squash merge만.
 - 2차 미팅에서 MVP 범위 · 참고 라이브러리 · 레인 담당 · GitHub 운영을 정함. 요약은 `AGENTS.md` "확정된 기준", 원문은 Notion Meeting "2차 미팅".
 - 3차 미팅에서 A안(새 태스크 대신 작성한 MD 형식 통일 · 교차 검토 1주)을 정함. 다음 태스크(2-1 · 1-4 · 1-5 · 1-7 · 3-3 준비 · 4-x 준비) 담당은 다음 미팅에서 정함.
 - 1-2에서 `DESIGN.md` 팀 결정 6개를 확정함: 기준 화면 폭 375px · 최대 480px, 로딩 표시 지연 0.2초(이후 SEED Loading 패턴에 맞춰 1초로 변경) · 최소 유지 0.4초, 주된 CTA는 주황, Banner는 SEED Page Banner 값, Select는 입력 버튼 + Bottom sheet, SEED에 없는 크기. 값은 `DESIGN.md`가 기준.
