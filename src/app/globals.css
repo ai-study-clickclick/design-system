@@ -44,6 +44,9 @@ html.keyboard-nav :focus-visible {
   --bottom-sheet-max-height: calc(100dvh - 48px);
   --bottom-sheet-content-bottom: calc(24px + env(safe-area-inset-bottom));
   --bottom-sheet-footer-bottom: calc(16px + env(safe-area-inset-bottom));
+  /* 하단 고정 영역(DESIGN.md "Layout"): 아래 여백 16 + 기기 안전 영역. 본문 끝 여백 = 영역 높이(위 여백 12 + 버튼 52 + 아래 여백) */
+  --bottom-fixed-bottom: calc(var(--space-16) + env(safe-area-inset-bottom));
+  --bottom-fixed-height: calc(var(--space-component-default) + var(--button-primary-lg-height) + var(--bottom-fixed-bottom));
   /* SegmentedControl 칸 라운드 = 바깥 라운드 − 여백(같은 중심, DESIGN.md "Shapes" 안쪽 라운드) */
   --segmented-control-md-item-rounded: calc(var(--segmented-control-rounded) - var(--segmented-control-md-padding));
   --segmented-control-sm-item-rounded: calc(var(--segmented-control-sm-rounded) - var(--segmented-control-sm-padding));

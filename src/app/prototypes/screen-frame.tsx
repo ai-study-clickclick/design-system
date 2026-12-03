@@ -12,6 +12,8 @@ import { useScreens } from "../site-shell";
 // 기기 크기는 CSS 픽셀(브라우저가 쓰는 크기) 기준이다
 // 휴대폰(768px 미만)에서는 기기 크기 조절 없이 화면 폭을 다 쓴다
 // PC에서는 틀에 transform을 걸어, 화면에 고정되는 요소(하단 고정 버튼 · Bottom sheet · Modal · Toast의 fixed)가 브라우저 창이 아니라 틀 기준으로 붙게 한다
+// 상태 장면(docs/PATTERNS.md "화면 성격별 상태 장면")은 한 화면 안에서 위 막대의 "상태 장면"으로 바꿔 본다
+//   <ScreenFrame states={["정상", "기다림"]}>{(state) => ...}</ScreenFrame>. states가 없으면 children을 그대로 그린다
 type Size = { w: number; h: number };
 
 const BASE: Size = { w: 375, h: 812 };
@@ -38,8 +40,13 @@ const clamp = ({ w, h }: Size): Size => ({
 
 const deviceOf = (size: Size) => DEVICES.find((d) => d.size.w === size.w && d.size.h === size.h)?.name ?? RESPONSIVE;
 
-export default function ScreenFrame({ children }: { children: React.ReactNode }) {
+type ScreenFrameProps =
+  | { states?: undefined; children: React.ReactNode }
+  | { states: readonly string[]; children: (state: string) => React.ReactNode };
+
+export default function ScreenFrame({ states, children }: ScreenFrameProps) {
   const [size, setSize] = useState<Size>(BASE);
+  const [state, setState] = useState(states?.[0] ?? "");
   const drag = useRef<{ x: number; y: number; size: Size; axis: "w" | "h" | "both" } | null>(null);
   const device = deviceOf(size);
 
@@ -79,15 +86,25 @@ export default function ScreenFrame({ children }: { children: React.ReactNode })
 
   return (
     <div className="-mx-16 md:mx-0 md:py-24">
-      <Toolbar size={size} device={device} onSize={(s) => setSize(clamp(s))} />
+      <Toolbar
+        size={size}
+        device={device}
+        onSize={(s) => setSize(clamp(s))}
+        states={states}
+        state={state}
+        onState={setState}
+      />
 
       <div className="md:mt-16 md:overflow-x-auto md:pb-32">
         <div
           className="relative mx-auto w-full bg-layer-default md:w-[var(--frame-w)] md:transform-gpu md:rounded-lg md:border md:border-neutral-weak"
           style={{ "--frame-w": `${size.w}px`, "--frame-h": `${size.h}px` } as React.CSSProperties}
         >
-          <div className="min-h-[calc(100vh-56px)] md:h-[var(--frame-h)] md:min-h-0 md:overflow-y-auto md:rounded-lg">
-            <div className="mx-auto w-full max-w-screen-max">{children}</div>
+          <div className="flex min-h-[calc(100vh-56px)] flex-col md:h-[var(--frame-h)] md:min-h-0 md:overflow-y-auto md:rounded-lg">
+            {/* 화면 높이를 채우는 세로 틀. 상태 화면(Result)을 본문 가운데에 둘 때 flex-1로 남은 높이를 쓴다 */}
+            <div className="mx-auto flex w-full max-w-screen-max flex-1 flex-col">
+              {typeof children === "function" ? children(state) : children}
+            </div>
           </div>
 
           <div
@@ -137,8 +154,22 @@ export default function ScreenFrame({ children }: { children: React.ReactNode })
   );
 }
 
-// 위 막대. 왼쪽: 목록으로 · 화면 이동, 오른쪽(PC): 기기 · 폭 × 높이 · 기준 크기로
-function Toolbar({ size, device, onSize }: { size: Size; device: string; onSize: (s: Size) => void }) {
+// 위 막대. 왼쪽: 목록으로 · 화면 이동 · 상태 장면, 오른쪽(PC): 기기 · 폭 × 높이 · 기준 크기로
+function Toolbar({
+  size,
+  device,
+  onSize,
+  states,
+  state,
+  onState,
+}: {
+  size: Size;
+  device: string;
+  onSize: (s: Size) => void;
+  states?: readonly string[];
+  state: string;
+  onState: (state: string) => void;
+}) {
   const screens = useScreens();
   const pathname = usePathname();
   const router = useRouter();
@@ -160,6 +191,14 @@ function Toolbar({ size, device, onSize }: { size: Size; device: string; onSize:
           onChange={(name) => router.push(`/prototypes/${name}`)}
           options={screens.map((name) => ({ value: name, label: name }))}
         />
+        {states && states.length > 1 && (
+          <SelectBox
+            label="상태 장면"
+            value={state}
+            onChange={onState}
+            options={states.map((name) => ({ value: name, label: name }))}
+          />
+        )}
       </div>
 
       <div className="hidden items-center gap-8 md:flex">
