@@ -299,7 +299,7 @@ function Toolbar({
   onChrome: (chrome: Chrome) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak px-16 py-8 md:rounded-lg md:border md:px-8">
+    <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak p-8 md:rounded-lg md:border">
       <div className="flex min-w-0 items-center gap-8">
         {states && states.length > 1 && (
           <SelectBox
@@ -338,7 +338,7 @@ function Toolbar({
             ...DEVICES.map((d) => ({ value: d.name, label: d.name })),
           ]}
         />
-        <div className="flex h-40 items-center gap-4 text-label-md text-neutral-muted">
+        <div className="flex h-32 items-center gap-4 text-label-md text-neutral-muted">
           <SizeInput label="폭" value={size.w} onCommit={(w) => onSize({ ...size, w })} />
           <span aria-hidden>×</span>
           <SizeInput label="높이" value={size.h} onCommit={(h) => onSize({ ...size, h })} />
@@ -348,7 +348,7 @@ function Toolbar({
           aria-label="기준 크기(375 × 812)로"
           title="기준 크기(375 × 812)로"
           onClick={() => onSize(BASE)}
-          className="flex size-40 items-center justify-center rounded-sm text-neutral-muted hover:bg-transparent-pressed hover:text-neutral"
+          className="flex size-32 items-center justify-center rounded-sm text-neutral-muted hover:bg-transparent-pressed hover:text-neutral"
         >
           <RotateCcw size={18} />
         </button>
