@@ -53,7 +53,7 @@ html.keyboard-nav :focus-visible {
   /* 하단 고정 영역에 채움 버튼 + 아래 글자 버튼(BottomFixed layout="stack"): 버튼 52 + 사이 4 + 글자 버튼 44를 더한다 */
   --bottom-fixed-stack-height: calc(var(--bottom-fixed-height) + var(--space-4) + var(--space-touch-min));
   /* 하단 고정 영역 위쪽 흐림(DESIGN.md "Layout"): 배경색 → 투명 */
-  --bottom-fixed-fade: linear-gradient(to top, var(--bg-layer-default), transparent);
+  --bottom-fixed-fade: linear-gradient(to bottom, transparent, var(--bg-layer-default) var(--space-component-default));
   /* SegmentedControl 칸 라운드 = 바깥 라운드 − 여백(같은 중심, DESIGN.md "Shapes" 안쪽 라운드) */
   --segmented-control-md-item-rounded: calc(var(--segmented-control-rounded) - var(--segmented-control-md-padding));
   --segmented-control-sm-item-rounded: calc(var(--segmented-control-sm-rounded) - var(--segmented-control-sm-padding));

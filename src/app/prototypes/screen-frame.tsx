@@ -1,5 +1,6 @@
 "use client";
 
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useRef, useState } from "react";
 import {
   ChevronDown,
@@ -283,7 +284,17 @@ function BrowserToolbar() {
   );
 }
 
-// 위 막대. 왼쪽: 상태 장면 · 버전, 오른쪽(PC): 기기 화면 · 기기 · 폭 × 높이 · 기준 크기로
+// 상태 장면 이름은 화면 파일에서 한국어로 정하고, 위 막대에는 영어로 보인다
+const STATE_LABELS: Record<string, string> = {
+  정상: "Normal",
+  기다림: "Loading",
+  "비어 있음": "Empty",
+  실패: "Error",
+  "이용 불가": "Unavailable",
+  완료: "Done",
+};
+
+// 위 막대. 왼쪽: 버전 · 상태 장면 · 기기 화면(세그먼트, 좁아지면 이 셋이 한 줄로 남고 오른쪽이 아래로 내려감), 오른쪽(PC): 기기 · 폭 × 높이 · 기준 크기로
 function Toolbar({
   size,
   device,
@@ -311,15 +322,7 @@ function Toolbar({
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak p-8 md:rounded-lg md:border">
-      <div className="flex min-w-0 items-center gap-8">
-        {states && states.length > 1 && (
-          <SelectBox
-            label="상태 장면"
-            value={state}
-            onChange={onState}
-            options={states.map((name) => ({ value: name, label: name }))}
-          />
-        )}
+      <div className="flex min-w-0 flex-wrap items-center gap-8">
         {versions && (
           <SelectBox
             label="버전"
@@ -328,15 +331,26 @@ function Toolbar({
             options={[...versions].reverse().map((name) => ({ value: name, label: name }))}
           />
         )}
+        {states && states.length > 1 && (
+          <SegmentedControl
+            size="sm"
+            aria-label="상태 장면"
+            value={state}
+            onValueChange={onState}
+            options={states.map((name) => ({ value: name, label: STATE_LABELS[name] ?? name }))}
+          />
+        )}
+        <SegmentedControl
+          size="sm"
+          aria-label="기기 화면"
+          className="hidden md:inline-flex"
+          value={chrome}
+          onValueChange={(v) => onChrome(v as Chrome)}
+          options={(Object.keys(CHROMES) as Chrome[]).map((k) => ({ value: k, label: CHROMES[k].label }))}
+        />
       </div>
 
       <div className="hidden items-center gap-8 md:flex">
-        <SelectBox
-          label="기기 화면"
-          value={chrome}
-          onChange={(v) => onChrome(v as Chrome)}
-          options={(Object.keys(CHROMES) as Chrome[]).map((k) => ({ value: k, label: CHROMES[k].label }))}
-        />
         <SelectBox
           label="기기 크기"
           value={device}

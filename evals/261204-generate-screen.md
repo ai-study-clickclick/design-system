@@ -3,7 +3,7 @@
 - 무엇으로 돌렸나: `/generate-screen`(4-3 초안) · `docs/BRIEF.md` v0.6 · `docs/PATTERNS.md` v0.3, 평가 브랜치 `chore/eval-261203`(`feat/4-3-generate-screen`에서 만듦), main 커밋 `a3d0340`
 - 모델 · 노력 수준: Claude Opus 계열 · 기본
 - 시나리오: `docs/EVAL.md` #14(적금 해지) 하나. 상태 장면 ⚠️ 확인에서 사람이 장면 내용을 바꿔 답해 고정 시나리오가 아니라 자유 테스트에 가깝다
-- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백) · v0.6(5차 피드백)을 바꿔 비교한다
+- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백) · v0.6(5차 피드백) · v0.7(6차 피드백)을 바꿔 비교한다
 - 주의: 공용 부품(TextButton 회색 · 하단 고정 위쪽 흐림 · Top bar 고정 · 시트 간격 · 최대 폭 540)을 고쳐서 v0.1 · v0.2도 그 부분은 새 모양으로 보인다. 각 버전 파일에는 화면 구성만 남아 있다
 
 | # | 프로토타입 | 통과 못한 항목 | `/ui-review` 걸린 수 | 지난번과 비교 |
@@ -78,6 +78,17 @@
 | 8 | 말풍선 폭 3/4, 글자 오른쪽 정렬 | 반영 |
 | 9 | 금액 표에 적금 시작일 · 만기 예정일, 말풍선 문구는 날짜 빼고 "만기까지 두면" | 표 맨 위에 두 줄 추가, 문구 변경 |
 
+## 1-6. v0.6 피드백 (사람 눈, 6차)
+
+| # | 피드백 | v0.7에서 고친 것 |
+| --- | --- | --- |
+| 1 | 테두리 회색은 지금(`stroke.neutral-weak`)대로 | 그대로. 사이 값 토큰은 없음(기본 색표 gray-300만 있음) |
+| 2 | 위 막대: 상태 장면 · 기기 화면을 세그먼트로, 글자는 영어, 버전 드롭다운을 맨 앞으로, 좁아지면 버전 · 상태 · 기기 화면이 한 줄에 남게 | 버전 → 상태(Normal · Loading · Error) → 기기 화면(Default · Status · Browser). 좁아지면 기기 크기 · 폭 × 높이가 아래 줄로 내려감 |
+| 3 | 버튼 뒤 흐림의 흰 부분이 두꺼움. 버튼 바로 위부터 투명해지게 | 영역 위 24 흐림을 없애고, 영역의 위 여백 12를 투명 → 배경색으로. 버튼 위 끝부터 배경색 |
+| 4 | 그림자는 넓게가 아니라 이전(s2) 크기에서 조금 더 진하게, 말풍선 전용 값으로 | `DESIGN.md` 새 토큰 `shadow.bubble` 0 2px 10px rgba(0,0,0,0.16) |
+| 5 | 말풍선 폭은 글자만큼(hug), 문구는 "만기까지 두면 이자를 / 42,000원 더 받을 수 있어요" 주황 한 문장만 | 반영. 설명 줄 없앰 |
+| 6 | 말풍선 안에 같은 말이 되풀이됨. 같은 말을 되풀이하지 말고 간결하게 쓰는 규칙을 `WRITING.md`에 | `docs/WRITING.md` "문장 기본" 표 · 예시 · Do's and Don'ts "문장"에 추가(이 브랜치에서 반영, 1-4 담당 예은 확인 필요) |
+
 ## 2. 스킬 · 규칙이 불분명했던 곳
 
 | # | 어디서 | 문제 | 제안 |
@@ -133,7 +144,9 @@
 | --- | --- | --- |
 | 글자 버튼 회색 | `DESIGN.md` text-button `neutralColor` | `fg.neutral-muted` → `fg.neutral-subtle`(한 단계 연하게) |
 | 최대 폭 | `DESIGN.md` `space.screen-max` · "Layout" | 480 → 540(Surface Duo까지 꽉 차게). 1-2 팀 결정(최대 480px, `PROGRESS.md` 주의 사항)을 바꾸는 것이라 팀 확인이 필요하다 |
-| 하단 고정 위쪽 흐림 | `DESIGN.md` "Layout" 하단 고정 영역 표, `bottom-fixed.tsx` · `globals.css` `--bottom-fixed-fade` | 위 24를 `bg.layer-default` → 투명으로 흐리게 |
+| 하단 고정 위쪽 흐림 | `DESIGN.md` "Layout" 하단 고정 영역 표, `bottom-fixed.tsx` · `globals.css` `--bottom-fixed-fade` | 영역 위 여백 12를 투명 → `bg.layer-default`, 버튼 위 끝부터 배경색 |
+| 말풍선 그림자 | `DESIGN.md` shadows · "Elevation & Depth" | 새 토큰 `shadow.bubble` |
+| 같은 말 되풀이 금지 | `docs/WRITING.md` "문장 기본" · Do's and Don'ts | 새 규칙 |
 | Top bar 고정 | `top-bar.tsx` | `relative` → `sticky top-0` |
 | 시트 손잡이 ~ 제목 | `bottom-sheet.tsx` | 제목 위 20. `DESIGN.md` Bottom sheet 값에 아직 없음 → 넣어야 함 |
 | 말풍선 | `tooltip.tsx` `TooltipBubble` | 새로 추가(임시). `DESIGN.md` Tooltip 쓰임에 더해야 함 |

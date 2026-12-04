@@ -284,6 +284,7 @@ shadows:
   "shadow.s1": "0 1px 4px rgba(0,0,0,0.08)"
   "shadow.s2": "0 2px 10px rgba(0,0,0,0.10)"
   "shadow.s3": "0 4px 16px rgba(0,0,0,0.12)"
+  "shadow.bubble": "0 2px 10px rgba(0,0,0,0.16)"  # 화면에 늘 보이는 흰 말풍선(TooltipBubble floating). s2와 같은 크기, 흰 바탕에서 보이게 조금 더 진하게
 
 motion:
   # 움직임 시간 · 속도 곡선. 쓰는 곳은 본문 "움직임 값" · "나타나고 사라지는 값"
@@ -801,7 +802,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 아래 여백 | `space.16` 16px + 기기 아래 안전 영역 |
 | 버튼 사이 | `space.8` 8px |
 | 배경 | `bg.layer-default`. 구분선 · 그림자는 두지 않는다 |
-| 위쪽 흐림 | 영역 바로 위 24(`space.24`)를 `bg.layer-default` → 투명으로 흐리게 덮는다. 스크롤한 내용이 영역 경계에서 뚝 잘려 보이지 않게 한다 |
+| 위쪽 흐림 | 영역의 위 여백(버튼 위)을 투명 → `bg.layer-default`로 흐리게 하고, 버튼 위 끝부터 배경색을 채운다. 스크롤한 내용이 영역 경계에서 뚝 잘려 보이지 않게 한다 |
 | 버튼 2개 너비 | 닫기 성격의 보조 버튼 + 채움 버튼은 3:7, 그 밖은 5:5 |
 
 - 버튼 너비는 버튼이 아니라 영역이 정한다. 버튼 1개면 영역 폭을 다 채운다.
@@ -817,6 +818,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 1 `layer-default` | 카드 · 목록 · 입력창 · 상단 바 | 면 색 + 테두리 | 없음 |
 | 2 `layer-floating` | Bottom sheet, 메뉴 | 면 색 + 그림자 | `shadow.s2` |
 | 3 | Modal(확인 요청) | 면 색 + 그림자 + 뒤 배경 `bg.overlay` | `shadow.s3` |
+| 말풍선 | 화면에 늘 보이는 흰 말풍선(Tooltip 말풍선형, 임시) | 면 색(`bg.layer-floating`) + 그림자 | `shadow.bubble` |
 | 일시 알림 | Toast | 면 색(`bg.neutral-solid`) | 없음 |
 
 - 면 색이 바로 뒤 바탕과 같으면 `stroke.neutral-weak` 1px 테두리로 구분한다. 예: `bg.neutral-weak`(보조 버튼) · `bg.disabled` 면을 `bg.layer-basement` 위에 둘 때(모두 gray-200).
@@ -827,6 +829,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | `shadow.s1` | 0 1px 4px rgba(0,0,0,0.08) |
 | `shadow.s2` | 0 2px 10px rgba(0,0,0,0.10) |
 | `shadow.s3` | 0 4px 16px rgba(0,0,0,0.12) |
+| `shadow.bubble` | 0 2px 10px rgba(0,0,0,0.16) |
 
 ## Shapes
 

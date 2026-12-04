@@ -635,6 +635,7 @@
   --shadow-s1: 0 1px 4px rgba(0,0,0,0.08);
   --shadow-s2: 0 2px 10px rgba(0,0,0,0.10);
   --shadow-s3: 0 4px 16px rgba(0,0,0,0.12);
+  --shadow-bubble: 0 2px 10px rgba(0,0,0,0.16);
 }
 
 @theme inline {
