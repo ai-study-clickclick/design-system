@@ -3,12 +3,79 @@
 - 무엇으로 돌렸나: `/generate-screen`(4-3 초안) · `docs/BRIEF.md` v0.6 · `docs/PATTERNS.md` v0.3, 평가 브랜치 `chore/eval-261203`(`feat/4-3-generate-screen`에서 만듦), main 커밋 `a3d0340`
 - 모델 · 노력 수준: Claude Opus 계열 · 기본
 - 시나리오: `docs/EVAL.md` #14(적금 해지) 하나. 상태 장면 ⚠️ 확인에서 사람이 장면 내용을 바꿔 답해 고정 시나리오가 아니라 자유 테스트에 가깝다
-- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백) · v0.6(5차 피드백) · v0.7(6차 피드백) · v0.8(7차 피드백) · v0.9(8차) · v0.10(9차) · v0.11(10차) · v0.12(11차)를 바꿔 비교한다
+- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백) · v0.6(5차 피드백) · v0.7(6차 피드백) · v0.8(7차 피드백) · v0.9(8차) · v0.10(9차) · v0.11(10차) · v0.12(11차)를 바꿔 비교한다. 위 막대에 버전별 만든 사람 · 일시가 작게 보인다
 - 주의: 공용 부품(TextButton 회색 · 하단 고정 위쪽 흐림 · Top bar 고정 · 시트 간격 · 최대 폭 540)을 고쳐서 v0.1 · v0.2도 그 부분은 새 모양으로 보인다. 각 버전 파일에는 화면 구성만 남아 있다
 
 | # | 프로토타입 | 통과 못한 항목 | `/ui-review` 걸린 수 | 지난번과 비교 |
 | --- | --- | --- | --- | --- |
 | 14 | `/prototypes/261204-savings-cancel` v0.1 | 실패 장면이 "해지 실패"가 아니라 "받을 계좌 문제"(사람이 바꿈) · 아래 피드백 7개 | — (`/ui-review` 없음) | 처음 |
+
+
+## 0. 한눈에 보기 (v0.1 → v0.12)
+
+v0.1을 만든 뒤 사람 피드백 11번으로 v0.12까지 고쳤다. 아래 네 표가 요약이고, 버전별 상세는 1장, 넣을 규칙 전체는 3장이다.
+
+### 0-1. 기존 규칙과 부딪히는 것 (먼저 정해야 함)
+
+| # | 이번에 한 것 | 부딪히는 기존 규칙 | 정할 사람 |
+| --- | --- | --- | --- |
+| 1 | 화면 작업 중에 `src/components/ui`(BodyTitle 새로 · TooltipBubble 새로 · Select card · TextButton · Top bar · Bottom sheet · Divider)와 `DESIGN.md` · `docs/WRITING.md`를 고침 | `AGENTS.md` "역할과 작업 범위": 화면 작업 중에는 `DESIGN.md` · `docs/` · `src/components/`를 고치지 않고, 새 부품은 프로토타입 폴더 안에만 만든다 | 팀. 평가 브랜치라 관리자 작업으로 보고 PR로 나눌지 정함 |
+| 2 | 최대 폭 480 → 540 | 1-2 팀 결정 "최대 480px"(`PROGRESS.md` 주의 사항) | 팀 |
+| 3 | 내 계좌는 계좌번호 전체를 보임 | `docs/UX.md` "계좌번호 같은 민감 정보는 가려서 보여 준다" | UX 담당 + 팀(예외 문장 추가) |
+| 4 | 기본 색표에 `gray-350`(#e6e7eb) 추가, `stroke.neutral-soft` 새로 | 기본 색표는 SEED 값을 따름. 카드 테두리는 `stroke.neutral-weak`(`DESIGN.md` "Elevation" · Card 값) | 1-2 담당(한나) + 팀 |
+| 5 | 글자 14 · 굵기 600(계좌 카드 제목 · 시트 목록 제목 · 말풍선) | 글자는 `DESIGN.md` 글자 스타일 토큰만 쓴다. 14/600 스타일이 없음(label-md 700 · emphasis-md 500) | 1-2 담당 + 3-2 |
+| 6 | 늘 보이는 말풍선(TooltipBubble) | `DESIGN.md` Tooltip은 "눌러서 여는 짧은 설명"만 정의 | 1-2 담당 |
+| 7 | 하단 고정 영역 배경을 위 여백에서 투명 → 흰색으로 | `DESIGN.md` "Layout" 하단 고정 영역 "배경 `bg.layer-default`"(같은 표의 위쪽 흐림 줄은 고침, 배경 줄과 함께 다듬어야 함) | 1-2 담당 |
+| 8 | `docs/WRITING.md`에 "같은 말 되풀이 금지" 추가 | 1-4 담당(예은) 문서 | 예은 확인 |
+| 9 | stroke 이름 순서: `subtle`(약 #f4f4f4) · `muted`(약 #f0f0f0) · `soft`(#e6e7eb) · `weak`(#dcdee3) | 이름만 보면 muted가 weak보다 진해 보이지만 실제는 더 연함. "한 단계 연하게"를 이름으로 고르면 틀림(8차) | 1-2 담당 |
+
+### 0-2. 이미 바꾼 문서 · 공용 값 (이 브랜치, 모든 버전에 보임)
+
+| 무엇 | 바꾸기 전 → 후 | 어디 |
+| --- | --- | --- |
+| 글자 버튼 회색 | `fg.neutral-muted` → `fg.neutral-subtle` | `DESIGN.md` |
+| 글자 버튼 눌림 면 | 좌우 4 → 12 | `text-button.tsx` |
+| 최대 폭 | 480 → 540 | `DESIGN.md` |
+| 굵은 구분선 | 8 → 10 | `DESIGN.md` |
+| 하단 고정 흐림 | 없음 → 버튼 위 여백 12에서 투명 → 흰색 | `DESIGN.md` · `bottom-fixed.tsx` · `globals.css` |
+| 말풍선 그림자 | 없음 → `shadow.bubble` 0 2px 10px 16%(지금 화면은 안 씀) | `DESIGN.md` |
+| 카드형 입력 테두리 | 없음 → `stroke.neutral-soft` #e6e7eb | `DESIGN.md` |
+| Top bar | 따라 올라감 → 위에 고정 | `top-bar.tsx` |
+| 본문 제목 | 없음 → BodyTitle(page: 위 40 · 아래 32, section: 아래 12 · 오른쪽 `action`) | `body-title.tsx` |
+| 말풍선 | 없음 → TooltipBubble(brandWeak · brandTint · floating · neutral, 안 여백 12/8, 글자 600) | `tooltip.tsx` |
+| 아이콘 드롭다운 | 없음 → Select `variant="card"`(아이콘 + 2줄 · 화살표 · radius.lg · 시트 목록 사이 4 · 시트 아래 보조 행동) | `select.tsx` · 라이브러리 Inputs |
+| 시트 손잡이 ~ 제목 | → 20 | `bottom-sheet.tsx` |
+| Modal · 시트 위치 | 브라우저 창 → 기기 화면 안 | `portal-container.tsx` · `modal.tsx` · `bottom-sheet.tsx` |
+| 탭 화면 헤더 | 없음 → ScrollHeader(아래로 스크롤하면 헤더만 숨음, 실제 탭 화면은 미확인) | `src/app/prototypes/scroll-header.tsx` |
+| 프로토타입 위 막대 | 뒤로가기 · 화면 드롭다운 → 버전 드롭다운 + 상태 · 기기 화면 세그먼트(영어) · 만든 사람 · 일시, 여백 8 | `screen-frame.tsx` |
+| 쓰기 규칙 | 같은 말 되풀이 금지 | `docs/WRITING.md` |
+
+### 0-3. 아직 문서에 안 넣은 새 규칙 (넣을 곳)
+
+| 규칙 | 넣을 곳 |
+| --- | --- |
+| 본문을 보여 주는 영역 · 입력 영역으로 나누고 사이 32 + 굵은 구분선 | `docs/PATTERNS.md` · `DESIGN.md` "Layout" |
+| 진행 전 화면 큰 제목은 2줄 "<대상>을/를 / <행동>할게요", "~할까요?"는 확인 요청에만 | `docs/WRITING.md` 새 장 "본문 제목" |
+| 금액 요약은 계산 값 → 구분선 → 결과를 맨 아래, 계산에 안 들어가는 값은 밖에 | `docs/PATTERNS.md` |
+| 강조는 한 화면 1개의 연한 주황 말풍선, 크기가 아니라 색으로 | `DESIGN.md` Tooltip · `docs/UX.md` "의사결정과 신뢰" |
+| 안내 문구는 회색, 강조는 대표 색 계열 | `docs/WRITING.md` 또는 `DESIGN.md` Typography |
+| 기본값이 있는 계좌 · 카드는 아이콘 드롭다운(따로 "바꾸기" 버튼 없음), 기본값 없는 값은 입력칸 | `docs/UX.md` "어떤 입력 방식을 쓸지" · `DESIGN.md` Select |
+| 계좌는 로고 + "은행 계좌번호" / 계좌 이름 2줄 | `docs/WRITING.md` 숫자 · 금액 |
+| 되돌릴 수 없는 화면은 CTA 아래 회색 "다음에 할게요" | `docs/PATTERNS.md` · `DESIGN.md` 하단 고정 · `docs/WRITING.md` 버튼 |
+| 버튼 이름은 맥락으로 분명하면 최대한 짧게 | `docs/WRITING.md` 버튼 |
+| 시트 목록은 List item md, 시트 아래 보조 행동은 secondary md | `DESIGN.md` Bottom sheet |
+| 로고 없을 때 첫 글자 + 이름으로 정한 색 5종 | `DESIGN.md` Avatar |
+| Top bar 고정, 탭이 있으면 아래로 스크롤 때 헤더만 숨김 | `docs/PATTERNS.md` · `DESIGN.md` Top bar |
+| 화면을 다시 만들면 `vX-Y.tsx`로 남기고 `versions`로 묶음 · 버전마다 만든 사람 · 일시 | `docs/CONVENTIONS.md` · `/generate-screen` |
+
+### 0-4. 처음 제안에서 크게 바뀐 것
+
+| 주제 | 처음(1차 제안) | 지금(v0.12) |
+| --- | --- | --- |
+| 손해 강조 | 회색 면 + 굵기만, 새 HighlightBox | 연한 주황 말풍선 한 문장, 색으로 강조(흰 면 + 그림자를 거쳐 되돌아옴) |
+| 받을 계좌 바꾸기 | 카드 아래 "받을 계좌 바꾸기" 글자 버튼 | 버튼 없이 카드 자체가 드롭다운 |
+| 카드 테두리 | `stroke.neutral-weak` | 새 중간 회색 `stroke.neutral-soft` |
+| 말풍선 문구 | 제목 + 날짜 설명 2줄 | "만기까지 두면 42,000원 더 받을 수 있어요" 한 줄 |
 
 ---
 
@@ -168,7 +235,7 @@
 
 | # | 1차 제안 | 바뀐 규칙 | 이유 |
 | --- | --- | --- | --- |
-| 1 | 강조 면: 배경 `bg.neutral-weak`, 색 글자 없이 굵기로만, 새 컴포넌트 HighlightBox | 강조는 Tooltip 말풍선(`TooltipBubble` floating: 흰 면 · 그림자 s3 · radius.md · 글자 오른쪽 정렬, 제목 `fg.brand` · 설명 회색, 2차의 연한 주황 면에서 4차에 바꿈). 폭은 화면 3/4, 가리키는 값 바로 아래(12) 그 값 쪽 끝에 붙이고 꼬리가 그 값(예: 받는 돈 금액)을 가리킨다. 제목은 본문보다 한 단계 작게. 한 화면에 1개, 꼭 알아야 할 손해 · 조건 · 도움 되는 정보 · 혜택만. `DESIGN.md` Tooltip에 "말풍선형(늘 보이는)" 쓰임을 더하고 HighlightBox는 만들지 않는다 | 2차 1 · 2 |
+| 1 | 강조 면: 배경 `bg.neutral-weak`, 색 글자 없이 굵기로만, 새 컴포넌트 HighlightBox | 강조는 늘 보이는 말풍선(`TooltipBubble` brandWeak): 연한 주황 면 `bg.brand-weak` · 그림자 없음 · radius.sm · 안 여백 12/8 · 글자 14/600 `fg.brand-contrast` 한 문장 · 오른쪽 정렬 · 폭은 글자만큼. 가리키는 값 바로 아래 12, 그 값 쪽 끝에 붙이고 꼬리로 가리킨다. 한 화면에 1개, 꼭 알아야 할 손해 · 조건 · 도움 되는 정보 · 혜택만. `DESIGN.md` Tooltip에 "말풍선형(늘 보이는)"을 더하고 HighlightBox는 만들지 않는다 | 2차~11차(연한 주황 → 흰 면 + 그림자 → 다시 연한 주황, 2줄 → 1줄) |
 | 2 | "○○ 바꾸기" 글자 버튼은 카드 아래 | 버튼 없이 카드 자체를 드롭다운으로(Select card). `BodyTitle` `action` 자리는 다른 쓰임을 위해 남긴다 | 2차 4 → 3차 1 |
 | 3 | "받을 계좌 바꾸기" | "계좌 바꾸기"(버튼 이름 짧게 규칙은 3-1 #9로 남음, 이 버튼은 3차에서 없앰) | 2차 3 |
 

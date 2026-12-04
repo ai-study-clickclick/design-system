@@ -59,7 +59,14 @@ const clamp = ({ w, h }: Size): Size => ({
 
 const deviceOf = (size: Size) => DEVICES.find((d) => d.size.w === size.w && d.size.h === size.h)?.name ?? RESPONSIVE;
 
-export type ScreenVersion = { name: string; states?: readonly string[]; render: (state: string) => React.ReactNode };
+// author · createdAt: 위 막대에 작게 보이는 만든 사람 · 만든 일시(예: "Claude · 요청 1nah", "26.12.04 14:50")
+export type ScreenVersion = {
+  name: string;
+  states?: readonly string[];
+  render: (state: string) => React.ReactNode;
+  author?: string;
+  createdAt?: string;
+};
 
 type ScreenFrameProps =
   | { versions?: undefined; states?: undefined; children: React.ReactNode }
@@ -137,6 +144,7 @@ export default function ScreenFrame(props: ScreenFrameProps) {
         onVersion={setVersionName}
         chrome={chrome}
         onChrome={setChrome}
+        meta={[version.author, version.createdAt].filter(Boolean).join(" · ") || undefined}
       />
 
       <div className="md:mt-16 md:overflow-x-auto md:pb-32">
@@ -307,6 +315,7 @@ function Toolbar({
   onVersion,
   chrome,
   onChrome,
+  meta,
 }: {
   size: Size;
   device: string;
@@ -319,6 +328,7 @@ function Toolbar({
   onVersion: (version: string) => void;
   chrome: Chrome;
   onChrome: (chrome: Chrome) => void;
+  meta?: string;
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak p-8 md:rounded-lg md:border">
@@ -348,6 +358,7 @@ function Toolbar({
           onValueChange={(v) => onChrome(v as Chrome)}
           options={(Object.keys(CHROMES) as Chrome[]).map((k) => ({ value: k, label: CHROMES[k].label }))}
         />
+        {meta && <span className="px-4 text-label-sm text-neutral-subtle">{meta}</span>}
       </div>
 
       <div className="hidden items-center gap-8 md:flex">
