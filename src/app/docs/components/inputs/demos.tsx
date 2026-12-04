@@ -5,6 +5,7 @@ import { addDays } from "date-fns";
 import type { DateRange } from "react-day-picker";
 import { Search } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
+import { Avatar } from "@/components/ui/avatar";
 import { Agreement, requiredChecked, type AgreementItem } from "@/components/ui/agreement";
 import { Button } from "@/components/ui/button";
 import { Checkbox, CheckboxGroup } from "@/components/ui/checkbox";
@@ -133,9 +134,23 @@ export function SelectDemo() {
           />
         </Example>
       </Part>
+      <Part title="variant=card · 아이콘 + 글자 2줄(계좌처럼 기본값이 있고 바꿀 수 있는 값, 임시)">
+        <Phone label="variant=card · 선택됨">
+          <Select variant="card" label="받을 계좌" sheetTitle="어느 계좌로 받을까요?" options={accounts} defaultValue="a" />
+        </Phone>
+        <Phone label="variant=card · invalid">
+          <Select variant="card" label="받을 계좌" options={accounts} defaultValue="b" invalid errorMessage="거래가 멈춘 계좌라 다른 계좌를 골라 주세요" />
+        </Phone>
+      </Part>
     </Board>
   );
 }
+
+// 예시 값은 모두 지어낸 값이다
+const accounts = [
+  { value: "a", icon: <Avatar size="sm" fallback="딸" />, label: "딸깍은행 1002-381-554821", description: "입출금통장" },
+  { value: "b", icon: <Avatar size="sm" fallback="모" />, label: "모아은행 352-0187-6630-13", description: "월급통장" },
+];
 
 export function CheckboxDemo() {
   const items = ["서비스 이용약관 동의(필수)", "개인정보 수집 · 이용 동의(필수)", "마케팅 정보 수신 동의(선택)"];
