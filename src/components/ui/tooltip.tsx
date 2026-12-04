@@ -47,6 +47,7 @@ export function Tooltip({ children, content, side = "top", align = "center", ope
 
 // TooltipBubble(임시): 눌러서 여는 Tooltip과 달리 화면에 늘 보이는 말풍선. 가리키는 대상(금액 등) 가까이에 두고 꼬리로 가리킨다
 // tone brandWeak: 꼭 알아야 할 것 · 도움 되는 것 · 알릴 혜택을 강조. 배경 bg.brand-weak, 제목 label-md fg.brand-contrast, 설명 body-sm fg.neutral-muted
+// tone brandTint: brandWeak보다 한 단계 진한 면 bg.brand-tint(brand-200), 글자는 brandWeak와 같다
 // tone floating: 흰 면(bg.layer-floating) + 그림자 shadow.bubble(꼬리까지), 모서리 radius.md(Tooltip보다 한 단계 둥글게). 제목 fg.brand-contrast, 설명 fg.neutral-muted
 // tone neutral: Tooltip과 같은 진한 회색 면
 // 강조는 글자 크기가 아니라 색으로 한다. 한 화면에 1개만 쓴다
@@ -54,7 +55,7 @@ export function Tooltip({ children, content, side = "top", align = "center", ope
 export type TooltipBubbleProps = Omit<React.ComponentProps<"div">, "title"> & {
   title: React.ReactNode;
   description?: React.ReactNode;
-  tone?: "brandWeak" | "floating" | "neutral";
+  tone?: "brandWeak" | "brandTint" | "floating" | "neutral";
   tailSide?: "top" | "bottom";
   tailAlign?: "start" | "center" | "end";
 };
@@ -76,6 +77,7 @@ export function TooltipBubble({
         "relative flex flex-col gap-2 px-16 py-12",
         tone === "floating" ? "rounded-md bg-layer-floating drop-shadow-(--shadow-bubble)" : "rounded-(--tooltip-rounded)",
         tone === "brandWeak" && "bg-brand-weak",
+        tone === "brandTint" && "bg-brand-tint",
         tone === "neutral" && "bg-neutral-solid",
         tailSide === "top" ? "mt-6" : "mb-6",
         className,
@@ -89,7 +91,7 @@ export function TooltipBubble({
         viewBox="0 0 12 6"
         className={cn(
           "absolute",
-          tone === "brandWeak" ? "fill-(--bg-brand-weak)" : tone === "floating" ? "fill-(--bg-layer-floating)" : "fill-(--bg-neutral-solid)",
+          tone === "brandWeak" ? "fill-(--bg-brand-weak)" : tone === "brandTint" ? "fill-(--bg-brand-tint)" : tone === "floating" ? "fill-(--bg-layer-floating)" : "fill-(--bg-neutral-solid)",
           tailSide === "top" ? "bottom-full rotate-180" : "top-full",
           tailAlign === "start" ? "left-24" : tailAlign === "end" ? "right-24" : "left-1/2 -translate-x-1/2",
         )}
