@@ -12,6 +12,7 @@ import * as v08 from "./v0-8";
 import * as v09 from "./v0-9";
 import * as v010 from "./v0-10";
 import * as v011 from "./v0-11";
+import * as v012 from "./v0-12";
 
 // 브리프: briefs/261204-savings-cancel.md · 화면 성격: 입력
 // 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx). 위 막대의 "버전"으로 바꿔 비교한다
@@ -30,6 +31,7 @@ export default function SavingsCancelScreen() {
         { name: "v0.9", states: v09.STATES, render: v09.render },
         { name: "v0.10", states: v010.STATES, render: v010.render },
         { name: "v0.11", states: v011.STATES, render: v011.render },
+        { name: "v0.12", states: v012.STATES, render: v012.render },
       ]}
     />
   );
