@@ -8,6 +8,7 @@
   --palette-gray-100: #f7f8f9;
   --palette-gray-200: #f3f4f5;
   --palette-gray-300: #eeeff1;
+  --palette-gray-350: #e6e7eb;
   --palette-gray-400: #dcdee3;
   --palette-gray-500: #d1d3d8;
   --palette-gray-600: #b0b3ba;
@@ -166,6 +167,7 @@
   --stroke-neutral-solid: var(--palette-gray-800);
   --stroke-neutral-subtle: var(--palette-static-black-alpha-200);
   --stroke-neutral-weak: var(--palette-gray-400);
+  --stroke-neutral-soft: var(--palette-gray-350);
   --stroke-positive-solid: var(--palette-green-700);
   --stroke-positive-weak: var(--palette-green-300);
   --stroke-warning-solid: var(--palette-yellow-700);
@@ -766,6 +768,9 @@
   --border-color-neutral-weak: var(--stroke-neutral-weak);
   --outline-color-neutral-weak: var(--stroke-neutral-weak);
   --ring-color-neutral-weak: var(--stroke-neutral-weak);
+  --border-color-neutral-soft: var(--stroke-neutral-soft);
+  --outline-color-neutral-soft: var(--stroke-neutral-soft);
+  --ring-color-neutral-soft: var(--stroke-neutral-soft);
   --border-color-positive-solid: var(--stroke-positive-solid);
   --outline-color-positive-solid: var(--stroke-positive-solid);
   --ring-color-positive-solid: var(--stroke-positive-solid);

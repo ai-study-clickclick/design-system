@@ -3,7 +3,7 @@
 - 무엇으로 돌렸나: `/generate-screen`(4-3 초안) · `docs/BRIEF.md` v0.6 · `docs/PATTERNS.md` v0.3, 평가 브랜치 `chore/eval-261203`(`feat/4-3-generate-screen`에서 만듦), main 커밋 `a3d0340`
 - 모델 · 노력 수준: Claude Opus 계열 · 기본
 - 시나리오: `docs/EVAL.md` #14(적금 해지) 하나. 상태 장면 ⚠️ 확인에서 사람이 장면 내용을 바꿔 답해 고정 시나리오가 아니라 자유 테스트에 가깝다
-- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백) · v0.6(5차 피드백) · v0.7(6차 피드백) · v0.8(7차 피드백) · v0.9(8차) · v0.10(9차)을 바꿔 비교한다
+- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백) · v0.6(5차 피드백) · v0.7(6차 피드백) · v0.8(7차 피드백) · v0.9(8차) · v0.10(9차) · v0.11(10차)을 바꿔 비교한다
 - 주의: 공용 부품(TextButton 회색 · 하단 고정 위쪽 흐림 · Top bar 고정 · 시트 간격 · 최대 폭 540)을 고쳐서 v0.1 · v0.2도 그 부분은 새 모양으로 보인다. 각 버전 파일에는 화면 구성만 남아 있다
 
 | # | 프로토타입 | 통과 못한 항목 | `/ui-review` 걸린 수 | 지난번과 비교 |
@@ -108,6 +108,13 @@
 | --- | --- | --- |
 | 1 | 말풍선 연한 주황 면을 한 단계만 진하게 | `bg.brand-weak`(brand-100 #fff2ec) → `bg.brand-tint`(brand-200 #ffe8db). `TooltipBubble` tone `brandTint` 추가 |
 
+## 1-10. v0.10 피드백 (사람 눈, 10차)
+
+| # | 피드백 | v0.11에서 고친 것 |
+| --- | --- | --- |
+| 1 | 카드 테두리 `stroke.neutral-muted`(약 #f0f0f0)는 너무 연함. `stroke.neutral-weak`(#dcdee3)와의 사이 회색을 새로 | `DESIGN.md` 임시 `palette.gray-350` #e6e7eb + `stroke.neutral-soft` 추가, Select card 테두리에 씀 |
+| 2 | 말풍선 글자 한 단계 얇게 · 안 여백 줄이기 · 면 다시 연한 색 · 금액과 조금 더 띄우기 | 글자 700 → 600, 안 여백 16/12 → 12/8, 면 `bg.brand-weak`, 금액과 간격 8 → 12 |
+
 ## 2. 스킬 · 규칙이 불분명했던 곳
 
 | # | 어디서 | 문제 | 제안 |
@@ -152,7 +159,7 @@
 
 | # | 1차 제안 | 바뀐 규칙 | 이유 |
 | --- | --- | --- | --- |
-| 1 | 강조 면: 배경 `bg.neutral-weak`, 색 글자 없이 굵기로만, 새 컴포넌트 HighlightBox | 강조는 Tooltip 말풍선(`TooltipBubble` floating: 흰 면 · 그림자 s3 · radius.md · 글자 오른쪽 정렬, 제목 `fg.brand` · 설명 회색, 2차의 연한 주황 면에서 4차에 바꿈). 폭은 화면 3/4, 가리키는 값 바로 아래(8) 그 값 쪽 끝에 붙이고 꼬리가 그 값(예: 받는 돈 금액)을 가리킨다. 제목은 본문보다 한 단계 작게. 한 화면에 1개, 꼭 알아야 할 손해 · 조건 · 도움 되는 정보 · 혜택만. `DESIGN.md` Tooltip에 "말풍선형(늘 보이는)" 쓰임을 더하고 HighlightBox는 만들지 않는다 | 2차 1 · 2 |
+| 1 | 강조 면: 배경 `bg.neutral-weak`, 색 글자 없이 굵기로만, 새 컴포넌트 HighlightBox | 강조는 Tooltip 말풍선(`TooltipBubble` floating: 흰 면 · 그림자 s3 · radius.md · 글자 오른쪽 정렬, 제목 `fg.brand` · 설명 회색, 2차의 연한 주황 면에서 4차에 바꿈). 폭은 화면 3/4, 가리키는 값 바로 아래(12) 그 값 쪽 끝에 붙이고 꼬리가 그 값(예: 받는 돈 금액)을 가리킨다. 제목은 본문보다 한 단계 작게. 한 화면에 1개, 꼭 알아야 할 손해 · 조건 · 도움 되는 정보 · 혜택만. `DESIGN.md` Tooltip에 "말풍선형(늘 보이는)" 쓰임을 더하고 HighlightBox는 만들지 않는다 | 2차 1 · 2 |
 | 2 | "○○ 바꾸기" 글자 버튼은 카드 아래 | 버튼 없이 카드 자체를 드롭다운으로(Select card). `BodyTitle` `action` 자리는 다른 쓰임을 위해 남긴다 | 2차 4 → 3차 1 |
 | 3 | "받을 계좌 바꾸기" | "계좌 바꾸기"(버튼 이름 짧게 규칙은 3-1 #9로 남음, 이 버튼은 3차에서 없앰) | 2차 3 |
 
@@ -173,6 +180,7 @@
 | 본문 제목 | `body-title.tsx` | `action` 자리 추가 |
 | 글자 버튼 눌림 면 | `text-button.tsx` | 좌우 4 → 12 |
 | 굵은 구분선 | `DESIGN.md` divider `thickHeight` | 8 → 10 |
+| 카드형 입력 테두리 | `DESIGN.md` `palette.gray-350` · `stroke.neutral-soft`(임시) | 새 값 #e6e7eb. 기본 색표에 단계를 더하는 것이라 정식 반영 때 팀 확인 필요 |
 | 아이콘 드롭다운 | `select.tsx` · 라이브러리 Inputs | `variant="card"` · 옵션 `icon` · `description` · `sheetFooter` 추가(임시). `DESIGN.md` Select 값에 더해야 함 |
 | 탭 화면 헤더 | `src/app/prototypes/scroll-header.tsx` | 새로 추가(임시, 실제 탭 화면에서 아직 확인 안 함) |
 | 프로토타입 드롭다운 | `screen-frame.tsx` | 높이 32 + 테두리(크기 입력칸과 같게) |
