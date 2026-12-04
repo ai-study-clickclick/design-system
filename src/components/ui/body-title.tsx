@@ -1,7 +1,7 @@
 import { cn } from "./cn";
 
 // BodyTitle: 본문 안 제목. Top bar 제목과 따로, 본문이 무엇을 하는 화면 · 영역인지 알린다(임시, DESIGN.md 추가 전)
-// variant page: 화면 맨 위 큰 제목(title-lg 24). Top bar와 위 24 · 아래 내용과 32를 띄운다
+// variant page: 화면 맨 위 큰 제목(title-lg 24). Top bar와 위 40 · 아래 내용과 32를 띄운다
 //   무언가를 진행하기 전 화면(해지 · 송금 · 가입)은 "<대상>을/를" + 줄바꿈 + "<행동>할게요" 2줄 문장형을 기본으로 한다
 //   묻는 말("~할까요?")은 실행 직전 확인 요청이 하므로 큰 제목은 하려는 일을 말한다
 // variant section: 영역 제목(title-sm 18). 위 영역과는 놓는 쪽이 띄우고, 아래 내용과 12를 띄운다
@@ -23,7 +23,7 @@ export function BodyTitle({ variant = "page", title, description, action, as, cl
     <div
       data-slot="body-title"
       data-variant={variant}
-      className={cn("flex flex-col gap-6 px-screen-margin", variant === "page" ? "pt-24 pb-32" : "pb-12", className)}
+      className={cn("flex flex-col gap-6 px-screen-margin", variant === "page" ? "pt-40 pb-32" : "pb-12", className)}
       {...props}
     >
       <div className="flex items-center justify-between gap-12">

@@ -3,7 +3,7 @@
 - 무엇으로 돌렸나: `/generate-screen`(4-3 초안) · `docs/BRIEF.md` v0.6 · `docs/PATTERNS.md` v0.3, 평가 브랜치 `chore/eval-261203`(`feat/4-3-generate-screen`에서 만듦), main 커밋 `a3d0340`
 - 모델 · 노력 수준: Claude Opus 계열 · 기본
 - 시나리오: `docs/EVAL.md` #14(적금 해지) 하나. 상태 장면 ⚠️ 확인에서 사람이 장면 내용을 바꿔 답해 고정 시나리오가 아니라 자유 테스트에 가깝다
-- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백)를 바꿔 비교한다
+- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백)를 바꿔 비교한다
 - 주의: 공용 부품(TextButton 회색 · 하단 고정 위쪽 흐림 · Top bar 고정 · 시트 간격 · 최대 폭 540)을 고쳐서 v0.1 · v0.2도 그 부분은 새 모양으로 보인다. 각 버전 파일에는 화면 구성만 남아 있다
 
 | # | 프로토타입 | 통과 못한 항목 | `/ui-review` 걸린 수 | 지난번과 비교 |
@@ -55,6 +55,15 @@
 | 1 | "계좌 바꾸기" 버튼을 지우고, 받을 계좌 카드 오른쪽에 화살표를 넣어 카드 자체가 드롭다운처럼 보이게 | 받을 계좌를 `Select variant="card"`로 바꿈. 카드 전체를 누르면 시트가 열린다 |
 | 2 | 드롭다운 컴포넌트에 아이콘 + 글자가 있는 드롭다운을 추가 | `Select`에 `variant="card"`(임시) 추가: 옵션에 `icon` · `description`, 시트 맨 아래 `sheetFooter`. 라이브러리 Inputs > Select에 예시 추가 |
 
+## 1-4. v0.4 피드백 (사람 눈, 4차)
+
+| # | 피드백 | v0.5에서 고친 것 |
+| --- | --- | --- |
+| 1 | Top bar와 큰 제목 사이 40 | `BodyTitle` page 위 24 → 40(공용이라 모든 버전에 보임) |
+| 2 | 받을 계좌 카드 테두리 한 단계 연하게 | Select card 테두리 `stroke.neutral-weak` → `stroke.neutral-subtle`(포커스 · 오류는 그대로) |
+| 3 | 받을 계좌 카드 제목 한 단계 작게 | Select card 주인 줄 label-base 16 → label-md 14 |
+| 4 | 말풍선을 흰 면 + 그림자로, 폭은 화면 2/3에 오른쪽 붙임, 모서리 한 단계 둥글게 | `TooltipBubble` tone `floating`(bg.layer-floating · shadow s2 · radius.md) 추가, 이 화면은 `w-2/3` 오른쪽 정렬 |
+
 ## 2. 스킬 · 규칙이 불분명했던 곳
 
 | # | 어디서 | 문제 | 제안 |
@@ -81,7 +90,7 @@
 | # | 피드백 | 문서 · 장 | 넣을 규칙 | 상태 |
 | --- | --- | --- | --- | --- |
 | 1 | 1차 1 · 6 영역 구분 | `docs/PATTERNS.md` "모든 화면에 공통" · "화면 성격별 본문과 주요 행동", `DESIGN.md` "Layout" | 본문은 보여 주는 영역 · 입력 영역처럼 성격이 다른 영역으로 나눈다. 영역 사이는 32(`space.section`), 보여 주기 → 입력으로 바뀌는 곳은 Divider thick | 새 규칙 |
-| 2 | 1차 2 본문 제목 | `DESIGN.md` "MVP 컴포넌트"(39개로) · "컴포넌트 값", `AGENTS.md` "확정된 기준" MVP 목록, `docs/PATTERNS.md` "모든 화면에 공통" | BodyTitle page(title-lg, Top bar와 24 · 아래 32) · section(title-sm, 아래 12). 큰 제목은 한 화면에 1개. section 제목 줄 오른쪽 끝에 작은 글자 버튼(`action`)을 둘 수 있다 | 새 규칙(2차 4로 `action` 더함) |
+| 2 | 1차 2 본문 제목 | `DESIGN.md` "MVP 컴포넌트"(39개로) · "컴포넌트 값", `AGENTS.md` "확정된 기준" MVP 목록, `docs/PATTERNS.md` "모든 화면에 공통" | BodyTitle page(title-lg, Top bar와 40 · 아래 32) · section(title-sm, 아래 12). 큰 제목은 한 화면에 1개. section 제목 줄 오른쪽 끝에 작은 글자 버튼(`action`)을 둘 수 있다 | 새 규칙(2차 4로 `action` 더함) |
 | 3 | 1차 3 2줄 문장형 | `docs/WRITING.md` 새 장 "본문 제목" | 진행하기 전 화면의 큰 제목은 "<대상>을/를" + 줄바꿈 + "<행동>할게요". 묻는 말 "~할까요?"는 실행 직전 확인 요청에만 쓴다 | 새 규칙 |
 | 4 | 1차 4 계산 순서 | `docs/PATTERNS.md` "화면 성격별 본문과 주요 행동" | 금액 요약은 계산에 들어가는 값 → 구분선 → 결과(InfoRow emphasis)를 맨 아래에 둔다. 계산에 들어가지 않는 값은 요약 밖에 따로 둔다 | 새 규칙 |
 | 5 | 1차 5 고르기 · 바꾸기 | `docs/UX.md` "어떤 입력 방식을 쓸지", `DESIGN.md` "MVP 컴포넌트" · "컴포넌트별 사용 규칙"(Select) | 꼭 골라야 하는 값(기본값 없음)은 입력칸(Select box). 로고 · 보조 정보가 있고 기본값이 있는 값(계좌 · 카드)은 Select card(앞 아이콘 + 글자 2줄 + 오른쪽 화살표)로 다 보여 주고, 누르면 Bottom sheet(같은 아이콘의 List item md 목록 + 맨 아래 "다른 ○○ 추가하기"). 따로 "바꾸기" 버튼을 두지 않는다 | 1차 제안을 바꿈(2차: 제목 줄 오른쪽 버튼 → 3차: 카드형 드롭다운) |
@@ -98,7 +107,7 @@
 
 | # | 1차 제안 | 바뀐 규칙 | 이유 |
 | --- | --- | --- | --- |
-| 1 | 강조 면: 배경 `bg.neutral-weak`, 색 글자 없이 굵기로만, 새 컴포넌트 HighlightBox | 강조는 Tooltip 말풍선(`TooltipBubble`, 면 `bg.brand-weak` · 제목 `fg.brand` · 설명 회색). 꼬리가 관련 값(예: 받는 돈 금액)을 가리킨다. 제목은 본문보다 한 단계 작게. 한 화면에 1개, 꼭 알아야 할 손해 · 조건 · 도움 되는 정보 · 혜택만. `DESIGN.md` Tooltip에 "말풍선형(늘 보이는)" 쓰임을 더하고 HighlightBox는 만들지 않는다 | 2차 1 · 2 |
+| 1 | 강조 면: 배경 `bg.neutral-weak`, 색 글자 없이 굵기로만, 새 컴포넌트 HighlightBox | 강조는 Tooltip 말풍선(`TooltipBubble` floating: 흰 면 · 그림자 s2 · radius.md, 제목 `fg.brand` · 설명 회색, 2차의 연한 주황 면에서 4차에 바꿈). 폭은 화면 2/3, 가리키는 값 쪽 끝에 붙이고 꼬리가 그 값(예: 받는 돈 금액)을 가리킨다. 제목은 본문보다 한 단계 작게. 한 화면에 1개, 꼭 알아야 할 손해 · 조건 · 도움 되는 정보 · 혜택만. `DESIGN.md` Tooltip에 "말풍선형(늘 보이는)" 쓰임을 더하고 HighlightBox는 만들지 않는다 | 2차 1 · 2 |
 | 2 | "○○ 바꾸기" 글자 버튼은 카드 아래 | 버튼 없이 카드 자체를 드롭다운으로(Select card). `BodyTitle` `action` 자리는 다른 쓰임을 위해 남긴다 | 2차 4 → 3차 1 |
 | 3 | "받을 계좌 바꾸기" | "계좌 바꾸기"(버튼 이름 짧게 규칙은 3-1 #9로 남음, 이 버튼은 3차에서 없앰) | 2차 3 |
 
