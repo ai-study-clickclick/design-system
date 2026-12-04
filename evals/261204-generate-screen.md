@@ -3,7 +3,7 @@
 - 무엇으로 돌렸나: `/generate-screen`(4-3 초안) · `docs/BRIEF.md` v0.6 · `docs/PATTERNS.md` v0.3, 평가 브랜치 `chore/eval-261203`(`feat/4-3-generate-screen`에서 만듦), main 커밋 `a3d0340`
 - 모델 · 노력 수준: Claude Opus 계열 · 기본
 - 시나리오: `docs/EVAL.md` #14(적금 해지) 하나. 상태 장면 ⚠️ 확인에서 사람이 장면 내용을 바꿔 답해 고정 시나리오가 아니라 자유 테스트에 가깝다
-- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백) · v0.6(5차 피드백) · v0.7(6차 피드백)을 바꿔 비교한다
+- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백) · v0.6(5차 피드백) · v0.7(6차 피드백) · v0.8(7차 피드백)을 바꿔 비교한다
 - 주의: 공용 부품(TextButton 회색 · 하단 고정 위쪽 흐림 · Top bar 고정 · 시트 간격 · 최대 폭 540)을 고쳐서 v0.1 · v0.2도 그 부분은 새 모양으로 보인다. 각 버전 파일에는 화면 구성만 남아 있다
 
 | # | 프로토타입 | 통과 못한 항목 | `/ui-review` 걸린 수 | 지난번과 비교 |
@@ -89,6 +89,13 @@
 | 5 | 말풍선 폭은 글자만큼(hug), 문구는 "만기까지 두면 이자를 / 42,000원 더 받을 수 있어요" 주황 한 문장만 | 반영. 설명 줄 없앰 |
 | 6 | 말풍선 안에 같은 말이 되풀이됨. 같은 말을 되풀이하지 말고 간결하게 쓰는 규칙을 `WRITING.md`에 | `docs/WRITING.md` "문장 기본" 표 · 예시 · Do's and Don'ts "문장"에 추가(이 브랜치에서 반영, 1-4 담당 예은 확인 필요) |
 
+## 1-7. v0.7 피드백 (사람 눈, 7차)
+
+| # | 피드백 | v0.8에서 고친 것 |
+| --- | --- | --- |
+| 1 | 말풍선 그림자를 빼고 연한 주황 면으로 | `TooltipBubble` tone `brandWeak`(그림자 없음), 모서리는 radius.md 유지 |
+| 2 | 문구를 1줄로 | "만기까지 두면 이자를 42,000원 더 받을 수 있어요" 한 줄(폭 375에서 한 줄, 더 좁으면 줄바꿈) |
+
 ## 2. 스킬 · 규칙이 불분명했던 곳
 
 | # | 어디서 | 문제 | 제안 |
@@ -145,7 +152,7 @@
 | 글자 버튼 회색 | `DESIGN.md` text-button `neutralColor` | `fg.neutral-muted` → `fg.neutral-subtle`(한 단계 연하게) |
 | 최대 폭 | `DESIGN.md` `space.screen-max` · "Layout" | 480 → 540(Surface Duo까지 꽉 차게). 1-2 팀 결정(최대 480px, `PROGRESS.md` 주의 사항)을 바꾸는 것이라 팀 확인이 필요하다 |
 | 하단 고정 위쪽 흐림 | `DESIGN.md` "Layout" 하단 고정 영역 표, `bottom-fixed.tsx` · `globals.css` `--bottom-fixed-fade` | 영역 위 여백 12를 투명 → `bg.layer-default`, 버튼 위 끝부터 배경색 |
-| 말풍선 그림자 | `DESIGN.md` shadows · "Elevation & Depth" | 새 토큰 `shadow.bubble` |
+| 말풍선 그림자 | `DESIGN.md` shadows · "Elevation & Depth" | 새 토큰 `shadow.bubble`(6차). 7차에서 말풍선이 연한 주황 면으로 바뀌어 지금은 floating tone만 씀. 정식 반영 때 둘지 정함 |
 | 같은 말 되풀이 금지 | `docs/WRITING.md` "문장 기본" · Do's and Don'ts | 새 규칙 |
 | Top bar 고정 | `top-bar.tsx` | `relative` → `sticky top-0` |
 | 시트 손잡이 ~ 제목 | `bottom-sheet.tsx` | 제목 위 20. `DESIGN.md` Bottom sheet 값에 아직 없음 → 넣어야 함 |
