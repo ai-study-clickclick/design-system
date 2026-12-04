@@ -40,7 +40,7 @@ repo/
 │     ├─ docs/           # 라이브러리: 기본 테마 토큰·컴포넌트 갤러리 (시스템 관리자)
 │     └─ prototypes/     # 화면별 프로토타입. 폴더 하나 = 화면 하나 = 링크 하나 (화면 작업자)
 │        ├─ page.tsx · screens.ts  # 프로토타입 목록 · 화면 폴더 찾기 (시스템 관리자)
-│        ├─ screen-frame.tsx  # 앱 화면 틀(`ScreenFrame`): 화면 이동 · 상태 장면 · 기기 크기 고르기. 화면 작업자는 고치지 않는다 (시스템 관리자)
+│        ├─ screen-frame.tsx  # 앱 화면 틀(`ScreenFrame`): 상태 장면 · 버전 · 기기 화면(상태 바 · Chrome) · 기기 크기 고르기. 화면 작업자는 고치지 않는다 (시스템 관리자)
 │        ├─ bottom-fixed.tsx  # 하단 고정 영역(`BottomFixed` · `BottomFixedSpacer`). 화면 작업자는 고치지 않는다 (시스템 관리자)
 │        └─ image-slot.tsx  # 이미지 자리(`ImageSlot`, 임시): 지도 · 동영상 · 사진 대신. 화면 작업자는 고치지 않는다 (시스템 관리자)
 ├─ .github/

@@ -1,0 +1,29 @@
+import { cn } from "./cn";
+
+// BodyTitle: 본문 안 제목. Top bar 제목과 따로, 본문이 무엇을 하는 화면 · 영역인지 알린다(임시, DESIGN.md 추가 전)
+// variant page: 화면 맨 위 큰 제목(title-lg 24). Top bar와 위 24 · 아래 내용과 32를 띄운다
+//   무언가를 진행하기 전 화면(해지 · 송금 · 가입)은 "<대상>을/를" + 줄바꿈 + "<행동>할까요?" 2줄 문장형을 기본으로 한다
+// variant section: 영역 제목(title-sm 18). 위 영역과는 놓는 쪽이 띄우고, 아래 내용과 12를 띄운다
+// description: 제목 아래 한두 줄 설명(body-md, fg.neutral-muted)
+export type BodyTitleProps = Omit<React.ComponentProps<"div">, "title"> & {
+  variant?: "page" | "section";
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** 제목 태그. 기본 page h2 · section h3 */
+  as?: "h1" | "h2" | "h3";
+};
+
+export function BodyTitle({ variant = "page", title, description, as, className, ...props }: BodyTitleProps) {
+  const Heading = as ?? (variant === "page" ? "h2" : "h3");
+  return (
+    <div
+      data-slot="body-title"
+      data-variant={variant}
+      className={cn("flex flex-col gap-6 px-screen-margin", variant === "page" ? "pt-24 pb-32" : "pb-12", className)}
+      {...props}
+    >
+      <Heading className={cn("whitespace-pre-line break-keep text-neutral", variant === "page" ? "text-title-lg" : "text-title-sm")}>{title}</Heading>
+      {description && <p className="text-body-md text-neutral-muted">{description}</p>}
+    </div>
+  );
+}

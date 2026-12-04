@@ -3,6 +3,7 @@
 import { AlertDialog } from "radix-ui";
 import { X } from "lucide-react";
 import { cn } from "./cn";
+import { usePortalContainer } from "./portal-container";
 
 // Modal: 확인 요청 전용(DESIGN.md "피드백 종류별 컴포넌트"). 바깥을 눌러도 닫히지 않는다
 // 뼈대는 shadcn AlertDialog. 라운드 20 · 최대 폭 272 · 여백 20 · 제목 20 bold · 내용 16 · 그림자 s3
@@ -22,10 +23,11 @@ export type ModalProps = {
 };
 
 export function Modal({ open, onOpenChange, trigger, title, description, children, showCloseButton = false, className }: ModalProps) {
+  const container = usePortalContainer();
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger && <AlertDialog.Trigger asChild>{trigger}</AlertDialog.Trigger>}
-      <AlertDialog.Portal>
+      <AlertDialog.Portal container={container}>
         <AlertDialog.Overlay data-slot="modal-overlay" className="fixed inset-0 z-50 bg-overlay" />
         <AlertDialog.Content
           data-slot="modal"

@@ -95,6 +95,12 @@ export function ButtonLayouts() {
           <Button className="flex-7">송금하기</Button>
         </div>
       </Phone>
+      <Phone label="하단 고정 · 꽉 찬 버튼 + 아래 글자 버튼(임시)">
+        <div className="flex flex-col items-center gap-4">
+          <Button className="w-full">해지하기</Button>
+          <TextButton className="min-h-touch-min">다음에 할게요</TextButton>
+        </div>
+      </Phone>
       <Phone label="본문 안 · size=md 버튼 묶음">
         <div className="flex gap-8">
           <Button size="md" variant="secondary">

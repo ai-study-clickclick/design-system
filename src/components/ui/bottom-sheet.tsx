@@ -3,6 +3,7 @@
 import { Drawer } from "vaul";
 import { X } from "lucide-react";
 import { cn } from "./cn";
+import { usePortalContainer } from "./portal-container";
 
 // BottomSheet: 아래에서 올라오는 시트. 선택 목록 · 옵션 목록에 쓴다(DESIGN.md "피드백 종류별 컴포넌트")
 // 뼈대는 shadcn Drawer(vaul), 모양은 당근 · 토스 참고. 라운드 24 · 좌우 여백 20 · 그림자 s2
@@ -39,10 +40,11 @@ export function BottomSheet({
   className,
   children,
 }: BottomSheetProps) {
+  const container = usePortalContainer();
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange}>
       {trigger && <Drawer.Trigger asChild>{trigger}</Drawer.Trigger>}
-      <Drawer.Portal>
+      <Drawer.Portal container={container}>
         <Drawer.Overlay className="fixed inset-0 z-50 bg-overlay" />
         <Drawer.Content
           data-slot="bottom-sheet"
