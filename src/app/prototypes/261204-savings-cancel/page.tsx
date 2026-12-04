@@ -3,15 +3,17 @@
 import ScreenFrame from "../screen-frame";
 import * as v01 from "./v0-1";
 import * as v02 from "./v0-2";
+import * as v03 from "./v0-3";
 
 // 브리프: briefs/261204-savings-cancel.md · 화면 성격: 입력
-// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx). 위 막대의 "버전"으로 바꿔 비교한다
+// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx). 위 막대의 "버전"으로 바꿔 비교한다
 export default function SavingsCancelScreen() {
   return (
     <ScreenFrame
       versions={[
         { name: "v0.1", states: v01.STATES, render: v01.render },
         { name: "v0.2", states: v02.STATES, render: v02.render },
+        { name: "v0.3", states: v03.STATES, render: v03.render },
       ]}
     />
   );

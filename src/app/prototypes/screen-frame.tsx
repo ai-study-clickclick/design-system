@@ -300,7 +300,7 @@ function Toolbar({
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak px-16 py-8 md:rounded-lg md:border md:px-8">
-      <div className="flex min-w-0 items-center gap-4">
+      <div className="flex min-w-0 items-center gap-8">
         {states && states.length > 1 && (
           <SelectBox
             label="상태 장면"
@@ -374,7 +374,7 @@ function SelectBox({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-40 min-w-0 cursor-pointer appearance-none truncate rounded-sm bg-transparent pr-32 pl-12 text-label-md hover:bg-transparent-pressed"
+        className="h-32 min-w-0 cursor-pointer appearance-none truncate rounded-sm border border-neutral-weak bg-layer-default pr-32 pl-12 text-label-md text-neutral hover:bg-transparent-pressed"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -382,7 +382,7 @@ function SelectBox({
           </option>
         ))}
       </select>
-      <ChevronDown size={16} aria-hidden className="pointer-events-none absolute right-12 text-neutral-muted" />
+      <ChevronDown size={16} aria-hidden className="pointer-events-none absolute right-10 text-neutral-muted" />
     </label>
   );
 }

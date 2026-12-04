@@ -255,7 +255,7 @@
   --space-screen-bottom: 56px;
   --space-between-text: 6px;
   --space-screen-width: 375px;
-  --space-screen-max: 480px;
+  --space-screen-max: 540px;
   --space-screen-margin: 16px;
   --space-gutter: 16px;
   --space-touch-min: 44px;
@@ -588,7 +588,7 @@
   --field-label-font-weight: 600;
   --field-error-font-weight: 500;
   --chevron-size: 20px;
-  --text-button-neutral-color: var(--fg-neutral-muted);
+  --text-button-neutral-color: var(--fg-neutral-subtle);
   --text-button-neutral-font-weight: 600;
   --checkbox-ghost-gap: var(--space-4);
   --checkbox-ghost-md-box-size: var(--checkbox-md-size);

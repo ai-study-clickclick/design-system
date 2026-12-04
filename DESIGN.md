@@ -273,7 +273,7 @@ spacing:
   "space.between-text": 6px
   # 화면 단위 값
   "space.screen-width": 375px   # 기준 화면 폭
-  "space.screen-max": 480px     # 넓은 화면에서 콘텐츠 최대 폭
+  "space.screen-max": 540px     # 넓은 화면에서 콘텐츠 최대 폭(Surface Duo 540까지 꽉 차게)
   "space.screen-margin": 16px   # 화면 좌우 여백 (SEED global-gutter)
   "space.gutter": 16px          # SEED 모바일 gutter 16px
   "space.touch-min": 44px       # 누르는 영역 기본 크기 (docs/UX.md "손가락으로 쓰기 쉽게")
@@ -672,7 +672,7 @@ components:
   chevron:
     size: 20px
   text-button:
-    neutralColor: "{colors.fg.neutral-muted}"
+    neutralColor: "{colors.fg.neutral-subtle}"
     neutralFontWeight: 600
   checkbox:
     ghostGap: "{spacing.space.4}"
@@ -784,7 +784,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 
 - **기준 화면 폭** `space.screen-width`: 375px. 좁은 화면 · 큰 글자에서의 동작은 `docs/UX.md` "글자 크기와 콘텐츠 길이"를 따른다.
 - **화면 여백** `space.screen-margin`: 16px. **간격** `space.gutter`: 16px.
-- **최대 폭** `space.screen-max`: 480px. 넓은 화면에서는 콘텐츠를 늘리지 않고 가운데에 둔다.
+- **최대 폭** `space.screen-max`: 540px. 폭 540(Surface Duo)까지는 화면을 꽉 채우고, 더 넓은 화면에서는 콘텐츠를 늘리지 않고 가운데에 둔다.
 - **누르는 영역** `space.touch-min`: 44×44px. 공간이 부족한 곳의 최소값은 `space.touch-min-sm` 24×24px다. 언제 줄여도 되는지는 `docs/UX.md` "손가락으로 쓰기 쉽게"를 따른다.
 - 안전 영역 배치는 `docs/UX.md` "가려지면 안 되는 것"을 따른다
 - 간격은 `spacing`의 `space.*`만 쓴다
@@ -801,6 +801,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 아래 여백 | `space.16` 16px + 기기 아래 안전 영역 |
 | 버튼 사이 | `space.8` 8px |
 | 배경 | `bg.layer-default`. 구분선 · 그림자는 두지 않는다 |
+| 위쪽 흐림 | 영역 바로 위 24(`space.24`)를 `bg.layer-default` → 투명으로 흐리게 덮는다. 스크롤한 내용이 영역 경계에서 뚝 잘려 보이지 않게 한다 |
 | 버튼 2개 너비 | 닫기 성격의 보조 버튼 + 채움 버튼은 3:7, 그 밖은 5:5 |
 
 - 버튼 너비는 버튼이 아니라 영역이 정한다. 버튼 1개면 영역 폭을 다 채운다.
