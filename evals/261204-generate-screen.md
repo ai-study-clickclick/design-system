@@ -3,7 +3,7 @@
 - 무엇으로 돌렸나: `/generate-screen`(4-3 초안) · `docs/BRIEF.md` v0.6 · `docs/PATTERNS.md` v0.3, 평가 브랜치 `chore/eval-261203`(`feat/4-3-generate-screen`에서 만듦), main 커밋 `a3d0340`
 - 모델 · 노력 수준: Claude Opus 계열 · 기본
 - 시나리오: `docs/EVAL.md` #14(적금 해지) 하나. 상태 장면 ⚠️ 확인에서 사람이 장면 내용을 바꿔 답해 고정 시나리오가 아니라 자유 테스트에 가깝다
-- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백)를 바꿔 비교한다
+- 프로토타입: `/prototypes/261204-savings-cancel`. 위 막대 "버전"에서 v0.1(첫 결과) · v0.2(1차 피드백) · v0.3(2차 피드백) · v0.4(3차 피드백) · v0.5(4차 피드백) · v0.6(5차 피드백)을 바꿔 비교한다
 - 주의: 공용 부품(TextButton 회색 · 하단 고정 위쪽 흐림 · Top bar 고정 · 시트 간격 · 최대 폭 540)을 고쳐서 v0.1 · v0.2도 그 부분은 새 모양으로 보인다. 각 버전 파일에는 화면 구성만 남아 있다
 
 | # | 프로토타입 | 통과 못한 항목 | `/ui-review` 걸린 수 | 지난번과 비교 |
@@ -64,6 +64,20 @@
 | 3 | 받을 계좌 카드 제목 한 단계 작게 | Select card 주인 줄 label-base 16 → label-md 14 |
 | 4 | 말풍선을 흰 면 + 그림자로, 폭은 화면 2/3에 오른쪽 붙임, 모서리 한 단계 둥글게 | `TooltipBubble` tone `floating`(bg.layer-floating · shadow s2 · radius.md) 추가, 이 화면은 `w-2/3` 오른쪽 정렬 |
 
+## 1-5. v0.5 피드백 (사람 눈, 5차)
+
+| # | 피드백 | v0.6에서 고친 것 |
+| --- | --- | --- |
+| 1 | CTA 아래 글자 버튼 눌림 면 좌우를 더 넓게 | `TextButton` 눌림 면 좌우 4 → 12(공용) |
+| 2 | 기기 화면 없음일 때 헤더가 위에 붙어 보임, 크기가 일반적인지 | 그대로 둠. Top bar 44는 iOS 내비게이션 바 기본 높이이고, "Default"는 상태 바를 그리지 않는 모드라 화면 맨 위에 붙는 것이 맞음 |
+| 3 | 받을 계좌 테두리 원래대로 진하게 | 4차의 `stroke.neutral-subtle`을 되돌림(입력칸과 같은 `stroke.neutral-weak`) |
+| 4 | 말풍선을 금액에 더 붙이고 그림자 진하게 | 위 간격 16 → 8, 그림자 s2 → s3 |
+| 5 | 상태 바 · 홈 표시줄 높이를 iOS 실제 값으로, 이름을 Default · Status · Browser로, 상태 아이콘을 실제 아이폰처럼 | 높이는 iPhone 13 mini 기준(상태 바 50 · 홈 표시줄 34)이 맞아 그대로. 이름 영어로 바꿈, 셀룰러 막대 · Wi-Fi · 배터리를 iOS 모양으로 다시 그림 |
+| 6 | 굵은 구분선을 조금 더 두껍게 | `DESIGN.md` Divider thick 8 → 10 |
+| 7 | 계좌 카드 제목 · 시트 목록 제목 굵기를 중간으로 | 둘 다 14 · 굵기 600(토큰 글자 스타일에 없는 조합, 정식 반영 때 스타일 추가 필요) |
+| 8 | 말풍선 폭 3/4, 글자 오른쪽 정렬 | 반영 |
+| 9 | 금액 표에 적금 시작일 · 만기 예정일, 말풍선 문구는 날짜 빼고 "만기까지 두면" | 표 맨 위에 두 줄 추가, 문구 변경 |
+
 ## 2. 스킬 · 규칙이 불분명했던 곳
 
 | # | 어디서 | 문제 | 제안 |
@@ -107,7 +121,7 @@
 
 | # | 1차 제안 | 바뀐 규칙 | 이유 |
 | --- | --- | --- | --- |
-| 1 | 강조 면: 배경 `bg.neutral-weak`, 색 글자 없이 굵기로만, 새 컴포넌트 HighlightBox | 강조는 Tooltip 말풍선(`TooltipBubble` floating: 흰 면 · 그림자 s2 · radius.md, 제목 `fg.brand` · 설명 회색, 2차의 연한 주황 면에서 4차에 바꿈). 폭은 화면 2/3, 가리키는 값 쪽 끝에 붙이고 꼬리가 그 값(예: 받는 돈 금액)을 가리킨다. 제목은 본문보다 한 단계 작게. 한 화면에 1개, 꼭 알아야 할 손해 · 조건 · 도움 되는 정보 · 혜택만. `DESIGN.md` Tooltip에 "말풍선형(늘 보이는)" 쓰임을 더하고 HighlightBox는 만들지 않는다 | 2차 1 · 2 |
+| 1 | 강조 면: 배경 `bg.neutral-weak`, 색 글자 없이 굵기로만, 새 컴포넌트 HighlightBox | 강조는 Tooltip 말풍선(`TooltipBubble` floating: 흰 면 · 그림자 s3 · radius.md · 글자 오른쪽 정렬, 제목 `fg.brand` · 설명 회색, 2차의 연한 주황 면에서 4차에 바꿈). 폭은 화면 3/4, 가리키는 값 바로 아래(8) 그 값 쪽 끝에 붙이고 꼬리가 그 값(예: 받는 돈 금액)을 가리킨다. 제목은 본문보다 한 단계 작게. 한 화면에 1개, 꼭 알아야 할 손해 · 조건 · 도움 되는 정보 · 혜택만. `DESIGN.md` Tooltip에 "말풍선형(늘 보이는)" 쓰임을 더하고 HighlightBox는 만들지 않는다 | 2차 1 · 2 |
 | 2 | "○○ 바꾸기" 글자 버튼은 카드 아래 | 버튼 없이 카드 자체를 드롭다운으로(Select card). `BodyTitle` `action` 자리는 다른 쓰임을 위해 남긴다 | 2차 4 → 3차 1 |
 | 3 | "받을 계좌 바꾸기" | "계좌 바꾸기"(버튼 이름 짧게 규칙은 3-1 #9로 남음, 이 버튼은 3차에서 없앰) | 2차 3 |
 
@@ -124,6 +138,8 @@
 | 시트 손잡이 ~ 제목 | `bottom-sheet.tsx` | 제목 위 20. `DESIGN.md` Bottom sheet 값에 아직 없음 → 넣어야 함 |
 | 말풍선 | `tooltip.tsx` `TooltipBubble` | 새로 추가(임시). `DESIGN.md` Tooltip 쓰임에 더해야 함 |
 | 본문 제목 | `body-title.tsx` | `action` 자리 추가 |
+| 글자 버튼 눌림 면 | `text-button.tsx` | 좌우 4 → 12 |
+| 굵은 구분선 | `DESIGN.md` divider `thickHeight` | 8 → 10 |
 | 아이콘 드롭다운 | `select.tsx` · 라이브러리 Inputs | `variant="card"` · 옵션 `icon` · `description` · `sheetFooter` 추가(임시). `DESIGN.md` Select 값에 더해야 함 |
 | 탭 화면 헤더 | `src/app/prototypes/scroll-header.tsx` | 새로 추가(임시, 실제 탭 화면에서 아직 확인 안 함) |
 | 프로토타입 드롭다운 | `screen-frame.tsx` | 높이 32 + 테두리(크기 입력칸과 같게) |

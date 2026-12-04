@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import {
-  BatteryFull,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -10,8 +9,6 @@ import {
   Lock,
   Plus,
   RotateCcw,
-  Signal,
-  Wifi,
 } from "lucide-react";
 import { PortalContainerProvider } from "@/components/ui/portal-container";
 
@@ -48,9 +45,9 @@ const RESPONSIVE = "반응형";
 
 // 기기 화면: 앱 화면 위아래에 기기 · 브라우저가 차지하는 자리. 높이는 iPhone 기준 근삿값(사이트 틀이라 토큰 예외)
 const CHROMES = {
-  none: { label: "기기 화면 없음", top: 0, bottom: 0, safeBottom: 0 },
-  status: { label: "상태 바 · 홈 표시줄", top: 50, bottom: 0, safeBottom: 34 },
-  browser: { label: "Chrome 브라우저", top: 50 + 52, bottom: 50 + 34, safeBottom: 0 },
+  none: { label: "Default", top: 0, bottom: 0, safeBottom: 0 },
+  status: { label: "Status", top: 50, bottom: 0, safeBottom: 34 },
+  browser: { label: "Browser", top: 50 + 52, bottom: 50 + 34, safeBottom: 0 },
 } as const;
 type Chrome = keyof typeof CHROMES;
 
@@ -226,13 +223,27 @@ export default function ScreenFrame(props: ScreenFrameProps) {
 
 // 기기 화면 그림. 앱 화면이 아니라 미리보기용이라 토큰 예외(사이트 틀)
 function StatusBar() {
+  // iPhone 13 mini(375 × 812) 기준: 상태 바 50pt, 시간은 왼쪽 귀 가운데, 셀룰러 · Wi-Fi · 배터리는 오른쪽 귀 가운데
   return (
-    <div aria-hidden className="hidden h-[50px] shrink-0 items-center justify-between bg-layer-default px-[28px] pt-[6px] text-neutral md:flex">
-      <span className="text-[15px] font-semibold tabular-nums">9:41</span>
-      <span className="flex items-center gap-[5px]">
-        <Signal size={16} strokeWidth={2.5} />
-        <Wifi size={16} strokeWidth={2.5} />
-        <BatteryFull size={22} strokeWidth={2} />
+    <div aria-hidden className="hidden h-[50px] shrink-0 items-center justify-between bg-layer-default pt-[4px] pr-[26px] pl-[38px] text-neutral md:flex">
+      <span className="w-[54px] text-center text-[17px] leading-none font-semibold tracking-[-0.4px] tabular-nums">9:41</span>
+      <span className="flex items-center gap-[6px]">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
+          <rect x="0" y="7.5" width="3" height="4.5" rx="0.8" />
+          <rect x="5" y="5" width="3" height="7" rx="0.8" />
+          <rect x="10" y="2.5" width="3" height="9.5" rx="0.8" />
+          <rect x="15" y="0" width="3" height="12" rx="0.8" />
+        </svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.1-1.2C13.2 1.7 10.7.7 8 .7S2.8 1.7.9 3.5L2 4.7c1.6-1.5 3.7-2.4 6-2.4Z" />
+          <path d="M8 5.6c1.4 0 2.7.5 3.7 1.4l1.1-1.2C11.5 4.7 9.8 4 8 4s-3.5.7-4.8 1.8L4.3 7C5.3 6.1 6.6 5.6 8 5.6Z" />
+          <path d="M8 8.9c.6 0 1.1.2 1.5.6L8 11.2 6.5 9.5c.4-.4.9-.6 1.5-.6Z" />
+        </svg>
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none">
+          <rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="currentColor" strokeOpacity="0.35" />
+          <rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor" />
+          <path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" fillOpacity="0.4" />
+        </svg>
       </span>
     </div>
   );

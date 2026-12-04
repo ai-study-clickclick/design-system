@@ -523,7 +523,7 @@
   --button-xs-rounded: var(--radius-sm);
   --button-sm-height: 36px;
   --button-xs-height: 32px;
-  --divider-thick-height: var(--space-8);
+  --divider-thick-height: var(--space-10);
   --divider-vertical-width: 2px;
   --divider-vertical-height: 12px;
   --divider-dot-size: 3px;

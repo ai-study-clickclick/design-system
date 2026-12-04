@@ -590,7 +590,7 @@ components:
     smHeight: 36px
     xsHeight: 32px
   divider:
-    thickHeight: "{spacing.space.8}"
+    thickHeight: "{spacing.space.10}"
     verticalWidth: 2px
     verticalHeight: 12px
     dotSize: 3px
@@ -948,7 +948,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Counter | `counter` | 수량 조절(− / +) |
 | Carousel | `carousel` | 이미지 슬라이드. 점은 표시만, 넘기기는 밀기 · 끌기 · 화살표 키 |
 | IconButton · TextButton | `icon-button` · `text-button` | 아이콘만 있는 버튼(누르는 영역 44) · 글자 버튼 |
-| Divider · Accordion | `divider` | 구분선(line 1px · thick 8 · 세로 줄 · 점) · 펼치고 접는 묶음 |
+| Divider · Accordion | `divider` | 구분선(line 1px · thick 10 · 세로 줄 · 점) · 펼치고 접는 묶음 |
 | Result | `result` | 결과 · 상태 화면 가운데 묶음(완료 · 비어 있음 · 실패) |
 | InfoRow | `info-row` · `info-list` | 라벨 - 값 한 줄 |
 | NumberKeypad | `number-keypad` | 화면 숫자 자판(간편 비밀번호 · 금액 입력) |
