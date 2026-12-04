@@ -383,7 +383,7 @@ export function BodyTitleDemo() {
   return (
     <Board>
       <Phone label='variant="page" · 진행하기 전 2줄 문장형' bare>
-        <BodyTitle variant="page" title={"딸깍 월급 모으기 적금을\n해지할까요?"} />
+        <BodyTitle variant="page" title={"딸깍 월급 모으기 적금을\n해지할게요"} />
       </Phone>
       <Phone label='variant="page" · 설명과 함께' bare>
         <BodyTitle variant="page" title={"받는 분에게\n얼마를 보낼까요?"} description="하루에 1,000만 원까지 보낼 수 있어요" />

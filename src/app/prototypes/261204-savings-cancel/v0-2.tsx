@@ -17,7 +17,7 @@ import { TopBar, TopBarBackButton } from "@/components/ui/top-bar";
 import { BottomFixed, BottomFixedSpacer } from "../bottom-fixed";
 import { HighlightBox } from "./highlight-box";
 
-// v0.2: v0.1 피드백 반영(영역 나누기 · 2줄 문장형 큰 제목 · 계산 순서 · 강조 영역 · 받을 계좌 카드 + 바꾸기 시트 · "다음에 할게요")
+// v0.2: v0.1 피드백 반영(영역 나누기 · 2줄 문장형 큰 제목 "~할게요"(확인 요청이 "~할까요?"로 묻기 때문) · 계산 순서 · 강조 영역 · 받을 계좌 카드 + 바꾸기 시트 · "다음에 할게요")
 // 브리프: briefs/261204-savings-cancel.md · 화면 성격: 입력
 // 상태 장면: 정상 · 기다림(받을 계좌 확인 중 → 적금 확인 중) · 실패(받을 계좌 문제)
 export const STATES = ["정상", "기다림", "실패"] as const;
@@ -66,7 +66,7 @@ function CancelForm({ loading = false, accountError }: { loading?: boolean; acco
   return (
     <>
       <main className="flex flex-1 flex-col">
-        <BodyTitle variant="page" title={`${SAVINGS.name}을\n해지할까요?`} />
+        <BodyTitle variant="page" title={`${SAVINGS.name}을\n해지할게요`} />
 
         {/* 보여 주는 영역: 계산에 들어가는 값 → 구분선 → 계산 결과 */}
         <section aria-label="해지 금액" className="flex flex-col gap-16 px-screen-margin">
