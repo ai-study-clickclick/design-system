@@ -557,8 +557,8 @@
   --carousel-dot-gap: var(--space-6);
   --carousel-dot-color: var(--bg-unselected);
   --carousel-count-inset: var(--space-12);
-  --badge-font-weight: 700;
-  --badge-weak-font-weight: 500;
+  --badge-font-weight: 600;
+  --badge-weak-font-weight: 600;
   --badge-outline-neutral-border-color: var(--stroke-neutral-weak);
   --badge-weak-neutral-background-color: var(--bg-neutral-tint);
   --badge-weak-brand-background-color: var(--bg-brand-tint);

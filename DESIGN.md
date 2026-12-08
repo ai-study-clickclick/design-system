@@ -1014,7 +1014,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - `[결정 필요]` neutral solid 배경. 쓰임새 토큰이 없어서 임시로 `bg.neutral-solid` + `fg.on-neutral-solid`를 쓴다.
 - weak는 색이 있는 배경 위에 쓰지 않는다. 브랜드 톤은 브랜드를 드러내는 곳에만 아껴 쓴다.
 - 한 대상에 1~2개까지, 라벨은 2~3단어이고 10자를 넘으면 말줄임이다. 눌러지는 요소가 아니다. 실행은 Button, 켜고 끄기는 Switch · Checkbox, 고르기는 Tabs · Radio를 쓴다. 고르는 필터는 Chip을 쓴다.
-- 글자 굵기와 대비는 SEED Badge를 그대로 따르는 예외다. weak 라벨은 12px · 굵기 500(medium)이고 solid · outline 라벨은 bold(700)다. weak 배경은 톤마다 한 단계 진한 `bg.<톤>-tint`를 쓴다. 브랜드 weak(`fg.brand-contrast` 글자, `bg.brand-weak` 배경)는 Lc 59.7로 60에 조금 못 미친다.
+- 글자 굵기는 weak · solid · outline 모두 600(semibold)이다(26.12.08 결정. SEED는 weak 500 · solid · outline 700이나, 흰 글자 700은 너무 진하고 weak 500은 12px에서 너무 얇음). 대비는 SEED Badge를 그대로 따르는 예외다. weak 배경은 톤마다 한 단계 진한 `bg.<톤>-tint`를 쓴다. 브랜드 weak(`fg.brand-contrast` 글자, `bg.brand-weak` 배경)는 Lc 59.7로 60에 조금 못 미친다.
 
 **Checkbox · Radio · Switch**
 
