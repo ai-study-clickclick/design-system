@@ -5,16 +5,16 @@
 [data-theme] {
   /* 1단 기본 색표 */
   --palette-gray-00: #ffffff;
-  --palette-gray-100: #f7f8f9;
-  --palette-gray-200: #f3f4f5;
-  --palette-gray-300: #eeeff1;
+  --palette-gray-100: #f7f8fa;
+  --palette-gray-200: #f3f4f6;
+  --palette-gray-300: #edeff2;
   --palette-gray-400: #dfe1e6;
-  --palette-gray-500: #d1d3d8;
-  --palette-gray-600: #b0b3ba;
+  --palette-gray-500: #d0d3d9;
+  --palette-gray-600: #afb3ba;
   --palette-gray-700: #868b94;
-  --palette-gray-800: #555d6d;
-  --palette-gray-900: #2a3038;
-  --palette-gray-1000: #1a1c20;
+  --palette-gray-800: #575d67;
+  --palette-gray-900: #2b3038;
+  --palette-gray-1000: #191c21;
   --palette-orange-100: #fff2ec;
   --palette-orange-200: #ffe8db;
   --palette-orange-300: #ffd5c0;

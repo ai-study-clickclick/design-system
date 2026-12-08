@@ -22,7 +22,7 @@ v0.1을 만든 뒤 사람 피드백 11번으로 v0.12까지 고쳤다. 아래 �
 | 1 | 화면 작업 중에 `src/components/ui`(BodyTitle 새로 · TooltipBubble 새로 · Select card · TextButton · Top bar · Bottom sheet · Divider)와 `DESIGN.md` · `docs/WRITING.md`를 고침 | `AGENTS.md` "역할과 작업 범위": 화면 작업 중에는 `DESIGN.md` · `docs/` · `src/components/`를 고치지 않고, 새 부품은 프로토타입 폴더 안에만 만든다 | 팀. 평가 브랜치라 관리자 작업으로 보고 PR로 나눌지 정함 |
 | 2 | 최대 폭 480 → 540 | 1-2 팀 결정 "최대 480px"(`PROGRESS.md` 주의 사항) | 팀 |
 | 3 | 내 계좌는 계좌번호 전체를 보임 | `docs/UX.md` "계좌번호 같은 민감 정보는 가려서 보여 준다" | UX 담당 + 팀(예외 문장 추가) |
-| 4 | 기본 색표에 `gray-350`(#e6e7eb) 추가, `stroke.neutral-soft` 새로 → 26.12.08 한나 결정: 350 추가 안 함 · 300 그대로 · `gray-400`을 #dfe1e6으로 아주 조금 연하게, 카드 테두리는 `stroke.neutral-weak` | 기본 색표는 SEED 값을 따름. 카드 테두리는 `stroke.neutral-weak`(`DESIGN.md` "Elevation" · Card 값) | 1-2 담당(한나) + 팀 |
+| 4 | 기본 색표에 `gray-350`(#e6e7eb) 추가, `stroke.neutral-soft` 새로 → 26.12.08 한나 결정: 350 추가 안 함 · 300 그대로 · `gray-400`을 #dfe1e6으로 아주 조금 연하게, 카드 테두리는 `stroke.neutral-weak`. 회색 전체 톤도 정리(색조 258° 고정 · 채도 고르게) | 기본 색표는 SEED 값을 따름. 카드 테두리는 `stroke.neutral-weak`(`DESIGN.md` "Elevation" · Card 값) | 1-2 담당(한나) + 팀 |
 | 5 | 글자 14 · 굵기 600(계좌 카드 제목 · 시트 목록 제목 · 말풍선) | 글자는 `DESIGN.md` 글자 스타일 토큰만 쓴다. 14/600 스타일이 없음(label-md 700 · emphasis-md 500) | 1-2 담당 + 3-2 |
 | 6 | 늘 보이는 말풍선(TooltipBubble) | `DESIGN.md` Tooltip은 "눌러서 여는 짧은 설명"만 정의 | 1-2 담당 |
 | 7 | 하단 고정 영역 배경을 위 여백에서 투명 → 흰색으로 | `DESIGN.md` "Layout" 하단 고정 영역 "배경 `bg.layer-default`"(같은 표의 위쪽 흐림 줄은 고침, 배경 줄과 함께 다듬어야 함) | 1-2 담당 |

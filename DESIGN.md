@@ -1,26 +1,27 @@
 ---
 version: alpha
 name: clickclick-design-system
-description: "딸깍딸깍 디자인 시스템의 디자인 값 원본. YAML 토큰이 원본이고 본문은 쓰는 법이다. 앱 화면(모바일), 라이트 모드, 기본 테마는 주황. 값은 SEED 기준이며 주황 CTA, 비활성 글자색, Button md 높이가 다르다"
+description: "딸깍딸깍 디자인 시스템의 디자인 값 원본. YAML 토큰이 원본이고 본문은 쓰는 법이다. 앱 화면(모바일), 라이트 모드, 기본 테마는 주황. 값은 SEED 기준이며 주황 CTA, 비활성 글자색, Button md 높이, 회색 톤이 다르다"
 
 # 토큰 이름은 docs/CONVENTIONS.md "디자인 토큰"을 따른다
 # 1단 palette.* → 2단 쓰임새(bg.*, fg.*, stroke.*). 화면·컴포넌트에는 쓰임새 이름만 쓴다
 # 점이 들어간 키는 따옴표로 감싼다
 colors:
-  # ── 1단: 기본 색표 (값은 전부 SEED 팔레트, 라이트 모드) ──
-  # 이름 `orange` = SEED `carrot`의 값. 50 단계는 없다. 이 색표 값은 바꾸지 않는다. 브랜드 색은 테마의 brand.primary로만 바꾼다
+  # ── 1단: 기본 색표 (값은 SEED 팔레트, 회색만 톤 정리, 라이트 모드) ──
+  # 이름 `orange` = SEED `carrot`의 값. 50 단계는 없다. 회색 톤 정리 외에는 이 색표 값을 바꾸지 않는다. 브랜드 색은 테마의 brand.primary로만 바꾼다
   # gray
+  # 회색 톤 정리(26.12.08 한나 결정): SEED 값에서 밝기는 그대로 두고 OKLCH 색조 258° 고정 · 채도를 밝은 쪽에서 어두운 쪽으로 고르게 맞춤. 400만 SEED보다 조금 연하게(#dcdee3 → #dfe1e6), 350은 추가 안 함
   "palette.gray-00": "#ffffff"
-  "palette.gray-100": "#f7f8f9"
-  "palette.gray-200": "#f3f4f5"
-  "palette.gray-300": "#eeeff1"
-  "palette.gray-400": "#dfe1e6"  # SEED #dcdee3에서 아주 조금 연하게(26.12.08 한나 결정, gray-350 추가 대신)
-  "palette.gray-500": "#d1d3d8"
-  "palette.gray-600": "#b0b3ba"
+  "palette.gray-100": "#f7f8fa"
+  "palette.gray-200": "#f3f4f6"
+  "palette.gray-300": "#edeff2"
+  "palette.gray-400": "#dfe1e6"
+  "palette.gray-500": "#d0d3d9"
+  "palette.gray-600": "#afb3ba"
   "palette.gray-700": "#868b94"
-  "palette.gray-800": "#555d6d"
-  "palette.gray-900": "#2a3038"
-  "palette.gray-1000": "#1a1c20"
+  "palette.gray-800": "#575d67"
+  "palette.gray-900": "#2b3038"
+  "palette.gray-1000": "#191c21"
   # orange (SEED carrot)
   "palette.orange-100": "#fff2ec"
   "palette.orange-200": "#ffe8db"
@@ -152,7 +153,7 @@ colors:
   "fg.brand-contrast": "{colors.palette.brand-700}"
   "fg.critical": "{colors.palette.red-700}"
   "fg.critical-contrast": "{colors.palette.red-900}"
-  "fg.disabled": "{colors.palette.gray-600}"  # 흰 배경 Lc 41.1, 비활성 배경(gray-300) Lc 31.6
+  "fg.disabled": "{colors.palette.gray-600}"  # 흰 배경 Lc 41.2, 비활성 배경(gray-300) Lc 31.6
   "fg.informative": "{colors.palette.blue-700}"
   "fg.informative-contrast": "{colors.palette.blue-900}"
   "fg.neutral": "{colors.palette.gray-1000}"
@@ -768,7 +769,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - 흰 배경 위 글자색 점수: `fg.neutral` 104.0, `fg.neutral-muted` 82.7(본문 75 통과), `fg.neutral-subtle` 61.8, `fg.warning` 68.1, `fg.positive` 66.4, `fg.informative` 66.2, `fg.critical` 63.3, `fg.brand`(주황 600) 54.8
 - `fg.brand`는 기준 60에도 못 미친다. 글자에 브랜드 색을 쓰려면 `fg.brand-contrast`(주황 700, 흰 배경 Lc 66.0)를 쓴다. 66.0은 기준 60은 넘지만 본문 기준 75에는 못 미쳐서 본문 글자색으로는 쓰지 않는다.
 - 연한 배경(`bg.*-weak`) 위 `fg.*` 700단계 글자는 Lc 56~63(브랜드 48.5)이라 쓰기 어렵다. `fg.*-contrast`는 critical 81.6, informative 84.5, positive 85.2, warning 89.1로 본문 기준 75를 넘는다. 브랜드는 주황 700이 Lc 59.7로 60에 조금 못 미친다. 그래서 Banner · Badge 글자는 `-contrast`를 쓴다(Badge weak의 굵기 예외는 Components의 Badge 규칙을 따른다).
-- `fg.disabled`는 gray-600이다. 흰 배경 위 Lc 41.1, 비활성 배경(`bg.disabled`, gray-300) 위 Lc 31.6으로 기준 30을 넘는다. `fg.placeholder`(gray-600)와 같은 색이다.
+- `fg.disabled`는 gray-600이다. 흰 배경 위 Lc 41.2, 비활성 배경(`bg.disabled`, gray-300) 위 Lc 31.6으로 기준 30을 넘는다. `fg.placeholder`(gray-600)와 같은 색이다.
 - `[결정 필요]` 글자가 아닌 요소(입력칸 테두리 · 체크박스 · 라디오 · 스위치의 테두리 · 의미 있는 아이콘 · 포커스 표시)의 대비 기준값. 임시 값이 없으므로 이런 요소에 기존 토큰 외의 색을 정해야 하면 사람에게 묻는다.
 
 ## Typography
