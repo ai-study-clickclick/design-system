@@ -31,6 +31,7 @@ repo/
 │  ├─ build-figma-variables.mjs  # /sync 2단계: tokens.css → 피그마 Variables 코드
 │  └─ figma-text-styles/  # 글자 스타일 피그마 플러그인. 피그마 앱에서 사람이 실행
 ├─ src/
+│  ├─ components/icons/fill/  # 직접 그린 Lucide 채움 아이콘 모음(`DESIGN.md` 아이콘 채움 규칙)
 │  ├─ components/ui/     # 컴포넌트 코드(컴포넌트 하나 = 파일 하나, cn.ts · field.tsx · press.ts · active-indicator.ts · css-var.ts는 공통 도우미)
 │  ├─ styles/tokens.css  # DESIGN.md에서 자동 생성
 │  ├─ styles/temp-theme.css  # 메인 컬러 · 다크모드 임시 미리보기(사이트 위 메뉴에서 고름). 정식으로 정하면 DESIGN.md로 옮기고 지운다
