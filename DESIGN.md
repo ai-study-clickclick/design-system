@@ -14,8 +14,7 @@ colors:
   "palette.gray-100": "#f7f8f9"
   "palette.gray-200": "#f3f4f5"
   "palette.gray-300": "#eeeff1"
-  "palette.gray-350": "#e6e7eb"  # 임시: gray-300과 gray-400 사이. 카드형 입력 테두리(stroke.neutral-soft)용
-  "palette.gray-400": "#dcdee3"
+  "palette.gray-400": "#dfe1e6"  # SEED #dcdee3에서 아주 조금 연하게(26.12.08 한나 결정, gray-350 추가 대신)
   "palette.gray-500": "#d1d3d8"
   "palette.gray-600": "#b0b3ba"
   "palette.gray-700": "#868b94"
@@ -186,7 +185,6 @@ colors:
   "stroke.neutral-solid": "{colors.palette.gray-800}"
   "stroke.neutral-subtle": "{colors.palette.static-black-alpha-200}"
   "stroke.neutral-weak": "{colors.palette.gray-400}"
-  "stroke.neutral-soft": "{colors.palette.gray-350}"  # 임시: neutral-weak(#dcdee3)보다 연하고 neutral-muted(약 #f0f0f0)보다 진한 테두리. Select card
   "stroke.positive-solid": "{colors.palette.green-700}"
   "stroke.positive-weak": "{colors.palette.green-300}"
   "stroke.warning-solid": "{colors.palette.yellow-700}"

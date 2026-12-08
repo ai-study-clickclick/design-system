@@ -14,7 +14,7 @@ import { ListItem } from "./list-item";
 // variant box(입력칸, 기본) · plain(테두리 없는 작은 글자, 정렬 · 필터 등). plain 드롭다운은 DESIGN.md Select 예외(9차 미팅)
 // plain 글자는 fg.neutral-muted(box 값보다 한 단계 연하게), 화살표는 box와 같은 fieldIconClass
 // card(아이콘 + 글자 2줄, 임시): 고른 값을 카드처럼 다 보여 주는 입력 버튼. 계좌 · 카드처럼 로고와 보조 정보가 있는 값
-//   모서리 radius.lg(입력칸보다 한 단계 둥글게), 시트 목록 사이 4. 테두리는 입력칸보다 연한 stroke.neutral-soft(임시, 포커스 · 오류는 입력칸과 같음), 주인 줄 14 굵기 600(카드 · 시트 목록 같게) · 보조 줄 body-sm
+//   모서리 radius.lg(입력칸보다 한 단계 둥글게), 시트 목록 사이 4. 테두리 · 포커스 · 오류는 입력칸과 같음(stroke.neutral-weak), 주인 줄 14 굵기 600(카드 · 시트 목록 같게) · 보조 줄 body-sm
 //   기본값이 있고 바꿀 수 있는 값에 쓴다. 오른쪽 화살표로 누르면 바뀐다는 것을 알린다. 시트 목록은 ListItem md + 같은 아이콘
 // 시트 안 선택 목록은 ListItem selected(오른쪽 끝 체크: 꺼짐 · 켜짐)
 export type SelectOption = {
@@ -84,7 +84,7 @@ export function Select({
       onClick={usesSheet ? () => setOpen(true) : undefined}
       className={
         variant === "card"
-          ? cn(fieldBoxClass({ invalid, disabled }), !invalid && !disabled && "border-neutral-soft", "gap-12 rounded-lg py-16 text-left focus-visible:outline-none active:bg-transparent-pressed")
+          ? cn(fieldBoxClass({ invalid, disabled }), "gap-12 rounded-lg py-16 text-left focus-visible:outline-none active:bg-transparent-pressed")
           : variant === "box"
           ? cn(fieldBoxClass({ invalid, disabled }), "h-(--input-height) text-left focus-visible:outline-none")
           : cn(
