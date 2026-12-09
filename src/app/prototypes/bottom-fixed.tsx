@@ -17,10 +17,10 @@ export function BottomFixed({
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-screen-max bg-(image:--bottom-fixed-fade) px-screen-margin pt-component-default pb-(--bottom-fixed-bottom)",
+        "fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-screen-max bg-(image:--bottom-fixed-fade) px-screen-margin pt-component-default",
         layout === "stack"
-          ? "flex-col items-center gap-4 *:first:w-full *:last:min-h-touch-min"
-          : cn("gap-8", ratio === "3:7" ? "*:first:flex-3 *:last:flex-7" : "*:flex-1"),
+          ? "flex-col items-center gap-12 pb-(--bottom-fixed-text-bottom) *:first:w-full *:last:min-h-touch-min"
+          : cn("gap-8 pb-(--bottom-fixed-bottom)", ratio === "3:7" ? "*:first:flex-3 *:last:flex-7" : "*:flex-1"),
         className,
       )}
       {...props}

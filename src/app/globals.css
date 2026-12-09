@@ -50,8 +50,10 @@ html.keyboard-nav :focus-visible {
   /* 하단 고정 영역(DESIGN.md "Layout"): 아래 여백 16 + 기기 안전 영역. 본문 끝 여백 = 영역 높이(위 여백 12 + 버튼 52 + 아래 여백) */
   --bottom-fixed-bottom: calc(var(--space-16) + var(--safe-area-bottom));
   --bottom-fixed-height: calc(var(--space-component-default) + var(--button-primary-lg-height) + var(--bottom-fixed-bottom));
-  /* 하단 고정 영역에 채움 버튼 + 아래 글자 버튼(BottomFixed layout="stack"): 버튼 52 + 사이 4 + 글자 버튼 44를 더한다 */
-  --bottom-fixed-stack-height: calc(var(--bottom-fixed-height) + var(--space-4) + var(--space-touch-min));
+  /* 맨 아래가 배경 없는 글자 버튼이면 아래 여백 8 + 기기 안전 영역 */
+  --bottom-fixed-text-bottom: calc(var(--space-8) + var(--safe-area-bottom));
+  /* 하단 고정 영역에 채움 버튼 + 아래 글자 버튼(BottomFixed layout="stack"): 위 여백 12 + 버튼 52 + 사이 12 + 글자 버튼 44 + 아래 여백 8 */
+  --bottom-fixed-stack-height: calc(var(--space-component-default) + var(--button-primary-lg-height) + var(--space-12) + var(--space-touch-min) + var(--bottom-fixed-text-bottom));
   /* 하단 고정 영역 위쪽 흐림(DESIGN.md "Layout"): 배경색 → 투명 */
   --bottom-fixed-fade: linear-gradient(to bottom, transparent, var(--bg-layer-default) var(--space-component-default));
   /* SegmentedControl 칸 라운드 = 바깥 라운드 − 여백(같은 중심, DESIGN.md "Shapes" 안쪽 라운드) */

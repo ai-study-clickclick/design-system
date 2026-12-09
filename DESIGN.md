@@ -800,6 +800,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - **누르는 영역** `space.touch-min`: 44×44px. 공간이 부족한 곳의 최소값은 `space.touch-min-sm` 24×24px다. 언제 줄여도 되는지는 `docs/UX.md` "손가락으로 쓰기 쉽게"를 따른다.
 - 안전 영역 배치는 `docs/UX.md` "가려지면 안 되는 것"을 따른다
 - 간격은 `spacing`의 `space.*`만 쓴다
+- 선택지(Radio · Checkbox 줄) 사이는 `space.8` 8px, 입력칸(라벨 포함 Text field · Select) 사이는 `space.24` 24px
 - 컴포넌트 높이: Button `lg` · CTA 52px, Button `md` 44px(기본 누르는 영역에 맞춘 값), 입력창 52px
 
 **하단 고정 영역**
@@ -810,13 +811,15 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | --- | --- |
 | 좌우 여백 | `space.screen-margin` 16px |
 | 위 여백 | `space.component-default` 12px |
-| 아래 여백 | `space.16` 16px + 기기 아래 안전 영역 |
-| 버튼 사이 | `space.8` 8px |
+| 아래 여백 | 맨 아래가 배경 있는 버튼이면 `space.16` 16px, 배경 없는 글자 버튼("다음에 할게요" 등)이면 `space.8` 8px. 둘 다 + 기기 아래 안전 영역. 글자 버튼은 글자 위아래에 빈 공간이 있어 눈에 보이는 여백은 비슷해진다 |
+| 버튼 사이 | `space.12` 12px. 위아래로 쌓을 때 버튼 · 글자 버튼 모두 같다 |
 | 배경 | `bg.layer-default`. 구분선 · 그림자는 두지 않는다 |
 | 위쪽 흐림 | 영역의 위 여백(버튼 위)을 투명 → `bg.layer-default`로 흐리게 하고, 버튼 위 끝부터 배경색을 채운다. 스크롤한 내용이 영역 경계에서 뚝 잘려 보이지 않게 한다 |
 | 버튼 2개 너비 | 닫기 성격의 보조 버튼 + 채움 버튼은 3:7, 그 밖은 5:5 |
 
 - 버튼 너비는 버튼이 아니라 영역이 정한다. 버튼 1개면 영역 폭을 다 채운다.
+- 글자 버튼도 높이 44px(`space.touch-min`) 영역을 잡고 그 영역부터 간격을 잰다.
+- Bottom sheet 아래 여백도 같은 규칙이다: 맨 아래가 배경 있는 버튼이면 16px + 안전 영역.
 - 본문 맨 아래에 하단 고정 영역 높이만큼 여백을 두어 마지막 내용이 가려지지 않게 한다
 
 ## Elevation & Depth
@@ -1087,7 +1090,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] 로딩 중인 버튼은 로딩 전과 너비가 같다
 - [ ] 채움 버튼(`button-primary-lg` · `button-primary-md` · `button-critical-lg`)은 한 화면에 하나만 둔다
 - [ ] 닫기 성격의 보조 버튼과 채움 버튼을 나란히 둘 때 너비 비율은 3:7, 그 밖의 두 버튼은 5:5로 한다
-- [ ] 하단 고정 영역은 좌우 16px(`space.screen-margin`) · 위 12px(`space.component-default`) · 아래 16px(`space.16`) + 안전 영역, 버튼 사이 8px(`space.8`)이고, 배경은 `bg.layer-default`이며 구분선 · 그림자를 두지 않는다
+- [ ] 하단 고정 영역은 좌우 16px(`space.screen-margin`) · 위 12px(`space.component-default`) · 아래 16px(`space.16`, 맨 아래가 글자 버튼이면 8px) + 안전 영역, 버튼 사이 12px(`space.12`)이고, 배경은 `bg.layer-default`이며 구분선 · 그림자를 두지 않는다
 - [ ] 한 버튼에 앞 아이콘과 뒤 아이콘을 함께 쓰지 않는다
 - [ ] Banner는 한 화면에 하나만 둔다
 - [ ] 닫을 수 있는 Banner에 경고 · 오류를 담지 않는다
