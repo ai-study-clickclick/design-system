@@ -5,7 +5,7 @@ import { Check, ChevronDown, Search } from "lucide-react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Switch } from "@/components/ui/switch";
 
-// 조정 영역 하나(프로토타입 위 막대처럼): 검색 · 솔리드만 · 크기 · 굵기 · 색
+// 조정 영역 하나(프로토타입 위 막대처럼): 검색 · 색 · 크기 · 굵기 · 솔리드만
 // 아이콘은 서버에서 한 번 그리고, 여기서는 CSS만 바꾼다(아이콘 1,500개를 다시 그리지 않기 위해)
 const sizes = ["16", "20", "24", "32", "48"].map((v) => ({ value: v, label: v }));
 const strokes = ["1", "1.5", "2", "2.5", "3"].map((v) => ({ value: v, label: v }));
@@ -50,17 +50,11 @@ export default function IconBrowser({ total, solids, children }: { total: number
               className="min-w-0 flex-1 bg-transparent text-label-sm text-neutral outline-none placeholder:text-placeholder"
             />
           </label>
-          <Switch size="sm" label="솔리드 있는 것만" checked={solidOnly} onCheckedChange={setSolidOnly} className="px-4" />
+          <ColorMenu value={color} onChange={setColor} />
+          <SegmentedControl size="sm" aria-label="크기" options={sizes} value={size} onValueChange={setSize} />
+          <SegmentedControl size="sm" aria-label="굵기" options={strokes} value={stroke} onValueChange={setStroke} />
           <span aria-hidden className="mx-4 h-20 w-px bg-neutral-weak" />
-          <Field label="크기">
-            <SegmentedControl size="sm" aria-label="크기" options={sizes} value={size} onValueChange={setSize} />
-          </Field>
-          <Field label="굵기">
-            <SegmentedControl size="sm" aria-label="굵기" options={strokes} value={stroke} onValueChange={setStroke} />
-          </Field>
-          <Field label="색">
-            <ColorMenu value={color} onChange={setColor} />
-          </Field>
+          <Switch size="sm" label="솔리드만" checked={solidOnly} onCheckedChange={setSolidOnly} className="px-4" />
           <span className="ml-auto px-4 text-label-sm text-neutral-subtle">
             {total.toLocaleString()}개 · 솔리드 {solids}개
           </span>
@@ -68,15 +62,6 @@ export default function IconBrowser({ total, solids, children }: { total: number
       </div>
       <style>{css}</style>
       <div className="icon-browser mt-16">{children}</div>
-    </div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex items-center gap-6">
-      <span className="pl-4 text-label-sm text-neutral-muted">{label}</span>
-      {children}
     </div>
   );
 }
