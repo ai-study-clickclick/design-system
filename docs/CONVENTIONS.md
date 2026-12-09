@@ -30,6 +30,7 @@ repo/
 │  ├─ set-review-mode.sh  # 리뷰 모드(승인 1명 · 2명) GitHub 설정 바꾸기. 저장소 관리자가 실행
 │  ├─ build-figma-variables.mjs  # /sync 2단계: tokens.css → 피그마 Variables 코드
 │  ├─ build-figma-icons.mjs  # /sync 3단계: 채움 아이콘 모음 → 피그마 Icons 페이지 코드
+│  ├─ build-lucide-meta.mjs  # Lucide 원본 저장소의 카테고리 · 태그 → 사이트 Icons 페이지용 `src/app/docs/icons/lucide-meta.json`. lucide-react 판을 올릴 때 다시 실행
 │  └─ figma-text-styles/  # 글자 스타일 피그마 플러그인. 피그마 앱에서 사람이 실행
 ├─ src/
 │  ├─ components/icons/fill/  # 직접 그린 Lucide 채움 아이콘 모음(`DESIGN.md` 아이콘 채움 규칙). README 표가 목록이고, 사이트 Icons 페이지와 /sync 3단계가 이 표를 읽는다

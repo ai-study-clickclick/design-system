@@ -38,9 +38,9 @@ Lucide에는 공식 채움(solid) 아이콘이 없어 직접 그린다. 그리�
 | map-pin | 위치 | `map-pin.svg` |
 | shopping-bag | 쇼핑백 | `shopping-bag.svg` |
 | tag | 태그 | `tag.svg` |
-| circle-alert | 주의 | `circle-alert.svg` |
+| circle-exclamation-point | 주의 | `circle-exclamation-point.svg` |
 | circle-x | 닫기 원 | `circle-x.svg` |
-| circle-help | 도움말 | `circle-help.svg` |
+| circle-question-mark | 도움말 | `circle-question-mark.svg` |
 | circle-plus | 추가 원 | `circle-plus.svg` |
 | file-text 변형(접힌 모서리 없음) | 문서 | 선 `file-text-line.svg` · 채움 `file-text.svg` |
 | folder | 폴더 | `folder.svg` |
