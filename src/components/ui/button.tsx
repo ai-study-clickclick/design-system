@@ -8,10 +8,13 @@ import { cssTime } from "./css-var";
 import { usePressScale } from "./press";
 import { Spinner } from "./spinner";
 
-// Button: variant primary · primaryWeak · neutral · secondary · critical · outline · staticWhiteWeak, size xs(32) · sm(36) · md(44) · lg(52)
+// Button: variant primary · primaryWeak · neutral · secondary · critical · outline · staticWhiteWeak, size xs(32) · sm(36) · md(40) · lg(48) · xl(56). 44보다 낮으면 누르는 영역을 44로 넓힌다
 // primaryWeak(연한 대표 컬러) · neutral(진한 회색) · staticWhiteWeak(어두운 면 위 흰 막)은 3-2 비교표에 없는 임시 추가
 // 폭은 Button이 아니라 놓는 자리가 정한다(fullWidth 없음, 3-2 비교표 결정 3)
 // 채움 버튼은 한 화면에 하나(DESIGN.md "컴포넌트별 사용 규칙")
+// 44보다 낮은 크기는 보이는 높이는 그대로 두고 누르는 영역만 위아래로 넓혀 44를 맞춘다(DESIGN.md "Layout" 누르는 영역)
+const hit = "after:absolute after:inset-x-0 after:top-1/2 after:h-touch-min after:-translate-y-1/2 after:content-['']";
+
 const buttonVariants = cva(
   "relative inline-flex shrink-0 items-center justify-center gap-8 whitespace-nowrap select-none disabled:pointer-events-none",
   {
@@ -28,13 +31,14 @@ const buttonVariants = cva(
         outline: "border border-neutral-weak bg-transparent text-neutral active:bg-transparent-pressed disabled:text-disabled",
       },
       size: {
-        lg: "h-(--button-primary-lg-height) rounded-(--button-lg-rounded) px-20 text-label-lg",
-        md: "h-(--button-primary-md-height) rounded-(--button-md-rounded) px-16 text-label-md",
-        sm: "h-(--button-sm-height) rounded-(--button-sm-rounded) px-14 text-label-md",
-        xs: "h-(--button-xs-height) rounded-(--button-xs-rounded) px-12 text-label-md",
+        xl: "h-(--button-primary-xl-height) rounded-(--button-xl-rounded) px-24 text-label-lg",
+        lg: "h-(--button-lg-height) rounded-(--button-lg-rounded) px-20 text-label-base",
+        md: "h-(--button-primary-md-height) rounded-(--button-md-rounded) px-16 text-label-md " + hit,
+        sm: "h-(--button-sm-height) rounded-(--button-sm-rounded) px-14 text-label-md " + hit,
+        xs: "h-(--button-xs-height) rounded-(--button-xs-rounded) px-12 text-label-md " + hit,
       },
     },
-    defaultVariants: { variant: "primary", size: "lg" },
+    defaultVariants: { variant: "primary", size: "xl" },
   },
 );
 

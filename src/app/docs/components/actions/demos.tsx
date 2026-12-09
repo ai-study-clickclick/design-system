@@ -12,8 +12,9 @@ import { Board, Example, Part, Phone, fakeLogos } from "../gallery";
 
 const variants = ["primary", "primaryWeak", "neutral", "secondary", "critical", "outline"] as const;
 const sizeTitle = {
-  lg: "size=lg · 높이 52 · 라운드 12 · 글자 18 · 하단 고정",
-  md: "size=md · 높이 44 · 라운드 10 · 글자 14 · 본문 · 상태 화면",
+  xl: "size=xl · 높이 56 · 라운드 16 · 글자 18 · 하단 고정(CTA)",
+  lg: "size=lg · 높이 48 · 라운드 12 · 글자 16 · 본문 큰 버튼",
+  md: "size=md · 높이 40 · 라운드 10 · 글자 14 · 본문 · 상태 화면",
   sm: "size=sm · 높이 36 · 라운드 8 · 글자 14 · 카드 · 목록 안",
   xs: "size=xs · 높이 32 · 라운드 8 · 글자 14 · Toast · 좁은 자리",
 };
@@ -22,7 +23,7 @@ const labels = { primary: "송금하기", primaryWeak: "혜택 보기", neutral:
 export function ButtonSizes() {
   return (
     <Board column>
-      {(["lg", "md", "sm", "xs"] as const).map((size) => (
+      {(["xl", "lg", "md", "sm", "xs"] as const).map((size) => (
         <Part key={size} title={sizeTitle[size]}>
           {variants.map((variant) => (
             <Example key={variant} label={`variant=${variant}`}>
