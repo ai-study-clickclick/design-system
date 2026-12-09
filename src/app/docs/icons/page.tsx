@@ -71,7 +71,7 @@ export default function IconsPage() {
       <IconBrowser
         total={items.length}
         solids={pool.filter((p) => p.solid).length}
-        categories={groups.map((g) => ({ value: g.id, label: g.label, count: g.items.length }))}
+        categories={groups.map((g) => ({ value: g.id, label: g.label }))}
       >
         {groups.map((g) => (
           <section key={g.id} data-cat={g.id} aria-labelledby={`cat-${g.id}`} className="mb-40 scroll-mt-160">
