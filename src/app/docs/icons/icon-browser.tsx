@@ -5,7 +5,7 @@ import { Check, ChevronDown, Search } from "lucide-react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Switch } from "@/components/ui/switch";
 
-// 조정 영역 하나(프로토타입 위 막대처럼): 검색 · 색 · 크기 · 굵기 · 솔리드만
+// 조정 영역 하나(프로토타입 위 막대처럼): 검색 · 색 · 크기 · 굵기 (솔리드만은 목록 위 개수 옆)
 // 아이콘은 서버에서 한 번 그리고, 여기서는 CSS만 바꾼다(아이콘 1,500개를 다시 그리지 않기 위해)
 const sizes = ["16", "20", "24", "32", "48"].map((v) => ({ value: v, label: v }));
 const strokes = ["1", "1.5", "2", "2.5", "3"].map((v) => ({ value: v, label: v }));
@@ -53,15 +53,16 @@ export default function IconBrowser({ total, solids, children }: { total: number
           <ColorMenu value={color} onChange={setColor} />
           <SegmentedControl size="sm" aria-label="크기" options={sizes} value={size} onValueChange={setSize} />
           <SegmentedControl size="sm" aria-label="굵기" options={strokes} value={stroke} onValueChange={setStroke} />
-          <span aria-hidden className="mx-4 h-20 w-px bg-neutral-weak" />
-          <Switch size="sm" label="솔리드만" checked={solidOnly} onCheckedChange={setSolidOnly} className="px-4" />
         </div>
       </div>
       <style>{css}</style>
-      <p className="mt-16 text-label-sm text-neutral-subtle">
-        {total.toLocaleString()}개 · 솔리드 {solids}개
-      </p>
-      <div className="icon-browser mt-8">{children}</div>
+      <div className="mt-16 flex items-center justify-between gap-8">
+        <p className="text-label-sm text-neutral-subtle">
+          {total.toLocaleString()}개 · 솔리드 {solids}개
+        </p>
+        <Switch size="sm" label="솔리드만" checked={solidOnly} onCheckedChange={setSolidOnly} />
+      </div>
+      <div className="icon-browser mt-16">{children}</div>
     </div>
   );
 }
