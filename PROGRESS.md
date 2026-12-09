@@ -23,11 +23,14 @@
 
 - 9차 미팅 결정: 임시 컴포넌트 19개도 MVP에 넣음(38개) · Select는 글자만 있는 작은 선택에 한해 작은 드롭다운 허용 · 정보만 알리는 버튼 하나짜리 Modal은 "확인" 허용 · 16px 미만 연한 글자 굵기 기준 700 → 500 이상 · `body-sm` 사용처에 입력칸 도움말 · Switch `sm` 라벨 추가 · `DESIGN.md`와 `PATTERNS.md` Stepper 문장은 임시로 한나가 고침. 규칙 문서 반영은 1-2(`DESIGN.md` · `AGENTS.md` · `PATTERNS.md`, 한나) · 1-4(`WRITING.md`, 예은)에서 한다.
 - `DESIGN.md`에 남은 `[결정 필요]` 2개(글자가 아닌 요소의 대비 기준값 · neutral solid 배경)는 임시 값으로 쓰고, 팀이 정하면 1-2에서 지운다
+- Button 크기를 `xl` 56 · `lg` 48 · `md` 40 · `sm` 36 · `xs` 32로 바꿨다. 하단 고정 버튼 · 기본 크기는 `xl`이고, 토큰 이름 `button-*-lg`는 `button-*-xl`이 됐다(옛 52px `lg`). 44px보다 낮은 버튼은 누르는 영역만 44px로 넓힌다. 피그마 메인 컴포넌트는 3-2에서 맞춘다.
+- `/generate-screen` 평가(적금 해지)에서 나온 화면 규칙을 `DESIGN.md` v0.8 · `docs/WRITING.md` v0.4 · `docs/UX.md` v0.10 · `docs/PATTERNS.md` v0.4에 넣었다. 그때 만든 BodyTitle · 카드형 Select · TooltipBubble은 임시 컴포넌트이고, MVP에 넣을지 팀이 정한다. 14px · 600 글자 스타일은 `[결정 필요]`다.
+- 이 기간에는 담당자가 바빠 규칙 문서(`DESIGN.md` · `WRITING.md` · `UX.md` · `PATTERNS.md`)를 한나가 고치고, 리뷰는 지수가 한다
 - 4-3에서 프로토타입 공통 배치를 `src/app/prototypes/`에 더했다: 상태 장면 고르기(`ScreenFrame` `states`) · 하단 고정 영역(`BottomFixed`) · 이미지 자리(`ImageSlot`). 이미지 자리 모양(회색 면 `bg.neutral-muted` · `radius.lg` · 가운데 아이콘)은 임시이고, `DESIGN.md`에 정해지면 그 값으로 바꾼다.
 - 저장소는 organization(`ai-study-clickclick/design-system`)으로 이전해 공개. main 보호: PR 필수 · 승인은 "리뷰 모드" 인원 · Squash merge만.
 - 2차 미팅에서 MVP 범위 · 참고 라이브러리 · 레인 담당 · GitHub 운영을 정함. 요약은 `AGENTS.md` "확정된 기준", 원문은 Notion Meeting "2차 미팅".
 - 3차 미팅에서 A안(새 태스크 대신 작성한 MD 형식 통일 · 교차 검토 1주)을 정함. 다음 태스크(2-1 · 1-4 · 1-5 · 1-7 · 3-3 준비 · 4-x 준비) 담당은 다음 미팅에서 정함.
-- 1-2에서 `DESIGN.md` 팀 결정 6개를 확정함: 기준 화면 폭 375px · 최대 480px, 로딩 표시 지연 0.2초(이후 SEED Loading 패턴에 맞춰 1초로 변경) · 최소 유지 0.4초, 주된 CTA는 주황, Banner는 SEED Page Banner 값, Select는 입력 버튼 + Bottom sheet, SEED에 없는 크기. 값은 `DESIGN.md`가 기준.
+- 1-2에서 `DESIGN.md` 팀 결정 6개를 확정함: 기준 화면 폭 375px · 최대 480px(이후 540px으로 바꿈, Surface Duo까지 꽉 채움), 로딩 표시 지연 0.2초(이후 SEED Loading 패턴에 맞춰 1초로 변경) · 최소 유지 0.4초, 주된 CTA는 주황, Banner는 SEED Page Banner 값, Select는 입력 버튼 + Bottom sheet, SEED에 없는 크기. 값은 `DESIGN.md`가 기준.
 - 기본 테마 라운드는 SEED 값을 기준으로 한다("큰 라운드"를 SEED 값으로 해석). 화면 작업에서 작게 느껴지면 `radius.base`를 다시 정한다(`DESIGN.md` "Shapes").
 - 2-4의 토큰 화면과 사이트 틀(위 메뉴 · 왼쪽 메뉴 · 목차)은 2-2로 옮겼다. 2-4에는 컴포넌트 갤러리만 남는다(2-3 후 `feat/2-4-docs`에서 `git merge origin/main`으로 이어 가고, 겹치는 파일은 main 쪽을 남긴다).
 - 컴포넌트 크기 표기는 줄임말(`sm` · `md` · `lg`)로 정했다(`docs/CONVENTIONS.md` "코드·피그마"). `DESIGN.md` 본문 · YAML 토큰 이름도 v0.6에서 맞췄다(`button-medium` → `button-primary-md` 등). 옛 이름을 쓰는 코드는 새 이름으로 바꾼다.

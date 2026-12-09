@@ -719,7 +719,7 @@ components:
     countPaddingX: 5px
 ---
 
-> 상태: 초안 v0.7 · 태스크: 1-2
+> 상태: 초안 v0.8 · 태스크: 1-2
 > 이 문서는 **보이는 값**(색 · 글자 · 간격 · 모서리 · 그림자 · 움직임 · 컴포넌트 모양)을 정하는 원본이다
 > 다루는 범위: 기본 테마의 토큰과 MVP 컴포넌트 값. 다크모드와 PC↔MO 변환은 나중에 추가한다
 > 동작은 `docs/UX.md`, 문구는 `docs/WRITING.md`, 화면 유형별 구성은 `docs/PATTERNS.md`를 따른다
@@ -791,7 +791,9 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - 위계: 화면 제목 `title-lg`, 섹션 제목 `title-md` · `title-sm`, 본문 `body-lg` · `body-md`, 목록 보조 글자 `body-sm`, 목록 · Accordion 제목 `emphasis-lg`, Banner 내용 · Toast 본문 `emphasis-md`, 보조 `caption`, 버튼 · 탭 · 라벨 `label-*`
 - 제목과 본문의 계층을 분명히 나눈다. 한 화면에서 쓰는 글자 크기는 4단계 이내다.
 - 기기 글자 크기 설정을 따르는 규칙은 `docs/UX.md` "글자 크기와 콘텐츠 길이"와 "개인 설정 존중"을 따른다
-- 라벨 굵기: `label-lg` · `label-base` · `label-md`는 700(bold), 배지 weak에 쓰는 `label-sm`은 500(medium)이다. Button `lg` 라벨은 18px(`label-lg`), Tabs `md` 라벨은 16px(`label-base`)다.
+- 라벨 굵기: `label-lg` · `label-base` · `label-md`는 700(bold)이다. Button `xl` 라벨은 18px(`label-lg`), Button `lg` · Tabs `md` 라벨은 16px(`label-base`)다. Badge 라벨 굵기는 "컴포넌트별 사용 규칙"의 Badge를 따른다.
+- `[결정 필요]` 14px · 굵기 600 글자 스타일이 없다. 임시로 `label-md`에 굵기 600을 겹쳐 쓴다(카드형 Select 주인 줄 · 시트 목록 제목 · 늘 보이는 말풍선)
+- 안내 문구는 회색(`fg.neutral-subtle`), 강조할 말은 대표 색 계열(`fg.brand-contrast`)로 쓴다. 강조하려고 글자를 키우지 않는다.
 - 16px 미만 글자에 Lc 75 미만 글자색(`fg.neutral-subtle` · `fg.critical` 등)을 쓰면 굵기 500 이상으로 쓴다. 예외: List item 보조 글자(13px 400 `fg.neutral-subtle`)는 SEED List item을 그대로 따른다.
 - `body-sm`(13px 400)은 List item 보조 글자, 입력칸 도움말 · 글자 수(`fg.neutral-muted`), Switch `sm` 라벨에만 쓴다. 입력칸 오류 문구는 `body-sm` + `fg.critical` + 굵기 500이다. 그 밖의 16px 미만 보조 글자는 `caption`을 쓴다.
 
@@ -804,6 +806,8 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - 안전 영역 배치는 `docs/UX.md` "가려지면 안 되는 것"을 따른다
 - 간격은 `spacing`의 `space.*`만 쓴다
 - 선택지(Radio · Checkbox 줄) 사이는 `space.8` 8px, 입력칸(라벨 포함 Text field · Select) 사이는 `space.24` 24px
+- 본문의 성격이 다른 영역(보여 주는 영역 · 입력 영역) 사이는 `space.32` 32px다. 무엇을 나눌지는 `docs/PATTERNS.md` "모든 화면에 공통"을 따른다.
+- 본문 큰 제목은 Top bar 아래 `space.nav-to-large-title` 40px, 제목 아래 내용과 `space.32` 32px다. 영역 제목은 아래 내용과 `space.component-default` 12px다.
 - 컴포넌트 높이: Button `xl` · CTA 56px, `lg` 48px, `md` 40px, `sm` 36px, `xs` 32px, 입력창 52px. 44px보다 낮은 버튼은 누르는 영역을 44px로 넓힌다
 
 **하단 고정 영역**
@@ -990,11 +994,14 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Toast | 라운드 12 · 위아래 여백 14 · 최소 높이 44 · 최대 폭 464 · 글자 14 굵기 500(`emphasis-md`) · 버튼 `xs` |
 | Banner | 좌우 여백 16 · 위아래 여백 10 · 간격 6 · 최소 높이 40 · 제목 14 bold · 내용 14 medium, 글자 · 아이콘색 `-contrast`, 모서리 없음 |
 | Modal | 라운드 20 · 최대 폭 272 · 여백 20 · 제목 20 bold · 내용 16 |
-| Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 버튼 2개는 5:5 |
+| Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 버튼 2개는 5:5 |
 | Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12 · 600 |
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
-| Top bar | 높이 44 · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정 |
-| Avatar | 크기 48 · `sm` 40(목록 줄 앞) |
+| Top bar | 높이 44 · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다 |
+| Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning · critical의 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자) 중 이름으로 정한 하나. 같은 이름은 늘 같은 색 |
+| BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`, 오른쪽 작은 글자 버튼(`action`) |
+| Select 카드형(임시) | 앞 아이콘 + 글자 2줄(주인 줄 14 · 600, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이 4 |
+| 늘 보이는 말풍선 TooltipBubble(임시) | 면 `bg.brand-weak` · 그림자 없음 · 라운드 8(`radius.sm`) · 안 여백 12 × 8 · 글자 14 · 600 `fg.brand-contrast` 한 문장 · 폭은 글자만큼 · 꼬리로 가리킨다 |
 | Spinner | `md` 40 · 두께 5(전체 페이지 로딩용), `sm` 24 · 두께 3(요소 안) |
 | Checkbox | 상자 `md` 20 · `lg` 24, 라운드 6, 체크 아이콘 12 · 14(Ghost 14 · 18), 줄 높이 32 · 36, 라벨 간격 8 |
 | Radio | 마크 `md` 20 · `lg` 24, 안쪽 점 8 · 10(비활성 10 · 12), 줄 높이 32 · 36, 라벨 간격 8 |
@@ -1023,6 +1030,16 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 
 - 입력용 Select는 입력 버튼(고른 값만 보임)을 누르면 Bottom sheet로 선택 목록이 열린다. 입력창 아래로 펼치는 드롭다운은 쓰지 않는다.
 - 예외: 글자만 있는 작은 선택(정렬 · 기간처럼 테두리 없는 `plain`)은 버튼 아래 작은 드롭다운으로 연다. 최소 폭 120 · 줄 높이 40 · 고른 항목 `fg.brand-contrast` + 체크.
+
+**Select 카드형 (임시)**
+
+- 기본값이 있고 바꿀 수 있는 값 중 로고 · 보조 정보가 있는 것(계좌 · 카드)에 쓴다. 고른 값을 다 보여 주고, 누르면 같은 아이콘의 List item `md` 목록이 Bottom sheet로 열린다. 따로 "바꾸기" 버튼을 두지 않는다.
+- 시트 맨 아래 보조 행동("다른 계좌 추가하기")은 꽉 찬 폭 secondary `md`로 CTA보다 약하게 둔다
+
+**Tooltip · 늘 보이는 말풍선 (임시)**
+
+- Tooltip은 눌러서 여는 짧은 설명이다. 늘 보이는 말풍선(TooltipBubble)은 꼭 알아야 할 손해 · 조건이나 도움 되는 정보 · 혜택을 강조할 때 한 화면에 1개만 쓴다.
+- 가리키는 값 바로 아래 12px, 그 값 쪽 끝에 붙이고 꼬리로 가리킨다. 강조는 글자 크기가 아니라 색으로 한다.
 
 **Badge**
 
@@ -1082,6 +1099,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] `body-sm`(13px)은 List item 보조 글자 · 입력칸 도움말 · 글자 수 · 오류 문구 · Switch `sm` 라벨에만 쓴다
 - [ ] 입력용 Select는 Bottom sheet로 연다. 아래로 펼치는 드롭다운은 글자만 있는 작은 선택(`plain`)에만 쓴다
 - [ ] 한 화면에서 쓰는 글자 크기는 4단계 이내다
+- [ ] 강조하려고 글자를 키우지 않는다. 안내 문구는 `fg.neutral-subtle`, 강조는 `fg.brand-contrast`다.
 - [ ] 아이콘은 Lucide만 쓴다
 
 ### 컴포넌트 · 상태
@@ -1097,4 +1115,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] 하단 고정 영역은 좌우 16px(`space.screen-margin`) · 위 12px(`space.component-default`) · 아래 16px(`space.16`, 맨 아래가 글자 버튼이면 8px) + 안전 영역, 버튼 사이 12px(`space.12`)이고, 배경은 `bg.layer-default`이며 구분선 · 그림자를 두지 않는다
 - [ ] 한 버튼에 앞 아이콘과 뒤 아이콘을 함께 쓰지 않는다
 - [ ] Banner는 한 화면에 하나만 둔다
+- [ ] 늘 보이는 말풍선(TooltipBubble)은 한 화면에 하나만 둔다
+- [ ] 계좌 · 카드처럼 기본값이 있는 값은 카드형 Select로 보이고, 따로 "바꾸기" 버튼이 없다
+- [ ] Bottom sheet 안 고르기 목록은 List item `md`이고, 맨 아래 보조 행동은 secondary `md`다
 - [ ] 닫을 수 있는 Banner에 경고 · 오류를 담지 않는다
