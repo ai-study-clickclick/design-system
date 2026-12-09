@@ -331,7 +331,7 @@ function Toolbar({
   meta?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak p-8 md:rounded-lg md:border">
+    <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak p-12 md:rounded-lg md:border">
       <div className="flex min-w-0 flex-wrap items-center gap-8">
         {versions && (
           <SelectBox

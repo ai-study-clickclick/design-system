@@ -66,8 +66,8 @@ export default function IconBrowser({
   return (
     <div>
       <div className="sticky top-56 z-20 bg-layer-default py-8">
-        <div className="flex flex-wrap items-center gap-8 rounded-lg border border-neutral-weak p-8">
-          <label className="flex h-32 w-[220px] items-center gap-6 rounded-sm border border-neutral-weak bg-layer-default px-10">
+        <div className="flex flex-wrap items-center gap-8 rounded-lg border border-neutral-weak p-12">
+          <label className="flex h-32 min-w-[220px] flex-1 items-center gap-6 rounded-sm border border-neutral-weak bg-layer-default px-10">
             <Search aria-hidden className="size-14 shrink-0 text-neutral-subtle" />
             <input
               type="search"
