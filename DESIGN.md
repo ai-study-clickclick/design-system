@@ -10,7 +10,7 @@ colors:
   # ── 1단: 기본 색표 (값은 SEED 팔레트, 회색만 톤 정리, 라이트 모드) ──
   # 이름 `orange` = SEED `carrot`의 값. 50 단계는 없다. 회색 톤 정리 외에는 이 색표 값을 바꾸지 않는다. 브랜드 색은 테마의 brand.primary로만 바꾼다
   # gray
-  # 회색 톤 정리(26.12.08 한나 결정): SEED 값에서 밝기는 그대로 두고 OKLCH 색조 258° 고정 · 채도를 밝은 쪽에서 어두운 쪽으로 고르게 맞춤. 400만 SEED보다 조금 연하게(#dcdee3 → #dfe1e6), 350은 추가 안 함
+  # 회색 톤 정리: SEED 값에서 밝기는 그대로 두고 OKLCH 색조 258° 고정 · 채도를 밝은 쪽에서 어두운 쪽으로 고르게 맞춤. 400만 SEED보다 조금 연하게(#dcdee3 → #dfe1e6), 350은 추가 안 함
   "palette.gray-00": "#ffffff"
   "palette.gray-100": "#f7f8fa"
   "palette.gray-200": "#f3f4f6"
@@ -218,7 +218,7 @@ theme:
 
 typography:
   # 기본 글꼴 Pretendard. 크기·줄 높이는 당근 SEED 스케일(t9·t7·t6·t5·t4·t3·t2) 값을 참고
-  # 라벨 굵기: 버튼·탭 라벨 bold 700, 배지(weak) 라벨 medium 500. Button xl 라벨은 18px, Button lg · Tabs md 라벨은 16px
+  # 라벨 굵기: 버튼·탭 라벨 bold 700, 배지 라벨 semibold 600. Button xl 라벨은 18px, Button lg · Tabs md 라벨은 16px
   title-lg: { fontFamily: Pretendard, fontSize: 24px, fontWeight: 700, lineHeight: 32px }
   title-md: { fontFamily: Pretendard, fontSize: 20px, fontWeight: 700, lineHeight: 27px }
   title-sm: { fontFamily: Pretendard, fontSize: 18px, fontWeight: 700, lineHeight: 24px }
@@ -637,8 +637,8 @@ components:
     dotColor: "{colors.bg.unselected}"
     countInset: "{spacing.space.12}"
   badge:
-    fontWeight: 700
-    weakFontWeight: 500
+    fontWeight: 600
+    weakFontWeight: 600
     outlineNeutralBorderColor: "{colors.stroke.neutral-weak}"
     weakNeutralBackgroundColor: "{colors.bg.neutral-tint}"
     weakBrandBackgroundColor: "{colors.bg.brand-tint}"
@@ -991,7 +991,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Banner | 좌우 여백 16 · 위아래 여백 10 · 간격 6 · 최소 높이 40 · 제목 14 bold · 내용 14 medium, 글자 · 아이콘색 `-contrast`, 모서리 없음 |
 | Modal | 라운드 20 · 최대 폭 272 · 여백 20 · 제목 20 bold · 내용 16 |
 | Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 버튼 2개는 5:5 |
-| Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12(weak 500, solid · outline 700) |
+| Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12 · 600 |
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
 | Top bar | 높이 44 · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정 |
 | Avatar | 크기 48 · `sm` 40(목록 줄 앞) |
@@ -1031,7 +1031,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - `[결정 필요]` neutral solid 배경. 쓰임새 토큰이 없어서 임시로 `bg.neutral-solid` + `fg.on-neutral-solid`를 쓴다.
 - weak는 색이 있는 배경 위에 쓰지 않는다. 브랜드 톤은 브랜드를 드러내는 곳에만 아껴 쓴다.
 - 한 대상에 1~2개까지, 라벨은 2~3단어이고 10자를 넘으면 말줄임이다. 눌러지는 요소가 아니다. 실행은 Button, 켜고 끄기는 Switch · Checkbox, 고르기는 Tabs · Radio를 쓴다. 고르는 필터는 Chip을 쓴다.
-- 글자 굵기는 weak · solid · outline 모두 600(semibold)이다(26.12.08 결정. SEED는 weak 500 · solid · outline 700이나, 흰 글자 700은 너무 진하고 weak 500은 12px에서 너무 얇음). 대비는 SEED Badge를 그대로 따르는 예외다. weak 배경은 톤마다 한 단계 진한 `bg.<톤>-tint`를 쓴다. 브랜드 weak(`fg.brand-contrast` 글자, `bg.brand-weak` 배경)는 Lc 59.7로 60에 조금 못 미친다.
+- 글자 굵기는 weak · solid · outline 모두 600(semibold)이다. 흰 글자 700은 너무 진하고, 12px에서 500은 너무 얇다. 대비는 SEED Badge를 그대로 따르는 예외다. weak 배경은 톤마다 한 단계 진한 `bg.<톤>-tint`를 쓴다. 브랜드 weak(`fg.brand-contrast` 글자, `bg.brand-weak` 배경)는 Lc 59.7로 60에 조금 못 미친다.
 
 **Checkbox · Radio · Switch**
 
