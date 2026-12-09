@@ -55,13 +55,13 @@ export default function IconBrowser({ total, solids, children }: { total: number
           <SegmentedControl size="sm" aria-label="굵기" options={strokes} value={stroke} onValueChange={setStroke} />
           <span aria-hidden className="mx-4 h-20 w-px bg-neutral-weak" />
           <Switch size="sm" label="솔리드만" checked={solidOnly} onCheckedChange={setSolidOnly} className="px-4" />
-          <span className="ml-auto px-4 text-label-sm text-neutral-subtle">
-            {total.toLocaleString()}개 · 솔리드 {solids}개
-          </span>
         </div>
       </div>
       <style>{css}</style>
-      <div className="icon-browser mt-16">{children}</div>
+      <p className="mt-16 text-label-sm text-neutral-subtle">
+        {total.toLocaleString()}개 · 솔리드 {solids}개
+      </p>
+      <div className="icon-browser mt-8">{children}</div>
     </div>
   );
 }
