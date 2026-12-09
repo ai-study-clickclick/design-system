@@ -24,6 +24,7 @@ Lucide에는 공식 채움(solid) 아이콘이 없어 직접 그린다. 그리�
 | shield-check | 보안 | `shield-check.svg` |
 | calendar | 일정 | `calendar.svg` |
 | receipt | 내역 | `receipt.svg` |
+| receipt 변형(Lucide에 없음, 원화 · 위 평평) | 내역 원화 | 선 `receipt-won-line.svg` · 채움 `receipt-won.svg` |
 | heart | 관심 | `heart.svg` |
 | circle-check | 완료 | `circle-check.svg` |
 | info | 안내 | `info.svg` |
