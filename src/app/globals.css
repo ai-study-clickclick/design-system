@@ -70,7 +70,8 @@ html.keyboard-nav :focus-visible {
   --bottom-sheet-footer-bottom: calc(16px + var(--safe-area-bottom));
   --bottom-fixed-bottom: calc(var(--space-16) + var(--safe-area-bottom));
   --bottom-fixed-height: calc(var(--space-component-default) + var(--button-primary-xl-height) + var(--bottom-fixed-bottom));
-  --bottom-fixed-stack-height: calc(var(--bottom-fixed-height) + var(--space-4) + var(--space-touch-min));
+  --bottom-fixed-text-bottom: calc(var(--space-8) + var(--safe-area-bottom));
+  --bottom-fixed-stack-height: calc(var(--space-component-default) + var(--button-primary-xl-height) + var(--space-12) + var(--space-touch-min) + var(--bottom-fixed-text-bottom));
 }
 
 /* corner smoothing: 8차 미팅 결정으로 보정 버전(Adjusted)을 늘 적용한다
