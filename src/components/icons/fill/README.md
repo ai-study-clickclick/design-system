@@ -5,7 +5,7 @@ Lucide에는 공식 채움(solid) 아이콘이 없어 직접 그린다. 그리�
 - 새로 그리기 전에 아래 표에서 먼저 찾는다. 있으면 다시 그리지 않고 이 파일을 쓴다.
 - 화면에 필요해 새로 그렸으면 검토를 받은 뒤 이 폴더에 `<lucide 이름>.svg`로 넣고 표에 한 줄 더한다.
 - 원본 Lucide의 라이선스 문구는 같은 폴더 `LICENSE`에 있다. 이 폴더를 옮기거나 복사할 때 함께 가져간다
-- Lucide에 없는 변형 아이콘(내역 원화)은 선 아이콘도 이 폴더의 `-line.svg`를 쓴다
+- 변형 아이콘(문서 · 내역)은 선 아이콘도 Lucide 원본 대신 이 폴더의 `-line.svg`를 쓴다
 - 크기는 24 × 24, 색은 `currentColor`다. 선 굵기 2 · 둥근 끝 · 둥근 꺾임은 Lucide 원본과 같다.
 
 | Lucide 이름 | 쓰임 | 파일 |
@@ -24,8 +24,7 @@ Lucide에는 공식 채움(solid) 아이콘이 없어 직접 그린다. 그리�
 | gift | 혜택 | `gift.svg` |
 | shield-check | 보안 | `shield-check.svg` |
 | calendar | 일정 | `calendar.svg` |
-| receipt | 내역 | `receipt.svg` |
-| receipt 변형(Lucide에 없음, 원화 · 위 평평) | 내역 원화 | 선 `receipt-won-line.svg` · 채움 `receipt-won.svg` |
+| receipt 변형(Lucide에 없음, 원화 · 위 평평) | 내역 | 선 `receipt-won-line.svg` · 채움 `receipt-won.svg` |
 | heart | 관심 | `heart.svg` |
 | circle-check | 완료 | `circle-check.svg` |
 | info | 안내 | `info.svg` |
@@ -42,7 +41,7 @@ Lucide에는 공식 채움(solid) 아이콘이 없어 직접 그린다. 그리�
 | circle-x | 닫기 원 | `circle-x.svg` |
 | circle-help | 도움말 | `circle-help.svg` |
 | circle-plus | 추가 원 | `circle-plus.svg` |
-| file-text | 문서 | `file-text.svg`(채움만 접힌 모서리 없음) |
+| file-text 변형(접힌 모서리 없음) | 문서 | 선 `file-text-line.svg` · 채움 `file-text.svg` |
 | folder | 폴더 | `folder.svg` |
 | ticket | 쿠폰 | `ticket.svg` |
 | camera | 카메라 | `camera.svg` |
