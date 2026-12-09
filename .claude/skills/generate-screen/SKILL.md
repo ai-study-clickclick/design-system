@@ -22,7 +22,9 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
 ## 1. 시작
 
 1. 화면 작업이다. `AGENTS.md` "역할과 작업 범위"의 화면 작업 제한을 지킨다.
-2. 브랜치를 정한다. `git switch main && git pull` 후 `screen/YYMMDD-topic` 브랜치를 만든다(`docs/CONVENTIONS.md` "Git"). 같은 이름이 이미 있으면 그 브랜치로 옮긴다. `YYMMDD`는 오늘 날짜다.
+2. 브랜치를 정한다. `git switch main && git pull` 후 `screen/YYMMDD-topic` 브랜치를 만든다(`docs/CONVENTIONS.md` "Git"). 같은 이름이 이미 있으면 그 브랜치로 옮긴다.
+   - `YYMMDD`는 요청을 받은 날이다. 작업 중 자정을 넘겨도 브리프 · 폴더 · 브랜치 이름을 모두 그 날짜로 맞춘다.
+   - 스킬을 평가하는 중이면(사용자가 평가 브랜치에서 부름) 새 `screen/` 브랜치를 만들지 않고 지금 평가 브랜치에 둔다
 3. `/brief`를 부른다. 질문까지 `docs/BRIEF.md`를 따르고, 브리프 확인은 2장의 구성 계획과 한 번에 받는다(`docs/BRIEF.md` "확인·확정·수정").
 
 ## 2. 구성 계획
@@ -40,11 +42,14 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
    | 맨 위 | <화면 제목 · 뒤로가기 또는 닫기 · 오른쪽 행동> | Top bar |
    | 본문 | <위에서 아래로 들어갈 내용> | <컴포넌트> |
    | 맨 아래 | <하단 고정 버튼 이름 또는 "없음"> | Button `xl` |
+   | 누르면 뜨는 것 | <확인 요청 · 고르기 시트 등, 없으면 "없음"> | Modal · Bottom sheet |
 
    **상태 장면**: <정상 · 기다림 · ... 장면마다 무엇을 보여 줄지 한 줄씩>
    ```
 
    - 상태 장면은 `docs/PATTERNS.md` "화면 성격별 상태 장면"의 그 성격 줄에서 고른다. 브리프 `scope`에 상태가 있으면 그것을 따른다.
+   - 규칙상 다른 화면에서 보여 줄 장면(되돌릴 수 없는 제출의 실패 → 결과 화면 등)인데 그 화면이 `scope` 밖이면, 이 화면 어디에 어떻게 보여 줄지 상태 장면 줄에 적어 구성 계획과 함께 확인받는다
+   - 기다림이 길어 지금 하는 일을 알려야 하면(`docs/UX.md` "로딩") 그 문장을 어디에 둘지 상태 장면 줄에 적는다
    - 컴포넌트는 MVP 38개와 `DESIGN.md`에 있는 것만 쓴다. 없는 것이 필요하면 브리프 단계에서 이미 물었다(`docs/BRIEF.md` "없는 컴포넌트가 필요할 때"). 새로 만들기로 했으면 "(임시)"를 붙인다.
    - 지도 · 동영상 · 사진처럼 실제 내용을 넣을 수 없는 영역은 "이미지 자리"로 적는다
 3. 브리프 전체와 구성 계획을 함께 보여 주고 "이대로 만들까요?"를 글로 묻는다. 선택 창은 쓰지 않는다(`docs/BRIEF.md` "확인·확정·수정").
@@ -80,7 +85,8 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
 
 - Top bar는 모든 장면에 그대로 둔다. 장면마다 바뀌는 것은 본문 자리다(`docs/PATTERNS.md` "상태 화면 구성").
 - 본문은 `<main className="flex flex-1 flex-col">`로 감싼다. 남은 높이를 채워 상태 화면을 가운데에 둘 수 있다.
-- 하단 고정 버튼은 `BottomFixed`(`src/app/prototypes/bottom-fixed.tsx`)에 넣고, 본문 맨 아래에 `BottomFixedSpacer`를 둔다. 버튼 2개의 너비 비율은 `ratio`로 고른다(`DESIGN.md` "Layout"의 하단 고정 영역).
+- 하단 고정 버튼은 `BottomFixed`(`src/app/prototypes/bottom-fixed.tsx`)에 넣고, 본문 맨 아래에 `BottomFixedSpacer`를 둔다. 버튼 2개의 너비 비율은 `ratio`로 고른다(`DESIGN.md` "Layout"의 하단 고정 영역). 채움 버튼 아래에 글자 버튼을 쌓으면 둘 다 `layout="stack"`이다.
+- Top bar 바로 아래에 Tabs가 있으면 둘을 `ScrollHeader`(`src/app/prototypes/scroll-header.tsx`)로 감싼다
 - 이미지 자리는 `ImageSlot`(`src/app/prototypes/image-slot.tsx`)을 쓴다. `label`에 무엇의 자리인지 쓰고, 지도면 `Map` 아이콘처럼 내용에 맞는 Lucide 아이콘을 넘긴다. 크기는 `aspect-4/3`처럼 비율로 정한다.
 - 실패 · 비어 있음 · 이용 불가처럼 본문 전체를 바꾸는 장면은 `Result`를 본문 가운데보다 살짝 위에 둔다(`pb-(--result-screen-lift)`). 버튼은 `docs/PATTERNS.md` "상태 화면 구성"을 따른다.
 
@@ -95,12 +101,37 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
 
 ## 4. 점검
 
-1. `npm run build`로 화면이 깨지지 않는지 확인한다. 오류가 나면 고치고 다시 한다.
+1. `npx tsc --noEmit`와 `npx eslint src/app/prototypes/YYMMDD-topic`로 오류가 없는지 확인한다. 오류가 나면 고치고 다시 한다. 개발 서버가 켜져 있을 때 `npm run build`를 하면 서버 화면이 깨지므로, build가 꼭 필요하면 서버를 끄고 한 뒤 다시 켠다.
 2. 개발 서버에서 `/prototypes/YYMMDD-topic`을 열어 상태 장면을 하나씩 바꿔 본다. 하단 고정 버튼이 마지막 내용을 가리지 않는지, 기준 크기(375 × 812)와 가장 좁은 기기(320)에서 글자가 넘치지 않는지 본다.
 3. 구성 계획 표와 화면을 한 줄씩 맞춰 본다. 다르면 화면을 고친다.
 4. `/ui-review`가 있으면 이어서 실행하라고 알린다. 없으면 `docs/PATTERNS.md` "Do's and Don'ts"의 화면 성격과 구성 · 상태 항목만 스스로 점검한다.
 
-## 5. 끝내기
+## 5. 고치기
+
+화면을 보고 사람이 고칠 점을 말하면 고친 화면을 새 버전으로 만든다. 고치기 전 화면은 지우지 않고 남겨 비교한다.
+
+1. 첫 화면을 고칠 때 `page.tsx`의 화면을 `v0-1.tsx`로 옮긴다. 버전 파일은 `STATES`(상태 장면 이름)와 `render(state)`를 내보낸다.
+2. 고친 화면은 새 버전 파일(`v0-2.tsx` · `v0-3.tsx` …)로 만든다. 파일 맨 위 주석에 그 버전에서 바꾼 것을 한 줄로 적는다.
+3. `page.tsx`는 버전을 `ScreenFrame` `versions`로 묶기만 한다. 버전마다 `author`(만든 사람, 예: "Claude · 요청 <owner>")와 `createdAt`(그 버전을 처음 커밋한 한국 시간, `YY.MM.DD HH:mm`)을 넣는다. 사람은 위 막대의 "버전"으로 바꿔 본다.
+
+   ```tsx
+   import * as v01 from "./v0-1";
+   import * as v02 from "./v0-2";
+
+   const BY = { author: "Claude · 요청 <owner>" };
+
+   <ScreenFrame
+     versions={[
+       { name: "v0.1", states: v01.STATES, render: v01.render, ...BY, createdAt: "<YY.MM.DD HH:mm>" },
+       { name: "v0.2", states: v02.STATES, render: v02.render, ...BY, createdAt: "<YY.MM.DD HH:mm>" },
+     ]}
+   />
+   ```
+
+4. 색을 "한 단계 연하게 · 진하게" 바꾸라고 하면 토큰 이름 순서만 보고 고르지 않는다. 후보 토큰의 실제 값을 `src/styles/tokens.css`에서 찾아 나란히 보여 주고 고른다.
+5. 고친 뒤에도 4장 점검을 다시 한다. 커밋은 버전마다 한다(`feat(screen): <화면 이름> v0.2 - <바꾼 것 요약>`).
+
+## 6. 끝내기
 
 1. 브리프와 프로토타입을 커밋한다(`feat(screen): <화면 이름>`, `docs/CONVENTIONS.md` "Git")
 2. push는 사용자가 "올려줘"라고 할 때만 한다(`.claude/rules/sync.md`). PR은 만들지 않는다(`AGENTS.md` "역할과 작업 범위").
@@ -113,7 +144,7 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
 ## 하지 않는 것
 
 - 피그마에 화면을 만들지 않는다. 피그마 Generated 화면은 확정 뒤 `/sync`로 만든다.
-- `DESIGN.md` · `docs/` · `src/components/` · `src/styles/` · `.claude/` · 규칙 파일, `screen-frame.tsx` · `bottom-fixed.tsx` · `image-slot.tsx`를 고치지 않는다
+- `DESIGN.md` · `docs/` · `src/components/` · `src/styles/` · `.claude/` · 규칙 파일, `screen-frame.tsx` · `bottom-fixed.tsx` · `image-slot.tsx` · `scroll-header.tsx`를 고치지 않는다
 - 다른 사람이 `owner`인 화면을 고치지 않는다
 - 확인받지 않은 구성 계획으로 화면을 만들지 않는다
 - 이 파일에 규칙을 따로 적지 않는다. 규칙이 바뀌면 해당 규칙 문서만 고친다.
