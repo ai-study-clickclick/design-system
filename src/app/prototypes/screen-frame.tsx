@@ -1,17 +1,30 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useRef, useState } from "react";
-import { ChevronDown, ChevronLeft, RotateCcw } from "lucide-react";
-import { useScreens } from "../site-shell";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Ellipsis,
+  Lock,
+  Plus,
+  RotateCcw,
+} from "lucide-react";
+import { PortalContainerProvider } from "@/components/ui/portal-container";
 
 // 프로토타입 화면 틀. 모든 프로토타입 화면은 이 틀로 감싼다
-// 위 막대: 목록으로 가기 · 다른 화면으로 이동 · 기기 크기(Chrome 개발자 도구처럼 기기 고르기 · 폭 × 높이 · 기준 크기로)
+// 위 막대: 상태 장면 · 버전 · 기기 화면(없음 · 상태 바 · Chrome) · 기기 크기(Chrome 개발자 도구처럼 기기 고르기 · 폭 × 높이 · 기준 크기로)
+// 화면 이동은 사이트 왼쪽 메뉴에서 한다
 // 앱 콘텐츠 폭은 기준 375px, 최대 480px(`DESIGN.md` "Layout")라서, 480px보다 넓은 기기에서는 콘텐츠가 가운데에 놓인다
 // 기기 크기는 CSS 픽셀(브라우저가 쓰는 크기) 기준이다
-// 휴대폰(768px 미만)에서는 기기 크기 조절 없이 화면 폭을 다 쓴다
-// PC에서는 틀에 transform을 걸어, 화면에 고정되는 요소(하단 고정 버튼 · Bottom sheet · Modal · Toast의 fixed)가 브라우저 창이 아니라 틀 기준으로 붙게 한다
+// 휴대폰(768px 미만)에서는 기기 크기 조절 · 기기 화면 없이 화면 폭을 다 쓴다
+// PC에서는 앱 화면 영역에 transform을 걸어, 화면에 고정되는 요소(하단 고정 버튼 · Toast의 fixed)가 브라우저 창이 아니라 앱 화면 기준으로 붙게 한다
+// Modal · BottomSheet는 PortalContainerProvider로 앱 화면 영역 안에 붙여 기기 화면 안에 뜨게 한다
+// 상태 장면(docs/PATTERNS.md "화면 성격별 상태 장면")은 한 화면 안에서 위 막대의 "상태 장면"으로 바꿔 본다
+//   <ScreenFrame states={["정상", "기다림"]}>{(state) => ...}</ScreenFrame>. states가 없으면 children을 그대로 그린다
+// 버전: 고치기 전 화면과 비교하려면 versions로 넘긴다. 마지막 버전을 먼저 보여 준다
+//   <ScreenFrame versions={[{ name: "v0.1", states, render }, { name: "v0.2", states, render }]} />
 type Size = { w: number; h: number };
 
 const BASE: Size = { w: 375, h: 812 };
@@ -31,6 +44,14 @@ const DEVICES: { name: string; size: Size }[] = [
 
 const RESPONSIVE = "반응형";
 
+// 기기 화면: 앱 화면 위아래에 기기 · 브라우저가 차지하는 자리. 높이는 iPhone 기준 근삿값(사이트 틀이라 토큰 예외)
+const CHROMES = {
+  none: { label: "Default", top: 0, bottom: 0, safeBottom: 0 },
+  status: { label: "Status", top: 50, bottom: 0, safeBottom: 34 },
+  browser: { label: "Browser", top: 50 + 52, bottom: 50 + 34, safeBottom: 0 },
+} as const;
+type Chrome = keyof typeof CHROMES;
+
 const clamp = ({ w, h }: Size): Size => ({
   w: Math.round(Math.min(LIMIT.maxW, Math.max(LIMIT.minW, w))),
   h: Math.round(Math.min(LIMIT.maxH, Math.max(LIMIT.minH, h))),
@@ -38,10 +59,42 @@ const clamp = ({ w, h }: Size): Size => ({
 
 const deviceOf = (size: Size) => DEVICES.find((d) => d.size.w === size.w && d.size.h === size.h)?.name ?? RESPONSIVE;
 
-export default function ScreenFrame({ children }: { children: React.ReactNode }) {
+// author · createdAt: 위 막대에 작게 보이는 만든 사람 · 만든 일시(예: "Claude · 요청 1nah", "26.12.04 14:50")
+export type ScreenVersion = {
+  name: string;
+  states?: readonly string[];
+  render: (state: string) => React.ReactNode;
+  author?: string;
+  createdAt?: string;
+};
+
+type ScreenFrameProps =
+  | { versions?: undefined; states?: undefined; children: React.ReactNode }
+  | { versions?: undefined; states: readonly string[]; children: (state: string) => React.ReactNode }
+  | { versions: readonly ScreenVersion[]; states?: undefined; children?: undefined };
+
+export default function ScreenFrame(props: ScreenFrameProps) {
+  const versions: readonly ScreenVersion[] =
+    props.versions ??
+    [
+      {
+        name: "",
+        states: props.states,
+        render: (state) => (typeof props.children === "function" ? props.children(state) : props.children),
+      },
+    ];
+  const [versionName, setVersionName] = useState(versions[versions.length - 1].name);
+  const version = versions.find((v) => v.name === versionName) ?? versions[versions.length - 1];
+  const states = version.states;
+  const [stateChoice, setState] = useState(states?.[0] ?? "");
+  const state = states && !states.includes(stateChoice) ? states[0] : stateChoice;
+
   const [size, setSize] = useState<Size>(BASE);
+  const [chrome, setChrome] = useState<Chrome>("none");
+  const [portal, setPortal] = useState<HTMLDivElement | null>(null);
   const drag = useRef<{ x: number; y: number; size: Size; axis: "w" | "h" | "both" } | null>(null);
   const device = deviceOf(size);
+  const c = CHROMES[chrome];
 
   function startDrag(axis: "w" | "h" | "both") {
     return (e: React.PointerEvent<HTMLDivElement>) => {
@@ -79,15 +132,55 @@ export default function ScreenFrame({ children }: { children: React.ReactNode })
 
   return (
     <div className="-mx-16 md:mx-0 md:py-24">
-      <Toolbar size={size} device={device} onSize={(s) => setSize(clamp(s))} />
+      <Toolbar
+        size={size}
+        device={device}
+        onSize={(s) => setSize(clamp(s))}
+        states={states}
+        state={state}
+        onState={setState}
+        versions={versions.length > 1 ? versions.map((v) => v.name) : undefined}
+        version={version.name}
+        onVersion={setVersionName}
+        chrome={chrome}
+        onChrome={setChrome}
+        meta={[version.author, version.createdAt].filter(Boolean).join(" · ") || undefined}
+      />
 
       <div className="md:mt-16 md:overflow-x-auto md:pb-32">
         <div
-          className="relative mx-auto w-full bg-layer-default md:w-[var(--frame-w)] md:transform-gpu md:rounded-lg md:border md:border-neutral-weak"
-          style={{ "--frame-w": `${size.w}px`, "--frame-h": `${size.h}px` } as React.CSSProperties}
+          className="relative mx-auto w-full md:w-[var(--frame-w)]"
+          style={{ "--frame-w": `${size.w}px` } as React.CSSProperties}
         >
-          <div className="min-h-[calc(100vh-56px)] md:h-[var(--frame-h)] md:min-h-0 md:overflow-y-auto md:rounded-lg">
-            <div className="mx-auto w-full max-w-screen-max">{children}</div>
+          <div
+            className="flex min-h-[calc(100vh-56px)] flex-col bg-layer-default md:h-[var(--frame-h)] md:min-h-0 md:overflow-hidden md:rounded-lg md:border md:border-neutral-weak"
+            style={{ "--frame-h": `${size.h}px` } as React.CSSProperties}
+          >
+            {chrome !== "none" && <StatusBar />}
+            {chrome === "browser" && <BrowserAddressBar />}
+
+            {/* 앱 화면 영역. 기기 화면이 차지한 만큼 높이가 줄어든다 */}
+            <div
+              ref={setPortal}
+              data-app-viewport
+              className="relative flex flex-1 flex-col md:min-h-0 md:transform-gpu"
+              style={
+                {
+                  "--safe-area-bottom": `${c.safeBottom}px`,
+                  "--app-viewport-height": `${size.h - c.top - c.bottom}px`,
+                } as React.CSSProperties
+              }
+            >
+              <div className="flex flex-1 flex-col md:min-h-0 md:overflow-y-auto">
+                {/* 화면 높이를 채우는 세로 틀. 상태 화면(Result)을 본문 가운데에 둘 때 flex-1로 남은 높이를 쓴다 */}
+                <div className="mx-auto flex w-full max-w-screen-max flex-1 flex-col">
+                  <PortalContainerProvider value={portal}>{version.render(state)}</PortalContainerProvider>
+                </div>
+              </div>
+              {chrome === "status" && <HomeIndicator className="absolute inset-x-0 bottom-0 z-[60]" />}
+            </div>
+
+            {chrome === "browser" && <BrowserToolbar />}
           </div>
 
           <div
@@ -137,29 +230,135 @@ export default function ScreenFrame({ children }: { children: React.ReactNode })
   );
 }
 
-// 위 막대. 왼쪽: 목록으로 · 화면 이동, 오른쪽(PC): 기기 · 폭 × 높이 · 기준 크기로
-function Toolbar({ size, device, onSize }: { size: Size; device: string; onSize: (s: Size) => void }) {
-  const screens = useScreens();
-  const pathname = usePathname();
-  const router = useRouter();
-  const current = pathname.split("/")[2] ?? "";
-
+// 기기 화면 그림. 앱 화면이 아니라 미리보기용이라 토큰 예외(사이트 틀)
+function StatusBar() {
+  // iPhone 13 mini(375 × 812) 기준: 상태 바 50pt, 시간은 왼쪽 귀 가운데, 셀룰러 · Wi-Fi · 배터리는 오른쪽 귀 가운데
   return (
-    <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak px-16 py-8 md:rounded-lg md:border md:px-8">
-      <div className="flex min-w-0 items-center gap-4">
-        <Link
-          href="/prototypes"
-          aria-label="화면 목록으로"
-          className="flex size-40 shrink-0 items-center justify-center rounded-sm hover:bg-transparent-pressed"
-        >
-          <ChevronLeft size={20} />
-        </Link>
-        <SelectBox
-          label="다른 화면으로 이동"
-          value={current}
-          onChange={(name) => router.push(`/prototypes/${name}`)}
-          options={screens.map((name) => ({ value: name, label: name }))}
+    <div aria-hidden className="hidden h-[50px] shrink-0 items-center justify-between bg-layer-default pt-[4px] pr-[26px] pl-[38px] text-neutral md:flex">
+      <span className="w-[54px] text-center text-[17px] leading-none font-semibold tracking-[-0.4px] tabular-nums">9:41</span>
+      <span className="flex items-center gap-[6px]">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
+          <rect x="0" y="7.5" width="3" height="4.5" rx="0.8" />
+          <rect x="5" y="5" width="3" height="7" rx="0.8" />
+          <rect x="10" y="2.5" width="3" height="9.5" rx="0.8" />
+          <rect x="15" y="0" width="3" height="12" rx="0.8" />
+        </svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.1-1.2C13.2 1.7 10.7.7 8 .7S2.8 1.7.9 3.5L2 4.7c1.6-1.5 3.7-2.4 6-2.4Z" />
+          <path d="M8 5.6c1.4 0 2.7.5 3.7 1.4l1.1-1.2C11.5 4.7 9.8 4 8 4s-3.5.7-4.8 1.8L4.3 7C5.3 6.1 6.6 5.6 8 5.6Z" />
+          <path d="M8 8.9c.6 0 1.1.2 1.5.6L8 11.2 6.5 9.5c.4-.4.9-.6 1.5-.6Z" />
+        </svg>
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none">
+          <rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="currentColor" strokeOpacity="0.35" />
+          <rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor" />
+          <path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" fillOpacity="0.4" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
+function HomeIndicator({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden className={`pointer-events-none hidden h-[34px] items-end justify-center pb-[8px] md:flex ${className}`}>
+      <span className="h-[5px] w-[134px] rounded-full bg-neutral-solid" />
+    </div>
+  );
+}
+
+function BrowserAddressBar() {
+  return (
+    <div aria-hidden className="hidden h-[52px] shrink-0 items-center bg-neutral-weak px-[12px] md:flex">
+      <div className="flex h-[38px] flex-1 items-center gap-[6px] rounded-full bg-layer-default px-[14px] text-[14px] text-neutral-muted">
+        <Lock size={13} />
+        <span className="truncate">clickclick-design-system.vercel.app</span>
+      </div>
+    </div>
+  );
+}
+
+function BrowserToolbar() {
+  return (
+    <div aria-hidden className="hidden shrink-0 flex-col bg-neutral-weak text-neutral-muted md:flex">
+      <div className="flex h-[50px] items-center justify-around">
+        <ChevronLeft size={22} />
+        <ChevronRight size={22} />
+        <Plus size={22} />
+        <span className="flex size-[22px] items-center justify-center rounded-[5px] border-2 border-current text-[11px] font-bold">2</span>
+        <Ellipsis size={22} />
+      </div>
+      <HomeIndicator />
+    </div>
+  );
+}
+
+// 상태 장면 이름은 화면 파일에서 한국어로 정하고, 위 막대에는 영어로 보인다
+const STATE_LABELS: Record<string, string> = {
+  정상: "Normal",
+  기다림: "Loading",
+  "비어 있음": "Empty",
+  실패: "Error",
+  "이용 불가": "Unavailable",
+  완료: "Done",
+};
+
+// 위 막대. 왼쪽: 버전 · 상태 장면 · 기기 화면(세그먼트, 좁아지면 이 셋이 한 줄로 남고 오른쪽이 아래로 내려감), 오른쪽(PC): 기기 · 폭 × 높이 · 기준 크기로
+function Toolbar({
+  size,
+  device,
+  onSize,
+  states,
+  state,
+  onState,
+  versions,
+  version,
+  onVersion,
+  chrome,
+  onChrome,
+  meta,
+}: {
+  size: Size;
+  device: string;
+  onSize: (s: Size) => void;
+  states?: readonly string[];
+  state: string;
+  onState: (state: string) => void;
+  versions?: string[];
+  version: string;
+  onVersion: (version: string) => void;
+  chrome: Chrome;
+  onChrome: (chrome: Chrome) => void;
+  meta?: string;
+}) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak p-12 md:rounded-lg md:border">
+      <div className="flex min-w-0 flex-wrap items-center gap-8">
+        {versions && (
+          <SelectBox
+            label="버전"
+            value={version}
+            onChange={onVersion}
+            options={[...versions].reverse().map((name) => ({ value: name, label: name }))}
+          />
+        )}
+        {states && states.length > 1 && (
+          <SegmentedControl
+            size="sm"
+            aria-label="상태 장면"
+            value={state}
+            onValueChange={onState}
+            options={states.map((name) => ({ value: name, label: STATE_LABELS[name] ?? name }))}
+          />
+        )}
+        <SegmentedControl
+          size="sm"
+          aria-label="기기 화면"
+          className="hidden md:inline-flex"
+          value={chrome}
+          onValueChange={(v) => onChrome(v as Chrome)}
+          options={(Object.keys(CHROMES) as Chrome[]).map((k) => ({ value: k, label: CHROMES[k].label }))}
         />
+        {meta && <span className="px-4 text-label-sm text-neutral-subtle">{meta}</span>}
       </div>
 
       <div className="hidden items-center gap-8 md:flex">
@@ -175,7 +374,7 @@ function Toolbar({ size, device, onSize }: { size: Size; device: string; onSize:
             ...DEVICES.map((d) => ({ value: d.name, label: d.name })),
           ]}
         />
-        <div className="flex h-40 items-center gap-4 text-label-md text-neutral-muted">
+        <div className="flex h-32 items-center gap-4 text-label-md text-neutral-muted">
           <SizeInput label="폭" value={size.w} onCommit={(w) => onSize({ ...size, w })} />
           <span aria-hidden>×</span>
           <SizeInput label="높이" value={size.h} onCommit={(h) => onSize({ ...size, h })} />
@@ -185,7 +384,7 @@ function Toolbar({ size, device, onSize }: { size: Size; device: string; onSize:
           aria-label="기준 크기(375 × 812)로"
           title="기준 크기(375 × 812)로"
           onClick={() => onSize(BASE)}
-          className="flex size-40 items-center justify-center rounded-sm text-neutral-muted hover:bg-transparent-pressed hover:text-neutral"
+          className="flex size-32 items-center justify-center rounded-sm text-neutral-muted hover:bg-transparent-pressed hover:text-neutral"
         >
           <RotateCcw size={18} />
         </button>
@@ -211,7 +410,7 @@ function SelectBox({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-40 min-w-0 cursor-pointer appearance-none truncate rounded-sm bg-transparent pr-32 pl-12 text-label-md hover:bg-transparent-pressed"
+        className="h-32 min-w-0 cursor-pointer appearance-none truncate rounded-sm border border-neutral-weak bg-layer-default pr-32 pl-12 text-label-md text-neutral hover:bg-transparent-pressed"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -219,7 +418,7 @@ function SelectBox({
           </option>
         ))}
       </select>
-      <ChevronDown size={16} aria-hidden className="pointer-events-none absolute right-12 text-neutral-muted" />
+      <ChevronDown size={16} aria-hidden className="pointer-events-none absolute right-10 text-neutral-muted" />
     </label>
   );
 }

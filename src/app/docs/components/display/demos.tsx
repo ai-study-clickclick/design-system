@@ -4,6 +4,7 @@ import { ArrowLeftRight, Bell, ChevronRight, CreditCard, House, PiggyBank, Walle
 import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
+import { BodyTitle } from "@/components/ui/body-title";
 import { Carousel } from "@/components/ui/carousel";
 import { Divider } from "@/components/ui/divider";
 import { Badge } from "@/components/ui/badge";
@@ -374,6 +375,22 @@ export function NotificationBadgeDemo() {
           </IconButton>
         </Example>
       </Part>
+    </Board>
+  );
+}
+
+export function BodyTitleDemo() {
+  return (
+    <Board>
+      <Phone label='variant="page" · 진행하기 전 2줄 문장형' bare>
+        <BodyTitle variant="page" title={"딸깍 월급 모으기 적금을\n해지할게요"} />
+      </Phone>
+      <Phone label='variant="page" · 설명과 함께' bare>
+        <BodyTitle variant="page" title={"받는 분에게\n얼마를 보낼까요?"} description="하루에 1,000만 원까지 보낼 수 있어요" />
+      </Phone>
+      <Phone label='variant="section" · 영역 제목' bare>
+        <BodyTitle variant="section" title="받을 계좌" className="pt-24" />
+      </Phone>
     </Board>
   );
 }

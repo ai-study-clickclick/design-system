@@ -29,18 +29,24 @@ repo/
 ├─ scripts/               # 스킬이 실행하는 프로그램(예: build-tokens.mjs, /sync가 tokens.css를 만들 때)
 │  ├─ set-review-mode.sh  # 리뷰 모드(승인 1명 · 2명) GitHub 설정 바꾸기. 저장소 관리자가 실행
 │  ├─ build-figma-variables.mjs  # /sync 2단계: tokens.css → 피그마 Variables 코드
+│  ├─ build-figma-icons.mjs  # /sync 3단계: 채움 아이콘 모음 → 피그마 Icons 페이지 코드
+│  ├─ build-lucide-meta.mjs  # Lucide 원본 저장소의 카테고리 · 태그 → 사이트 Icons 페이지용 `src/app/docs/icons/lucide-meta.json`. lucide-react 판을 올릴 때 다시 실행
 │  └─ figma-text-styles/  # 글자 스타일 피그마 플러그인. 피그마 앱에서 사람이 실행
 ├─ src/
+│  ├─ components/icons/fill/  # 직접 그린 Lucide 채움 아이콘 모음(`DESIGN.md` 아이콘 채움 규칙). README 표가 목록이고, 사이트 Icons 페이지와 /sync 3단계가 이 표를 읽는다
 │  ├─ components/ui/     # 컴포넌트 코드(컴포넌트 하나 = 파일 하나, cn.ts · field.tsx · press.ts · active-indicator.ts · css-var.ts는 공통 도우미)
 │  ├─ styles/tokens.css  # DESIGN.md에서 자동 생성
 │  ├─ styles/temp-theme.css  # 메인 컬러 · 다크모드 임시 미리보기(사이트 위 메뉴에서 고름). 정식으로 정하면 DESIGN.md로 옮기고 지운다
 │  └─ app/
 │     ├─ layout.tsx · globals.css · page.tsx  # 사이트 공통 틀 · 공통 스타일(웹에서만 쓰는 계산 값 · corner smoothing 보정 · 라운드 미리보기 · 움직임 포함, 토큰 아님) · 첫 화면 (시스템 관리자)
 │     ├─ site-shell.tsx · site-nav.ts · doc-page.tsx · toc-nav.tsx  # 사이트 틀(위 메뉴 · 왼쪽 메뉴 · 문서 · 목차) (시스템 관리자)
-│     ├─ docs/           # 라이브러리: 기본 테마 토큰·컴포넌트 갤러리 (시스템 관리자)
+│     ├─ docs/           # 라이브러리: 기본 테마 토큰·아이콘·컴포넌트 갤러리 (시스템 관리자)
 │     └─ prototypes/     # 화면별 프로토타입. 폴더 하나 = 화면 하나 = 링크 하나 (화면 작업자)
 │        ├─ page.tsx · screens.ts  # 프로토타입 목록 · 화면 폴더 찾기 (시스템 관리자)
-│        └─ screen-frame.tsx  # 앱 화면 틀(`ScreenFrame`): 화면 이동 · 기기 크기 고르기. 화면 작업자는 고치지 않는다 (시스템 관리자)
+│        ├─ screen-frame.tsx  # 앱 화면 틀(`ScreenFrame`): 상태 장면 · 버전 · 기기 화면(상태 바 · Chrome) · 기기 크기 고르기. 화면 작업자는 고치지 않는다 (시스템 관리자)
+│        ├─ bottom-fixed.tsx  # 하단 고정 영역(`BottomFixed` · `BottomFixedSpacer`). 화면 작업자는 고치지 않는다 (시스템 관리자)
+│        ├─ image-slot.tsx  # 이미지 자리(`ImageSlot`, 임시): 지도 · 동영상 · 사진 대신. 화면 작업자는 고치지 않는다 (시스템 관리자)
+│        └─ scroll-header.tsx  # Top bar + Tabs 헤더 묶음(`ScrollHeader`): 내리면 Top bar만 숨음. 화면 작업자는 고치지 않는다 (시스템 관리자)
 ├─ .github/
 │  ├─ pull_request_template.md
 │  └─ assets/            # README 등 문서에 쓰는 이미지
@@ -98,7 +104,7 @@ repo/
 | 컴포넌트 크기 | 줄임말 `xs` · `sm` · `md` · `lg` · `xl`. 코드 `size` 속성 · 피그마 Variant · 컴포넌트 토큰 이름에 같은 값을 쓴다. 크기가 두 가지 이상이면 기본 크기도 이름에 적고, 하나뿐이면 적지 않는다. 토큰 이름 순서는 위 "디자인 토큰"의 컴포넌트 토큰을 따른다. | `Button` `size=lg` · `button-primary-lg` · `tabs-sm` |
 | 브리프·평가 파일 | `YYMMDD-topic.md` | `261014-login.md` |
 | 여러 단계 흐름의 브리프 | `YYMMDD-topic-<단계 번호>-<단계 이름>.md`. 프로토타입 폴더도 같은 이름이다. 앞부분(`YYMMDD-topic`)이 같으면 같은 흐름이다. | `261112-return-1-select.md` |
-| 프로토타입 화면 | 폴더 `src/app/prototypes/YYMMDD-topic/`, 주소 `/prototypes/YYMMDD-topic`. 브리프와 같은 이름이다. 화면은 `ScreenFrame`(`prototypes/screen-frame.tsx`)으로 감싼다. | `/prototypes/261014-login` |
+| 프로토타입 화면 | 폴더 `src/app/prototypes/YYMMDD-topic/`, 주소 `/prototypes/YYMMDD-topic`. 브리프와 같은 이름이다. 화면은 `ScreenFrame`(`prototypes/screen-frame.tsx`)으로 감싼다. 고친 화면은 버전 파일(`v0-1.tsx` · `v0-2.tsx`)로 남기고 `page.tsx`가 `versions`로 묶는다. | `/prototypes/261014-login` |
 | 프로토타입 링크 | `https://design-system-git-<브랜치>-1nah.vercel.app` + 화면 주소. 브랜치 이름의 `/`는 `-`로 바꾼다. 주소 앞부분이 63자를 넘으면 Vercel이 잘라 바꾸므로, 실제 주소는 커밋 옆 Vercel 표시나 PR의 Vercel 댓글에서 확인한다. | `screen/261014-login` → `https://design-system-git-screen-261014-login-1nah.vercel.app/prototypes/261014-login` |
 | 피그마 Generated 화면 | 프로토타입과 같은 이름의 프레임 | `261014-login` |
 

@@ -1,7 +1,7 @@
 import { cn } from "./cn";
 
 // Divider: 내용 사이를 나누는 줄. 9차 미팅에서 MVP에 넣음
-// variant line(1px, stroke.neutral-muted): 목록 · 묶음 사이 · thick(8, bg.layer-basement): 화면 안 큰 구역 사이
+// variant line(1px, stroke.neutral-muted): 목록 · 묶음 사이 · thick(10, bg.layer-basement): 화면 안 큰 구역 사이
 // orientation vertical은 line만(글자 사이 세로줄, 굵기 2 · 높이 12) · variant dot: 글자 사이 점(bullet, 3)
 export type DividerProps = React.ComponentProps<"div"> & {
   variant?: "line" | "thick" | "dot";

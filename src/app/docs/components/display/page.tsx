@@ -4,6 +4,7 @@ import * as D from "./demos";
 export const metadata = { title: "Display · 딸깍 디자인 시스템" };
 
 const sections = [
+  { id: "body-title", title: "BodyTitle", description: "본문 안 제목(임시). page는 화면 맨 위 큰 제목으로 Top bar와 24, 아래 내용과 32를 띄운다. 진행하기 전 화면은 \"<대상>을\" + \"<행동>할게요\" 2줄 문장형이 기본이다(묻는 말은 확인 요청이 한다). section은 영역 제목이다.", Demo: D.BodyTitleDemo },
   { id: "card", title: "Card", description: "사진이 주인 항목이나 묶음을 담는 면. 그림자 없이 테두리로 나눈다. 작은 행동은 size=sm, 카드 전체 행동은 꽉 찬 버튼으로 둔다.", Demo: D.CardDemo },
   { id: "list-item", title: "ListItem", description: "글이 주인 항목의 한 줄. 이동하는 줄은 오른쪽 화살표를 둔다.", Demo: D.ListItemDemo },
   { id: "badge", title: "Badge", description: "상태 · 분류를 짧게 보여 준다. 눌러지지 않는다. 한 대상에 1~2개까지.", Demo: D.BadgeDemo },
