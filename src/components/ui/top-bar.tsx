@@ -7,6 +7,7 @@ import { IconButton, type IconButtonProps } from "./icon-button";
 // TopBar: 화면 맨 위 제목 줄. 높이 44, 당근 AppBar 참고
 // title · left(뒤로 · 닫기) · right(아이콘 버튼) · tone default · transparent(3-2 비교표)
 // 뒤로가기와 닫기 중 무엇을 쓸지는 docs/UX.md "뒤로가기와 닫기는 다르다"
+// 스크롤해도 화면 맨 위에 붙어 있다(sticky). 아래에 Tabs가 있으면 prototypes의 ScrollHeader로 함께 감싼다(내리면 TopBar만 사라지고 Tabs는 남음)
 // 아이콘은 top-bar-icon-size(24). 뒤로가기 · 닫기는 선 하나짜리라 작아 보여 top-bar-icon-optical-size(26)로 보정한다. 선 굵기는 다른 아이콘과 같은 2px(icon-fixed-stroke)
 export type TopBarProps = Omit<React.ComponentProps<"header">, "title"> & {
   title?: React.ReactNode;
@@ -21,7 +22,7 @@ export function TopBar({ title, left, right, tone = "default", className, ...pro
     <header
       data-slot="top-bar"
       className={cn(
-        "relative flex h-(--top-bar-height) w-full shrink-0 items-center px-6",
+        "sticky top-0 z-20 flex h-(--top-bar-height) w-full shrink-0 items-center px-6",
         tone === "default" ? "bg-layer-default text-neutral" : "bg-transparent",
         className,
       )}
