@@ -25,6 +25,10 @@ export const libraryGroups: NavGroup[] = [
     ],
   },
   {
+    title: "Icons",
+    items: [{ href: "/docs/icons", title: "Icons", ready: true }],
+  },
+  {
     title: "Components",
     items: [
       { href: "/docs/components", title: "Overview", ready: true },
