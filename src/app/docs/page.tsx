@@ -49,13 +49,13 @@ export default function DocsPage() {
   );
 }
 
-// 색 면 다섯 개를 한 줄로
+// 색 면 다섯 개를 한 줄로. 카드가 좁아도 좌우 여백 24를 남기고, 면은 최대 40까지 줄어든다
 function ColorThumb() {
   const chips = ["--palette-orange-600", "--palette-red-700", "--palette-blue-700", "--palette-green-600", "--palette-yellow-300"];
   return (
-    <div className="flex items-center gap-10">
+    <div className="flex w-full items-center justify-center gap-10 px-24">
       {chips.map((c) => (
-        <span key={c} className="size-[40px] rounded-md" style={{ background: `var(${c})` }} />
+        <span key={c} className="aspect-square max-w-[40px] min-w-0 flex-1 rounded-md" style={{ background: `var(${c})` }} />
       ))}
     </div>
   );

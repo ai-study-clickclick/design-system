@@ -25,7 +25,7 @@ export default function ActionsPage() {
       <Section id="button-state" title="Button · 상태" description="처리가 1초를 넘으면 배경이 눌림 색으로 고정되고 글자 자리에 Spinner가 돈다. 1초 안에 끝나면 모양은 그대로다.">
         <ButtonStates />
       </Section>
-      <Section id="button-layout" title="Button · 배치" description="폭은 버튼이 아니라 놓는 자리가 정한다. 화면 하단 고정 영역에 두 개를 나란히 두면 닫기 + 채움은 3:7, 그 밖은 5:5. Bottom sheet 안은 늘 5:5.">
+      <Section id="button-layout" title="Button · 배치" description='폭은 버튼이 아니라 놓는 자리가 정한다. 화면 하단 고정 영역에 두 개를 나란히 두면 닫기 + 채움은 3:7, 그 밖은 5:5. Bottom sheet 안은 늘 5:5. 하지 않고 나가는 길("다음에 할게요")은 꽉 찬 버튼 아래 회색 글자 버튼으로 둔다(BottomFixed layout="stack", 임시).'>
         <ButtonLayouts />
       </Section>
       <Section id="icon-button" title="IconButton" description="아이콘만 있는 버튼. 보이는 크기가 작아도 누르는 영역은 44다. aria-label을 꼭 준다.">

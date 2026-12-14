@@ -13,8 +13,19 @@ import { ListItem } from "./list-item";
 // label · placeholder · errorMessage · invalid · disabled(3-2 비교표)
 // variant box(입력칸, 기본) · plain(테두리 없는 작은 글자, 정렬 · 필터 등). plain 드롭다운은 DESIGN.md Select 예외(9차 미팅)
 // plain 글자는 fg.neutral-muted(box 값보다 한 단계 연하게), 화살표는 box와 같은 fieldIconClass
+// card(아이콘 + 글자 2줄, 임시): 고른 값을 카드처럼 다 보여 주는 입력 버튼. 계좌 · 카드처럼 로고와 보조 정보가 있는 값
+//   모서리 radius.lg(입력칸보다 한 단계 둥글게), 시트 목록 사이 4. 테두리 · 포커스 · 오류는 입력칸과 같음(stroke.neutral-weak), 주인 줄 14 굵기 600(카드 · 시트 목록 같게) · 보조 줄 body-sm
+//   기본값이 있고 바꿀 수 있는 값에 쓴다. 오른쪽 화살표로 누르면 바뀐다는 것을 알린다. 시트 목록은 ListItem md + 같은 아이콘
 // 시트 안 선택 목록은 ListItem selected(오른쪽 끝 체크: 꺼짐 · 켜짐)
-export type SelectOption = { value: string; label: React.ReactNode; disabled?: boolean };
+export type SelectOption = {
+  value: string;
+  label: React.ReactNode;
+  disabled?: boolean;
+  /** card: 앞 아이콘(은행 로고 등, Avatar sm) */
+  icon?: React.ReactNode;
+  /** card: 보조 줄(계좌 이름 등) */
+  description?: React.ReactNode;
+};
 
 export type SelectProps = FieldProps & {
   id?: string;
@@ -25,7 +36,9 @@ export type SelectProps = FieldProps & {
   placeholder?: string;
   /** 시트 제목. 없으면 label을 쓴다 */
   sheetTitle?: React.ReactNode;
-  variant?: "box" | "plain";
+  variant?: "box" | "plain" | "card";
+  /** 시트 맨 아래 보조 행동(예: "다른 계좌 추가하기") */
+  sheetFooter?: React.ReactNode;
   className?: string;
 };
 
@@ -43,8 +56,10 @@ export function Select({
   placeholder,
   sheetTitle,
   variant = "box",
+  sheetFooter,
   className,
 }: SelectProps) {
+  const usesSheet = variant !== "plain";
   const { inputId, messageId } = useFieldIds(id);
   const [open, setOpen] = useState(false);
   const [inner, setInner] = useState(defaultValue);
@@ -66,9 +81,11 @@ export function Select({
       aria-haspopup={variant === "plain" ? "menu" : "dialog"}
       aria-expanded={open}
       aria-describedby={description || (invalid && errorMessage) ? messageId : undefined}
-      onClick={variant === "box" ? () => setOpen(true) : undefined}
+      onClick={usesSheet ? () => setOpen(true) : undefined}
       className={
-        variant === "box"
+        variant === "card"
+          ? cn(fieldBoxClass({ invalid, disabled }), "gap-12 rounded-lg py-16 text-left focus-visible:outline-none active:bg-transparent-pressed")
+          : variant === "box"
           ? cn(fieldBoxClass({ invalid, disabled }), "h-(--input-height) text-left focus-visible:outline-none")
           : cn(
               "inline-flex h-(--select-plain-height) w-fit items-center gap-2 rounded-sm px-4 text-label-md active:bg-transparent-pressed disabled:text-disabled",
@@ -76,9 +93,21 @@ export function Select({
             )
       }
     >
+      {variant === "card" ? (
+        <>
+          {selected?.icon}
+          <span className="flex min-w-0 flex-1 flex-col gap-2">
+            <span className={cn("truncate text-label-md font-semibold", disabled ? "text-disabled" : selected ? "text-neutral" : "text-placeholder")}>
+              {selected ? selected.label : placeholder}
+            </span>
+            {selected?.description && <span className="truncate text-body-sm text-neutral-subtle">{selected.description}</span>}
+          </span>
+        </>
+      ) : (
       <span className={cn("min-w-0 truncate", variant === "box" && "flex-1", !selected && variant === "box" && "text-placeholder font-(--input-placeholder-font-weight)")}>
         {selected ? selected.label : placeholder}
       </span>
+      )}
       <ChevronDown aria-hidden className={cn(fieldIconClass, disabled && "text-disabled")} />
     </button>
   );
@@ -125,14 +154,19 @@ export function Select({
       ) : (
         trigger
       )}
-      {variant === "box" && (
-        <BottomSheet open={open} onOpenChange={setOpen} title={sheetTitle ?? label ?? placeholder}>
-          <ul role="listbox" aria-label={typeof label === "string" ? label : undefined} className="-mx-(--bottom-sheet-padding)">
+      {usesSheet && (
+        <BottomSheet open={open} onOpenChange={setOpen} title={sheetTitle ?? label ?? placeholder} footer={sheetFooter}>
+          <ul role="listbox" aria-label={typeof label === "string" ? label : undefined} className={cn("-mx-(--bottom-sheet-padding)", variant === "card" && "flex flex-col gap-4")}>
             {options.map((o) => {
               const isSelected = o.value === current;
               return (
                 <li key={o.value} role="option" aria-selected={isSelected} aria-disabled={o.disabled || undefined}>
-                  <ListItem title={o.label} selected={isSelected} disabled={o.disabled} onClick={() => choose(o.value)} />
+                  <ListItem
+                    size={variant === "card" ? "md" : undefined}
+                    prefix={o.icon}
+                    description={o.description}
+                    title={variant === "card" ? <span className="font-semibold">{o.label}</span> : o.label}
+                    selected={isSelected} disabled={o.disabled} onClick={() => choose(o.value)} />
                 </li>
               );
             })}
