@@ -34,7 +34,7 @@ repo/
 │  └─ figma-text-styles/  # 글자 스타일 피그마 플러그인. 피그마 앱에서 사람이 실행
 ├─ src/
 │  ├─ components/icons/fill/  # 직접 그린 Lucide 채움 아이콘 모음(`DESIGN.md` 아이콘 채움 규칙). README 표가 목록이고, 사이트 Icons 페이지와 /sync 3단계가 이 표를 읽는다
-│  ├─ components/ui/     # 컴포넌트 코드(컴포넌트 하나 = 파일 하나, cn.ts · field.tsx · press.ts · active-indicator.ts · css-var.ts는 공통 도우미)
+│  ├─ components/ui/     # 컴포넌트 코드(컴포넌트 하나 = 파일 하나, cn.ts · field.tsx · press.ts · active-indicator.ts · css-var.ts · portal-container.tsx는 공통 도우미)
 │  ├─ styles/tokens.css  # DESIGN.md에서 자동 생성
 │  ├─ styles/temp-theme.css  # 메인 컬러 · 다크모드 임시 미리보기(사이트 위 메뉴에서 고름). 정식으로 정하면 DESIGN.md로 옮기고 지운다
 │  └─ app/
@@ -80,7 +80,7 @@ repo/
 | 2단 쓰임새 이름(Semantic) | `<쓰임새>.<이름>`. 1단 색을 가리킨다. 화면·컴포넌트에는 쓰임새 이름만 쓴다. | `bg.brand-solid`, `bg.neutral-weak`, `fg.neutral`, `stroke.neutral-weak` |
 | 색 외 토큰 | `<종류>.<단계>`. 단계가 아닌 쓰임새 값은 `<종류>.<쓰임새>` | `space.4`, `radius.md`, `space.touch-min` |
 | 글자 스타일 | `<역할>-<크기>` | `title-lg`, `body-md`, `label-sm` |
-| 컴포넌트 토큰 | `<컴포넌트>-<종류>-<크기>-<상태>`. 없는 부분은 뺀다. 크기 값은 아래 "코드·피그마"의 컴포넌트 크기를 따르고, 크기가 둘 이상인 컴포넌트는 상태 토큰에도 크기를 붙인다(값이 같아도). | `button-primary-lg-pressed`, `tabs-md`, `tabs-md-unselected` |
+| 컴포넌트 토큰 | `<컴포넌트>-<종류>-<크기>-<상태>`. 없는 부분은 뺀다. 크기 값은 아래 "코드·피그마"의 컴포넌트 크기를 따르고, 크기가 둘 이상인 컴포넌트는 상태 토큰에도 크기를 붙인다(값이 같아도). | `button-primary-xl-pressed`, `tabs-md`, `tabs-md-unselected` |
 | 토큰 참조 | 중괄호로 다른 토큰을 가리킨다(W3C DTCG 방식) | `{palette.orange-600}` |
 | 피그마 Variables | 토큰 이름의 `.`을 `/`로 바꾼다 | `bg/brand-solid` |
 | 피그마 Variables 묶음 | `primitive`(기본 색표) · `theme`(테마가 바꾸는 값) · `semantic`(쓰임새 색) · `space` · `typography` 5개. `primitive`는 고르는 목록에서 숨긴다. | `semantic`의 `bg/brand-solid` |
@@ -101,7 +101,7 @@ repo/
 | 컴포넌트 파일 | kebab-case | `button.tsx` |
 | 피그마 컴포넌트 | 코드와 같은 이름. Variant 속성명·값도 코드 props와 같게 | `Button` → `variant=primary, size=md` |
 | 컴포넌트 속성 | 속성 이름 · 값이 두 단어 이상이면 camelCase. 코드 props와 피그마 Variant에 같게 쓴다. | `errorMessage` · `autoSize` · `tone=staticWhite` |
-| 컴포넌트 크기 | 줄임말 `xs` · `sm` · `md` · `lg` · `xl`. 코드 `size` 속성 · 피그마 Variant · 컴포넌트 토큰 이름에 같은 값을 쓴다. 크기가 두 가지 이상이면 기본 크기도 이름에 적고, 하나뿐이면 적지 않는다. 토큰 이름 순서는 위 "디자인 토큰"의 컴포넌트 토큰을 따른다. | `Button` `size=lg` · `button-primary-lg` · `tabs-sm` |
+| 컴포넌트 크기 | 줄임말 `xs` · `sm` · `md` · `lg` · `xl`. 코드 `size` 속성 · 피그마 Variant · 컴포넌트 토큰 이름에 같은 값을 쓴다. 크기가 두 가지 이상이면 기본 크기도 이름에 적고, 하나뿐이면 적지 않는다. 토큰 이름 순서는 위 "디자인 토큰"의 컴포넌트 토큰을 따른다. | `Button` `size=xl` · `button-primary-xl` · `tabs-sm` |
 | 브리프·평가 파일 | `YYMMDD-topic.md` | `261014-login.md` |
 | 여러 단계 흐름의 브리프 | `YYMMDD-topic-<단계 번호>-<단계 이름>.md`. 프로토타입 폴더도 같은 이름이다. 앞부분(`YYMMDD-topic`)이 같으면 같은 흐름이다. | `261112-return-1-select.md` |
 | 프로토타입 화면 | 폴더 `src/app/prototypes/YYMMDD-topic/`, 주소 `/prototypes/YYMMDD-topic`. 브리프와 같은 이름이다. 화면은 `ScreenFrame`(`prototypes/screen-frame.tsx`)으로 감싼다. 고친 화면은 버전 파일(`v0-1.tsx` · `v0-2.tsx`)로 남기고 `page.tsx`가 `versions`로 묶는다. | `/prototypes/261014-login` |

@@ -792,8 +792,8 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - 제목과 본문의 계층을 분명히 나눈다. 한 화면에서 쓰는 글자 크기는 4단계 이내다.
 - 기기 글자 크기 설정을 따르는 규칙은 `docs/UX.md` "글자 크기와 콘텐츠 길이"와 "개인 설정 존중"을 따른다
 - 라벨 굵기: `label-lg` · `label-base` · `label-md`는 700(bold)이다. Button `xl` 라벨은 18px(`label-lg`), Button `lg` · Tabs `md` 라벨은 16px(`label-base`)다. Badge 라벨 굵기는 "컴포넌트별 사용 규칙"의 Badge를 따른다.
-- `[결정 필요]` 14px · 굵기 600 글자 스타일이 없다. 임시로 `label-md`에 굵기 600을 겹쳐 쓴다(카드형 Select 주인 줄 · 시트 목록 제목 · 늘 보이는 말풍선)
-- 안내 문구는 회색(`fg.neutral-subtle`), 강조할 말은 대표 색 계열(`fg.brand-contrast`)로 쓴다. 강조하려고 글자를 키우지 않는다.
+- `[결정 필요]` 14px · 굵기 600 글자 스타일이 없다. 임시로 `label-md`에 굵기 600을 겹쳐 쓴다(카드형 Select 주인 줄 · 시트 목록 제목 · 늘 보이는 말풍선).
+- 안내 문구는 회색(`fg.neutral-subtle`)으로 쓴다. 안내 문구 · 말풍선 안에서 강조할 말은 글자를 키우지 않고 대표 색 계열(`fg.brand-contrast`)로 쓴다.
 - 16px 미만 글자에 Lc 75 미만 글자색(`fg.neutral-subtle` · `fg.critical` 등)을 쓰면 굵기 500 이상으로 쓴다. 예외: List item 보조 글자(13px 400 `fg.neutral-subtle`)는 SEED List item을 그대로 따른다.
 - `body-sm`(13px 400)은 List item 보조 글자, 입력칸 도움말 · 글자 수(`fg.neutral-muted`), Switch `sm` 라벨에만 쓴다. 입력칸 오류 문구는 `body-sm` + `fg.critical` + 굵기 500이다. 그 밖의 16px 미만 보조 글자는 `caption`을 쓴다.
 
@@ -818,10 +818,10 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | --- | --- |
 | 좌우 여백 | `space.screen-margin` 16px |
 | 위 여백 | `space.component-default` 12px |
-| 아래 여백 | 맨 아래가 배경 있는 버튼이면 `space.16` 16px, 배경 없는 글자 버튼("다음에 할게요" 등)이면 `space.8` 8px. 둘 다 + 기기 아래 안전 영역. 글자 버튼은 글자 위아래에 빈 공간이 있어 눈에 보이는 여백은 비슷해진다 |
-| 버튼 사이 | `space.12` 12px. 위아래로 쌓을 때 버튼 · 글자 버튼 모두 같다 |
+| 아래 여백 | 맨 아래가 배경 있는 버튼이면 `space.16` 16px, 배경 없는 글자 버튼("다음에 할게요" 등)이면 `space.8` 8px. 둘 다 + 기기 아래 안전 영역. 글자 버튼은 글자 위아래에 빈 공간이 있어 눈에 보이는 여백은 비슷해진다. |
+| 버튼 사이 | `space.12` 12px. 위아래로 쌓을 때 버튼 · 글자 버튼 모두 같다. |
 | 배경 | `bg.layer-default`. 구분선 · 그림자는 두지 않는다 |
-| 위쪽 흐림 | 영역의 위 여백(버튼 위)을 투명 → `bg.layer-default`로 흐리게 하고, 버튼 위 끝부터 배경색을 채운다. 스크롤한 내용이 영역 경계에서 뚝 잘려 보이지 않게 한다 |
+| 위쪽 흐림 | 영역의 위 여백(버튼 위)을 투명 → `bg.layer-default`로 흐리게 하고, 버튼 위 끝부터 배경색을 채운다. 스크롤한 내용이 영역 경계에서 뚝 잘려 보이지 않게 한다. |
 | 버튼 2개 너비 | 닫기 성격의 보조 버튼 + 채움 버튼은 3:7, 그 밖은 5:5 |
 
 - 버튼 너비는 버튼이 아니라 영역이 정한다. 버튼 1개면 영역 폭을 다 채운다.
@@ -839,7 +839,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 1 `layer-default` | 카드 · 목록 · 입력창 · 상단 바 | 면 색 + 테두리 | 없음 |
 | 2 `layer-floating` | Bottom sheet, 메뉴 | 면 색 + 그림자 | `shadow.s2` |
 | 3 | Modal(확인 요청) | 면 색 + 그림자 + 뒤 배경 `bg.overlay` | `shadow.s3` |
-| 말풍선 | 화면에 늘 보이는 흰 말풍선(Tooltip 말풍선형, 임시) | 면 색(`bg.layer-floating`) + 그림자 | `shadow.bubble` |
+| 말풍선 | 늘 보이는 말풍선 TooltipBubble의 `floating` 톤일 때만(임시). 기본 `brandWeak` 톤은 그림자가 없다 | 면 색(`bg.layer-floating`) + 그림자 | `shadow.bubble` |
 | 일시 알림 | Toast | 면 색(`bg.neutral-solid`) | 없음 |
 
 - 면 색이 바로 뒤 바탕과 같으면 `stroke.neutral-weak` 1px 테두리로 구분한다. 예: `bg.neutral-weak`(보조 버튼) · `bg.disabled` 면을 `bg.layer-basement` 위에 둘 때(모두 gray-200).
@@ -997,11 +997,11 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 버튼 2개는 5:5 |
 | Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12 · 600 |
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
-| Top bar | 높이 44 · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다 |
-| Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning · critical의 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자) 중 이름으로 정한 하나. 같은 이름은 늘 같은 색 |
+| Top bar | 높이 44 · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
+| Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning · critical의 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자) 중 이름으로 정한 하나. 같은 이름은 늘 같은 색이다. |
 | BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`, 오른쪽 작은 글자 버튼(`action`) |
-| Select 카드형(임시) | 앞 아이콘 + 글자 2줄(주인 줄 14 · 600, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이 4 |
-| 늘 보이는 말풍선 TooltipBubble(임시) | 면 `bg.brand-weak` · 그림자 없음 · 라운드 8(`radius.sm`) · 안 여백 12 × 8 · 글자 14 · 600 `fg.brand-contrast` 한 문장 · 폭은 글자만큼 · 꼬리로 가리킨다 |
+| Select 카드형(임시) | 앞 아이콘 + 글자 2줄(주인 줄 14 · 600, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이는 4다. |
+| 늘 보이는 말풍선 TooltipBubble(임시) | 기본 톤 `brandWeak`: 면 `bg.brand-weak` · 그림자 없음 · 라운드 8(`radius.sm`) · 안 여백 12 × 8 · 글자 14 · 600 `fg.brand-contrast` 한 문장 · 폭은 글자만큼 · 꼬리로 가리킨다. `floating` 톤은 흰 면 + 그림자("Elevation" 표의 말풍선)다. |
 | Spinner | `md` 40 · 두께 5(전체 페이지 로딩용), `sm` 24 · 두께 3(요소 안) |
 | Checkbox | 상자 `md` 20 · `lg` 24, 라운드 6, 체크 아이콘 12 · 14(Ghost 14 · 18), 줄 높이 32 · 36, 라벨 간격 8 |
 | Radio | 마크 `md` 20 · `lg` 24, 안쪽 점 8 · 10(비활성 10 · 12), 줄 높이 32 · 36, 라벨 간격 8 |
@@ -1099,7 +1099,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] `body-sm`(13px)은 List item 보조 글자 · 입력칸 도움말 · 글자 수 · 오류 문구 · Switch `sm` 라벨에만 쓴다
 - [ ] 입력용 Select는 Bottom sheet로 연다. 아래로 펼치는 드롭다운은 글자만 있는 작은 선택(`plain`)에만 쓴다
 - [ ] 한 화면에서 쓰는 글자 크기는 4단계 이내다
-- [ ] 강조하려고 글자를 키우지 않는다. 안내 문구는 `fg.neutral-subtle`, 강조는 `fg.brand-contrast`다.
+- [ ] 안내 문구는 `fg.neutral-subtle`이고, 안내 문구 · 말풍선 안의 강조는 글자를 키우지 않고 `fg.brand-contrast`로 한다
 - [ ] 아이콘은 Lucide만 쓴다
 
 ### 컴포넌트 · 상태

@@ -17,7 +17,7 @@ const STATES = ["정상", "기다림", "실패", "이용 불가(위치 권한 �
 
 const ATMS = [
   { name: "딸깍은행 역삼역 1번 출구", distance: "120m", hours: "24시간" },
-  { name: "딸깍은행 테헤란로지점", distance: "350m", hours: "오전 7시 ~ 밤 11시" },
+  { name: "딸깍은행 테헤란로지점", distance: "350m", hours: "오전 7시 ~ 오후 11시" },
   { name: "편의점 ATM 역삼센터점", distance: "480m", hours: "24시간" },
   { name: "딸깍은행 역삼중앙점", distance: "900m", hours: "오전 8시 ~ 오후 10시" },
 ];
@@ -49,7 +49,7 @@ export default function AtmMapScreen() {
               <Result
                 tone="neutral"
                 title="위치 권한이 꺼져 있어요"
-                description={"위치 권한을 켜면 가까운 ATM을 볼 수 있어요\n설정 > 위치에서 켤 수 있어요"}
+                description={"위치 권한을 켜면 가까운 ATM을 볼 수 있어요.\n설정 > 위치에서 켤 수 있어요."}
                 action={
                   <Button variant="outline" size="md">
                     설정 열기

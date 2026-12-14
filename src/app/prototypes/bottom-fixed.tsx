@@ -1,6 +1,6 @@
 import { cn } from "@/components/ui/cn";
 
-// 하단 고정 영역: 하단 고정 버튼(Button lg)을 화면 아래에 붙이는 배치. 컴포넌트가 아니라 배치 패턴이다(AGENTS.md "참고 라이브러리")
+// 하단 고정 영역: 하단 고정 버튼(Button xl)을 화면 아래에 붙이는 배치. 컴포넌트가 아니라 배치 패턴이다(AGENTS.md "참고 라이브러리")
 // 무엇을 둘지는 docs/PATTERNS.md "모든 화면에 공통", 여백 · 배경 · 버튼 너비 비율은 DESIGN.md "Layout"의 하단 고정 영역을 따른다
 // 버튼 1개면 폭을 다 채운다. 2개면 닫기 성격 보조 + 채움은 3:7(ratio="3:7"), 그 밖은 5:5
 // layout="stack": 꽉 찬 채움 버튼 아래에 회색 글자 버튼(TextButton neutral)을 가운데 둔다. "다음에 할게요"처럼 하지 않고 나가는 길(임시, DESIGN.md 추가 전)
@@ -20,7 +20,7 @@ export function BottomFixed({
         "fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-screen-max bg-(image:--bottom-fixed-fade) px-screen-margin pt-component-default",
         layout === "stack"
           ? "flex-col items-center gap-12 pb-(--bottom-fixed-text-bottom) *:first:w-full *:last:min-h-touch-min"
-          : cn("gap-8 pb-(--bottom-fixed-bottom)", ratio === "3:7" ? "*:first:flex-3 *:last:flex-7" : "*:flex-1"),
+          : cn("gap-12 pb-(--bottom-fixed-bottom)", ratio === "3:7" ? "*:first:flex-3 *:last:flex-7" : "*:flex-1"),
         className,
       )}
       {...props}

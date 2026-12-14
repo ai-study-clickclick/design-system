@@ -89,7 +89,7 @@ function CancelForm({ loading = false, accountError }: { loading?: boolean; acco
             <Select
               id="payout-account-select"
               variant="card"
-              sheetTitle="어느 계좌로 받을까요?"
+              sheetTitle="받을 계좌를 골라 주세요"
               options={ACCOUNTS.map((a) => ({
                 value: a.id,
                 icon: <BankAvatar bank={a.bank} />,
