@@ -9,7 +9,7 @@
 
 ## 리뷰 모드
 
-**`busy`(승인 1명)** — 9차 미팅에서 일부 인원이 제안 업무로 바쁜 기간에 쓰기로 함. 끝나면 `normal`(승인 2명)로 되돌린다(`.claude/rules/git.md` "리뷰 모드")
+**`normal`(승인 2명)** — 수진이 다시 작업할 수 있게 되어 `busy`(승인 1명)에서 되돌림. 리뷰어는 지수 · 수진을 지정한다(`.claude/rules/git.md` "리뷰 모드")
 
 ## 진행 중 · 다음 할 일
 
@@ -25,7 +25,7 @@
 - `DESIGN.md`에 남은 `[결정 필요]` 2개(글자가 아닌 요소의 대비 기준값 · neutral solid 배경)는 임시 값으로 쓰고, 팀이 정하면 1-2에서 지운다
 - Button 크기를 `xl` 56 · `lg` 48 · `md` 40 · `sm` 36 · `xs` 32로 바꿨다. 하단 고정 버튼 · 기본 크기는 `xl`이고, 토큰 이름 `button-*-lg`는 `button-*-xl`이 됐다(옛 52px `lg`). 44px보다 낮은 버튼은 누르는 영역만 44px로 넓힌다. 피그마 메인 컴포넌트는 3-2에서 맞춘다.
 - `/generate-screen` 평가(적금 해지)에서 나온 화면 규칙을 `DESIGN.md` v0.8 · `docs/WRITING.md` v0.4 · `docs/UX.md` v0.10 · `docs/PATTERNS.md` v0.4에 넣었다. 그때 만든 BodyTitle · 카드형 Select · TooltipBubble은 임시 컴포넌트이고, MVP에 넣을지 팀이 정한다. 14px · 600 글자 스타일은 `[결정 필요]`다.
-- 이 기간에는 담당자가 바빠 규칙 문서(`DESIGN.md` · `WRITING.md` · `UX.md` · `PATTERNS.md`)를 한나가 고치고, 리뷰는 지수가 한다
+- 이 기간에는 담당자가 바빠 규칙 문서(`DESIGN.md` · `WRITING.md` · `UX.md` · `PATTERNS.md`)를 한나가 고치고, 리뷰는 지수 · 수진이 한다
 - 4-3에서 프로토타입 공통 배치를 `src/app/prototypes/`에 더했다: 상태 장면 고르기(`ScreenFrame` `states`) · 하단 고정 영역(`BottomFixed`) · 이미지 자리(`ImageSlot`). 이미지 자리 모양(회색 면 `bg.neutral-muted` · `radius.lg` · 가운데 아이콘)은 임시이고, `DESIGN.md`에 정해지면 그 값으로 바꾼다.
 - 아이콘: lucide-react를 1.89로 올렸다. Lucide에 없는 채움(solid) 아이콘은 `DESIGN.md` 아이콘 채움 규칙대로 그려 `src/components/icons/fill/`에 모으고, 필요할 때 하나씩 그려 검토한 뒤 더한다. 라이브러리 Icons 페이지(`/docs/icons`)에서 보고, 피그마에는 `/sync` 3단계로 넣는다.
 - 저장소는 organization(`ai-study-clickclick/design-system`)으로 이전해 공개. main 보호: PR 필수 · 승인은 "리뷰 모드" 인원 · Squash merge만.
