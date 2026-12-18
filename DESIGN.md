@@ -719,7 +719,7 @@ components:
     countPaddingX: 5px
 ---
 
-> 상태: 초안 v0.8 · 태스크: 1-2
+> 상태: 초안 v0.9 · 태스크: 1-2
 > 이 문서는 **보이는 값**(색 · 글자 · 간격 · 모서리 · 그림자 · 움직임 · 컴포넌트 모양)을 정하는 원본이다
 > 다루는 범위: 기본 테마의 토큰과 MVP 컴포넌트 값. 다크모드와 PC↔MO 변환은 나중에 추가한다
 > 동작은 `docs/UX.md`, 문구는 `docs/WRITING.md`, 화면 유형별 구성은 `docs/PATTERNS.md`를 따른다
@@ -807,8 +807,26 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - 간격은 `spacing`의 `space.*`만 쓴다
 - 선택지(Radio · Checkbox 줄) 사이는 `space.8` 8px, 입력칸(라벨 포함 Text field · Select) 사이는 `space.24` 24px
 - 본문의 성격이 다른 영역(보여 주는 영역 · 입력 영역) 사이는 `space.32` 32px다. 무엇을 나눌지는 `docs/PATTERNS.md` "모든 화면에 공통"을 따른다.
-- 본문 큰 제목은 Top bar 아래 `space.nav-to-large-title` 40px, 제목 아래 내용과 `space.32` 32px다. 영역 제목은 아래 내용과 `space.component-default` 12px다.
+- 본문 큰 제목은 Top bar 아래 `space.nav-to-large-title` 40px, 제목 아래 내용과 `space.32` 32px다. 큰 제목이 아닌 화면은 Top bar 아래 첫 제목 · 내용까지 `space.nav-to-title` 20px다. 영역 제목은 아래 내용과 `space.component-default` 12px다.
+- 간격은 정보 사이의 관계로 고른다: 붙은 것 `space.4` · 한 묶음 안 `space.8` · 행 · 반복 `space.12` · 카드 · 영역 안 기본 여백 `space.16` · 묶음 사이 `space.24` · 구역 사이 `space.32`. 이 장과 컴포넌트 값에 없는 자리는 이 단계에서 고른다.
 - 컴포넌트 높이: Button `xl` · CTA 56px, `lg` 48px, `md` 40px, `sm` 36px, `xs` 32px, 입력창 52px. 44px보다 낮은 버튼은 누르는 영역을 44px로 넓힌다
+
+**형태별 간격**
+
+컴포넌트 안 간격은 "컴포넌트 값"과 YAML `components`가 기준이다. 이 표는 화면에서 요소와 요소 사이에 두는 간격이다.
+
+| 형태 | 간격 |
+| --- | --- |
+| 문단과 문단 사이 | `space.8` 8px |
+| 얇은 구분선(Divider) 위아래 | `space.16` 16px |
+| 같은 모양 카드가 세로로 반복될 때 | `space.12` 12px |
+| 좌우로 나란한 카드 사이 | `space.12` 12px |
+| 본문 안 버튼 위 | `space.32` 32px |
+| 글자 옆 작은 요소(작은 아이콘 등) | `space.4` 4px |
+| 제목 글자 바로 옆 배지 | `space.6` 6px |
+| 목록 글자 ~ 오른쪽 배지 | 최소 `space.12` 12px |
+| 늘 보이는 말풍선 ~ 가리키는 값 | `space.12` 12px(꼬리 포함) |
+| 탭 줄 ~ 첫 내용 | `space.16` 16px |
 
 **하단 고정 영역**
 
@@ -999,7 +1017,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
 | Top bar | 높이 44 · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
 | Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning · critical의 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자) 중 이름으로 정한 하나. 같은 이름은 늘 같은 색이다. |
-| BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`, 오른쪽 작은 글자 버튼(`action`) |
+| BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`(제목 ~ 설명 `space.6` 6px), 오른쪽 작은 글자 버튼(`action`) |
 | Select 카드형(임시) | 앞 아이콘 + 글자 2줄(주인 줄 14 · 600, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이는 4다. |
 | 늘 보이는 말풍선 TooltipBubble(임시) | 기본 톤 `brandWeak`: 면 `bg.brand-weak` · 그림자 없음 · 라운드 8(`radius.sm`) · 안 여백 12 × 8 · 글자 14 · 600 `fg.brand-contrast` 한 문장 · 폭은 글자만큼 · 꼬리로 가리킨다. `floating` 톤은 흰 면 + 그림자("Elevation" 표의 말풍선)다. |
 | Spinner | `md` 40 · 두께 5(전체 페이지 로딩용), `sm` 24 · 두께 3(요소 안) |
@@ -1112,6 +1130,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] 로딩 중인 버튼은 로딩 전과 너비가 같다
 - [ ] 채움 버튼(`button-primary-xl` · `button-primary-md` · `button-critical-xl`)은 한 화면에 하나만 둔다
 - [ ] 닫기 성격의 보조 버튼과 채움 버튼을 나란히 둘 때 너비 비율은 3:7, 그 밖의 두 버튼은 5:5로 한다
+- [ ] 화면 요소 사이 간격은 "Layout"에 정한 값(형태별 간격 표 포함)과 컴포넌트 값을 쓰고, 그 밖의 자리는 관계 단계(4 · 8 · 12 · 16 · 24 · 32)에서 고른다
 - [ ] 하단 고정 영역은 좌우 16px(`space.screen-margin`) · 위 12px(`space.component-default`) · 아래 16px(`space.16`, 맨 아래가 글자 버튼이면 8px) + 안전 영역, 버튼 사이 12px(`space.12`)이고, 배경은 `bg.layer-default`이며 구분선 · 그림자를 두지 않는다
 - [ ] 한 버튼에 앞 아이콘과 뒤 아이콘을 함께 쓰지 않는다
 - [ ] Banner는 한 화면에 하나만 둔다
