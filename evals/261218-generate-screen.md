@@ -7,7 +7,7 @@
   - #6 `/prototypes/261218-transfer-confirm` v0.1(첫 결과) ~ v0.10. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261218-transfer-confirm
   - #7 `/prototypes/261218-transfer-result` v0.1(첫 결과) ~ v0.3. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261218-transfer-result
   - #1 `/prototypes/261218-asset-home` v0.1(첫 결과) ~ v0.10. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261218-asset-home
-  - #2 `/prototypes/261221-card-history` v0.1(첫 결과) ~ v0.4. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261221-card-history
+  - #2 `/prototypes/261221-card-history` v0.1(첫 결과) ~ v0.6. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261221-card-history
 - 이번에는 규칙 문서 · 공용 부품을 고치지 않았다. 규칙과 부딪히는 피드백은 화면에만 넣거나 기록만 했다
 
 | # | 프로토타입 | 통과 못한 항목 | `/ui-review` 걸린 수 | 지난번과 비교 |
@@ -64,6 +64,8 @@
 | v0.2 | "2026년 12월"을 누르면 다른 달을 고르는 시트, 달 이동 아이콘이 Top bar 뒤로가기와 같은 24라 18로, 쓴 돈 금액 아래 구분선 | 달 고르기 Bottom sheet(누를 수 있다는 표시 ⌄ 16은 Claude가 더함), 화살표 아이콘 18, Divider line(위아래 16) |
 | v0.3 | "12월"로만, 달 고르기 표시는 면(채움) 아이콘 | 달 글자 "12월", 채운 삼각형 ▾(채움 아이콘 모음에 없어 화면 폴더에 임시로 그림) |
 | v0.4 | 시트 제목 "어느 달 내역을 볼까요?"가 가이드인지 확인 → 시트 제목 규칙이 없어 짧은 명사로 | 시트 제목 "월 선택" |
+| v0.5 | 꺾쇠(‹ ›)와 "12월" 사이가 몇인지 → 약 25 · 28(정한 값 아님, 아이콘만 18로 줄여 버튼 40 안 빈 곳이 커짐). 누르는 영역 때문에 어쩔 수 없는지 → 44를 지키고 겹치지 않는 최소는 약 19. "19로 줄여줘" | 버튼 사이 4 → 2, "12월" 버튼 안 좌우 여백 4 → 0. 왼쪽 약 19 · 오른쪽 약 23 |
+| v0.6 | 오른쪽 꺾쇠가 조금 멀어 보여 1~2px 줄이기 | "12월" 버튼 끝을 ▾ 아이콘 안 빈 곳으로 2 당김. 왼쪽 약 19 · 오른쪽 약 21, 누르는 영역 겹침 없음 |
 
 ## 2. 규칙으로 넣을 것
 
@@ -113,6 +115,7 @@
 | 15 | (#2) 기간(달) 고르기: 가운데 "12월 ▾"를 누르면 시트, 좌우 화살표로 한 달씩 이동 | `docs/PATTERNS.md` · `DESIGN.md` | 목록 구성 · Select | 내역 목록의 기간 바꾸기 모양(글자 + ▾ + 시트, 좌우 이동)을 정한다 | 패턴 담당 + 1-2 담당 |
 | 16 | (#2) 고르기 표시는 선 ⌄ 대신 채운 ▾ | `DESIGN.md` | 아이콘 채움 규칙 · Select | 누르면 시트가 열리는 글자 옆 표시는 채운 ▾로 하고, 채움 아이콘 모음에 caret-down을 더한다 | 1-2 담당 · 시스템 관리자 |
 | 17 | (#2) 목록 위 합계 아래 구분선 | `docs/PATTERNS.md` | 목록 구성 | 목록 위에 요약(합계)을 두면 요약과 목록 사이에 Divider line(위아래 16)을 둔다 | 패턴 담당 |
+| 18 | (#2) 아이콘 버튼과 글자 사이 간격이 버튼 안 빈 곳에 따라 달라짐(아이콘 18 · 버튼 40이라 눈에 보이는 간격 25). 사람은 약 19 · 21을 원함 | `DESIGN.md` · `docs/UX.md` | "Layout" 형태별 간격 · "손가락으로 쓰기 쉽게" | 본문 안 아이콘 버튼 ~ 글자 간격은 눈에 보이는 거리로 정하고, 누르는 영역(44)끼리는 겹치지 않게 붙여 둘 수 있다(최소 거리) | 1-2 담당 + UX 담당 |
 
 ## 3. 스킬 · 부품에서 나온 문제
 
