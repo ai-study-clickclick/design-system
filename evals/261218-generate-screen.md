@@ -8,7 +8,7 @@
   - #7 `/prototypes/261218-transfer-result` v0.1(첫 결과) ~ v0.3. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261218-transfer-result
   - #1 `/prototypes/261218-asset-home` v0.1(첫 결과) ~ v0.10. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261218-asset-home
   - #2 `/prototypes/261221-card-history` v0.1(첫 결과) ~ v0.6. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261221-card-history
-  - #3 `/prototypes/261221-transaction-search` v0.1(첫 결과) ~ v0.8. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261221-transaction-search
+  - #3 `/prototypes/261221-transaction-search` v0.1(첫 결과) ~ v0.9. 미리보기: https://design-system-git-chore-eval-261218-1nah.vercel.app/prototypes/261221-transaction-search
 - 이번에는 규칙 문서 · 공용 부품을 고치지 않았다. 규칙과 부딪히는 피드백은 화면에만 넣거나 기록만 했다
 
 | # | 프로토타입 | 통과 못한 항목 | `/ui-review` 걸린 수 | 지난번과 비교 |
@@ -81,6 +81,7 @@
 | v0.6 | 금액 설정 빼기, 초기화 3 : 적용하기 7 | 금액 묶음 · 거르기 뺌(브리프도), 버튼 98 : 227 |
 | v0.7 | 순서 세그먼트와 버튼이 가까운데 가이드인지 → 정한 값 없음(시트 부품 값 16). "24로" | 순서 ~ 버튼 24 |
 | v0.8 | "32로" | 순서 ~ 버튼 32 |
+| v0.9 | 검색어를 지우면(초기화) 목록이 안 나옴 → 검색어가 비면 아무것도 안 그리게 만든 Claude 실수(구성 계획에서 이 장면을 안 정함). 고른 답: 전체 거래 목록 | 검색어가 비면 조건에 맞는 거래를 모두 보임. 조건에 맞는 거래가 없으면 "조건에 맞는 거래가 없어요" + "조건 초기화" |
 
 ## 2. 규칙으로 넣을 것
 
@@ -185,5 +186,5 @@
 | 35 | (#3) 부품 | 시트 버튼 사이 8 · 내용 ~ 버튼 16이 부품 값이고 문서에 없음. 하단 고정 영역 버튼 사이는 12 | 2-2 #22와 함께 정함 |
 | 36 | (#3) 미리보기 틀 | 시트를 열면 사이트 스크롤이 막혀, 창보다 긴 기기 틀 아래(시트 버튼)를 볼 수 없음 | 시스템 관리자가 화면 틀 · 시트에서 고침 |
 | 37 | (#3) 간격 | "영역 사이 32 + Divider thick"이 구분선 포함 합인지 알 수 없어 위아래 16으로 씀 | `DESIGN.md` "Layout"에 분명히 |
-| 38 | (#3) 검색 구성 | 검색어 넣기 전 장면(최근 검색어 등) · 글자 칠 때마다 찾는지 검색 버튼으로 찾는지 · 결과 수 표시 규칙이 없음 | `docs/PATTERNS.md` · `docs/UX.md` 검색에 정함 |
+| 38 | (#3) 검색 구성 | 검색어 넣기 전 장면(최근 검색어 등) · 글자 칠 때마다 찾는지 검색 버튼으로 찾는지 · 결과 수 표시 규칙이 없음. 실제로 검색어를 지우면 목록이 사라져 사람이 헷갈려 함 | `docs/PATTERNS.md` · `docs/UX.md` 검색에 정함. 사람은 검색어가 비면 전체 목록을 원함(v0.9), 스킬 구성 계획에 "검색어 없을 때" 줄을 넣기 |
 | 39 | (#3) 환경 | 이 PC에 Node가 없어 4장 점검(tsc · eslint) · 개발 서버를 바로 못 씀. 다른 앱에 든 Node로 점검함 | 스킬 4장에 Node 없을 때 알릴 말을 넣거나, 팀 PC 설치 안내 |
