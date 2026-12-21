@@ -5,9 +5,10 @@ import * as v01 from "./v0-1";
 import * as v02 from "./v0-2";
 import * as v03 from "./v0-3";
 import * as v04 from "./v0-4";
+import * as v05 from "./v0-5";
 
 // 브리프: briefs/261221-card-history.md · 화면 성격: 목록
-// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx · v0-4.tsx). 위 막대의 "버전"으로 바꿔 비교한다
+// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx · v0-4.tsx · v0-5.tsx). 위 막대의 "버전"으로 바꿔 비교한다
 // 만든 사람: Claude가 /generate-screen 평가로 만들고, 화면 주인(브리프 owner)이 요청함. 만든 일시는 버전 파일을 처음 커밋한 시각(한국 시간)
 const BY = { author: "Claude · 요청 sujinkim77" };
 
@@ -19,6 +20,7 @@ export default function CardHistoryScreen() {
         { name: "v0.2", states: v02.STATES, render: v02.render, ...BY, createdAt: "26.12.21 11:02" },
         { name: "v0.3", states: v03.STATES, render: v03.render, ...BY, createdAt: "26.12.21 11:12" },
         { name: "v0.4", states: v04.STATES, render: v04.render, ...BY, createdAt: "26.12.21 11:14" },
+        { name: "v0.5", states: v05.STATES, render: v05.render, ...BY, createdAt: "26.12.21 11:27" },
       ]}
     />
   );
