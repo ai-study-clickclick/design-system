@@ -427,7 +427,7 @@ components:
     maxWidth: 464px
     padding: "{spacing.space.10}"
     paddingY: "{spacing.space.14}"
-  # Banner는 SEED Page Banner 값. 화면 전체 폭이라 모서리를 두지 않는다
+  # Banner는 SEED Page Banner 값. 전체 폭(full)은 모서리를 두지 않고, 둥근 배너(inset)만 banner-inset 값을 쓴다
   banner-informative:
     backgroundColor: "{colors.bg.informative-weak}"
     textColor: "{colors.fg.informative-contrast}"
@@ -446,6 +446,13 @@ components:
     paddingX: "{spacing.space.16}"
     paddingY: "{spacing.space.10}"
     gap: "{spacing.space.6}"
+  banner-inset:
+    backgroundColor: "{colors.bg.warning-weak}"
+    textColor: "{colors.fg.warning-contrast}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.radius.md}"
+    padding: "{spacing.space.16}"
+    gap: "{spacing.space.8}"
   bottom-sheet:
     backgroundColor: "{colors.bg.layer-floating}"
     textColor: "{colors.fg.neutral}"
@@ -890,7 +897,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 
 - 라운드는 컴포넌트마다 SEED 값을 쓴다. 단계 값 6 · 8 · 12 · 16 · 20 · 24px는 SEED 라운드 단계이고, `radius.base`(= `radius.lg`) 16px에서 나머지를 비율로 계산한다. 테마는 이 값만 바꾼다.
 - 기본 테마는 SEED 값을 기준으로 한다. 화면 작업에서 라운드가 작게 느껴지면 `radius.base`를 다시 정한다.
-- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` 10(`radius.base` × 0.625), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않는다.
+- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` 10(`radius.base` × 0.625), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않고, 좌우를 띄운 `inset`만 `radius.md`(12)다.
 - 면이 크고 위로 뜰수록 라운드가 커진다(Vercel Geist 참고): 배지 6 < Button `sm` 8 < Button `md` 10 < Button `lg` · 입력 · Toast 12 < Button `xl` · 카드 16 < Modal 20 < Bottom sheet 24. 같은 컴포넌트에서 크기가 작아지면 라운드도 작게 한다.
 - 웹에서는 corner smoothing 보정을 늘 적용한다: 곡선(superellipse) + 라운드 1.45배. 곡선 보정을 지원하는 브라우저에서만 1.45배로 그리고, 완전히 둥근 모서리(`radius.full`)는 보정하지 않는다. 토큰 값은 피그마와 같고 보정은 그릴 때만 한다(`src/app/globals.css`).
 - Skeleton은 글자 줄 `radius.sm`(8), 카드 · 썸네일 `radius.lg`(16), 아바타 `radius.full`이다
@@ -977,7 +984,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | 확인 요청 | Modal | `modal` |
 | 선택 목록 | Bottom sheet(행동 · 옵션 목록, 선택지가 6개 이상이면 입력 버튼으로 연다) | `bottom-sheet` |
 | 제자리 메시지 | Input · Textarea · Select의 안내 · 오류 문구 | `fg.critical` 등 |
-| 지속 안내 | Banner | `banner-informative` · `banner-critical` |
+| 지속 안내 | Banner | `banner-informative` · `banner-critical` · `banner-inset` |
 
 ### MVP 컴포넌트 37개
 
@@ -988,7 +995,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Card | `card` | |
 | Badge | `badge-brand` | 다른 톤은 "컴포넌트별 사용 규칙"의 Badge를 따른다 |
 | Toast | `toast` | |
-| Banner | `banner-informative` · `banner-critical` | |
+| Banner | `banner-informative` · `banner-critical` · `banner-inset` | |
 | Bottom sheet | `bottom-sheet` | shadcn에 없다. 당근 · 토스를 따른다. |
 | Modal | `modal` | |
 | Checkbox, Radio, Switch | `checkbox-*` · `radio-*` · `switch-*` | 선택 상태는 `bg.brand-solid`. 나머지 상태는 "상태와 피드백" 표를 따른다. |
@@ -1025,7 +1032,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Button outline | 크기 `xl` · `lg` · `md`. 크기 값은 채움 버튼과 같다. 배경 투명 · 테두리 `stroke.neutral-muted` 1px · 글자 `fg.neutral`. 눌림 `bg.transparent-pressed`. |
 | Input | 높이 52 · 라운드 12 · 좌우 16 · 글자 16 · 테두리 1px, 포커스 · 오류 2px. 라벨 굵기 600, placeholder 굵기 500, 오른쪽 아이콘 20. 지우기 버튼은 원 24 `bg.neutral-tint` · X 12 `fg.neutral-subtle` · 누르는 영역 32이고, 글자가 있을 때만 보인다 |
 | Toast | 라운드 12 · 위아래 여백 14 · 최소 높이 44 · 최대 폭 464 · 글자 14 굵기 500(`emphasis-md`) · 버튼 `xs` |
-| Banner | 좌우 여백 16 · 위아래 여백 10 · 간격 6 · 최소 높이 40 · 제목 14 bold · 내용 14 medium, 글자 · 아이콘색 `-contrast`, 모서리 없음 |
+| Banner | 좌우 여백 16 · 위아래 여백 10 · 간격 6 · 최소 높이 40 · 제목 14 bold · 내용 14 medium, 글자 · 아이콘색 `-contrast`, 모서리 없음. `inset`은 화면 좌우와 16 · Top bar와 8 띄움 · 라운드 12 · 여백 16 · 아이콘 20, 글자와 8 · 제목 14 bold ~ 내용 14(`body-md`) 4 |
 | Modal | 라운드 20 · 최대 폭 272 · 여백 20 · 제목 20 bold · 내용 16 |
 | Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 제목 20 bold(`title-md`) · 내용 ~ 버튼 32 · 버튼 2개는 5:5 |
 | Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12 · 600 |
@@ -1056,7 +1063,9 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 
 **Banner**
 
-- 화면 맨 위(상단 이미지가 있으면 그 바로 아래)에 전체 폭으로 둔다. 한 화면에 하나만 둔다.
+- 화면 맨 위(상단 이미지가 있으면 그 바로 아래)에 둔다. 한 화면에 하나만 둔다.
+- 기본은 전체 폭(`full`)이다. 점검 · 인터넷 끊김처럼 화면 전체의 상태를 알릴 때 쓴다.
+- 지금 하려는 행동을 다시 하기 전에 알아야 할 안내는 좌우를 띄운 둥근 배너(`inset`)로 둔다(예: 송금이 10초를 넘어 확인 화면으로 돌아왔을 때)
 - 화면 전체의 상태나 중요한 메시지를 알린다. 특정 입력칸이나 영역에 대한 안내는 제자리 메시지를 쓴다.
 - 톤은 neutral · informative · positive · warning · critical이다. 배경은 `bg.<톤>-weak`, 글자와 아이콘은 `fg.<톤>-contrast`를 쓴다. neutral만 글자 · 아이콘이 `fg.neutral`이다.
 - 제목은 선택이고, 쓸 때는 상태를 나타내는 짧은 말로 한다. 내용은 제목을 반복하지 않는다.

@@ -405,6 +405,14 @@
   --banner-critical-padding-x: var(--space-16);
   --banner-critical-padding-y: var(--space-10);
   --banner-critical-gap: var(--space-6);
+  --banner-inset-background-color: var(--bg-warning-weak);
+  --banner-inset-text-color: var(--fg-warning-contrast);
+  --banner-inset-typography-font-size: var(--typography-body-md-font-size);
+  --banner-inset-typography-font-weight: var(--typography-body-md-font-weight);
+  --banner-inset-typography-line-height: var(--typography-body-md-line-height);
+  --banner-inset-rounded: var(--radius-md);
+  --banner-inset-padding: var(--space-16);
+  --banner-inset-gap: var(--space-8);
   --bottom-sheet-background-color: var(--bg-layer-floating);
   --bottom-sheet-text-color: var(--fg-neutral);
   --bottom-sheet-rounded: var(--radius-2xl);
