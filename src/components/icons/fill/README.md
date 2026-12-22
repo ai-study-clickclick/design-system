@@ -49,3 +49,4 @@ Lucide에는 공식 채움(solid) 아이콘이 없어 직접 그린다. 그리�
 | smartphone | 휴대폰 | `smartphone.svg` |
 | eye | 보기 | `eye.svg` |
 | thumbs-up | 좋아요 | `thumbs-up.svg` |
+| chevron-down 변형(Lucide에 없음, 채운 삼각형) | 고르기(좌우 이동 화살표와 함께) | `caret-down.svg` |
