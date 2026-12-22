@@ -278,6 +278,7 @@ spacing:
   "space.screen-margin": 16px   # 화면 좌우 여백 (SEED global-gutter)
   "space.gutter": 16px          # SEED 모바일 gutter 16px
   "space.touch-min": 44px       # 누르는 영역 기본 크기 (docs/UX.md "손가락으로 쓰기 쉽게")
+  "space.touch-min-tight": 36px # 44로 넓히면 옆 요소와 겹치는 곳의 누르는 영역
   "space.touch-min-sm": 24px    # 공간이 부족한 곳의 누르는 영역 최소 크기
 
 shadows:
@@ -302,8 +303,8 @@ components:
   # 상태(pressed·disabled·loading·selected)는 별도 키로 둔다
   # padding은 가로 값이다. 가로·세로가 다르면 paddingX · paddingY를 함께 둔다
   # 크기는 docs/CONVENTIONS.md "코드·피그마"의 줄임말(xs · sm · md · lg · xl). 크기가 둘 이상이면 모든 크기와 상태 토큰 이름에 크기를 붙인다
-  # 값은 SEED 컴포넌트 스펙 값. Button 높이는 xl 56 · lg 48 · md 40 · sm 36 · xs 32(토스 TDS 크기 단계 참고). 44보다 낮은 버튼은 누르는 영역을 44로 넓힌다
-  # MVP 38개 중 아래에 없는 값은 "Components"의 "MVP 컴포넌트 38개" 표를 따른다
+  # 값은 SEED 컴포넌트 스펙 값. Button 높이는 xl 56 · lg 48 · md 40 · sm 36 · xs 32(토스 TDS 크기 단계 참고). 44보다 낮은 버튼은 누르는 영역만 44로 넓힌다
+  # MVP 37개 중 아래에 없는 값은 "Components"의 "MVP 컴포넌트 37개" 표를 따른다
   button-primary-xl:
     backgroundColor: "{colors.bg.brand-solid}"
     textColor: "{colors.fg.on-brand-solid}"
@@ -427,7 +428,7 @@ components:
     maxWidth: 464px
     padding: "{spacing.space.10}"
     paddingY: "{spacing.space.14}"
-  # Banner는 SEED Page Banner 값. 화면 전체 폭이라 모서리를 두지 않는다
+  # Banner는 SEED Page Banner 값. 전체 폭(full)은 모서리를 두지 않고, 둥근 배너(inset)만 banner-inset 값을 쓴다
   banner-informative:
     backgroundColor: "{colors.bg.informative-weak}"
     textColor: "{colors.fg.informative-contrast}"
@@ -446,6 +447,12 @@ components:
     paddingX: "{spacing.space.16}"
     paddingY: "{spacing.space.10}"
     gap: "{spacing.space.6}"
+  # 둥근 배너의 색은 전체 폭 배너처럼 tone을 따른다
+  banner-inset:
+    typography: "{typography.body-md}"
+    rounded: "{rounded.radius.md}"
+    padding: "{spacing.space.16}"
+    gap: "{spacing.space.8}"
   bottom-sheet:
     backgroundColor: "{colors.bg.layer-floating}"
     textColor: "{colors.fg.neutral}"
@@ -467,6 +474,12 @@ components:
     paddingY: "{spacing.space.12}"
     prefixGap: "{spacing.space.10}"
     suffixGap: "{spacing.space.6}"
+  # 정보형(variant=info): 항목 이름 - 값 한 줄. 누르는 줄의 화살표는 arrowSize
+  list-item-info:
+    minHeight: 40px
+    gap: "{spacing.space.16}"
+    suffixGap: "{spacing.space.2}"
+    arrowSize: 16px
   list-item-detail:
     textColor: "{colors.fg.neutral-subtle}"
     typography: "{typography.body-sm}"
@@ -594,6 +607,12 @@ components:
     xsRounded: "{rounded.radius.sm}"
     smHeight: 36px
     xsHeight: 32px
+  # 입력칸 지우기 버튼. 누르는 영역은 32로 넓힌다
+  input-clear:
+    size: 24px
+    iconSize: 12px
+    backgroundColor: "{colors.bg.neutral-tint}"
+    iconColor: "{colors.fg.neutral-subtle}"
   divider:
     thickHeight: "{spacing.space.10}"
     verticalWidth: 2px
@@ -689,16 +708,12 @@ components:
     valueMinWidth: 48px
     iconSize: 16px
   result:
-    screenLift: 64px
+    screenLift: 160px
     iconCircleSize: 56px
     iconSize: 28px
     iconGap: "{spacing.space.20}"
     textGap: "{spacing.space.8}"
     actionGap: "{spacing.space.24}"
-  info-list:
-    gap: "{spacing.space.12}"
-  info-row:
-    gap: "{spacing.space.16}"
   number-keypad:
     keyHeight: 56px
     iconSize: 24px
@@ -719,7 +734,7 @@ components:
     countPaddingX: 5px
 ---
 
-> 상태: 초안 v0.9 · 태스크: 1-2
+> 상태: 초안 v0.10 · 태스크: 1-2
 > 이 문서는 **보이는 값**(색 · 글자 · 간격 · 모서리 · 그림자 · 움직임 · 컴포넌트 모양)을 정하는 원본이다
 > 다루는 범위: 기본 테마의 토큰과 MVP 컴포넌트 값. 다크모드와 PC↔MO 변환은 나중에 추가한다
 > 동작은 `docs/UX.md`, 문구는 `docs/WRITING.md`, 화면 유형별 구성은 `docs/PATTERNS.md`를 따른다
@@ -750,7 +765,8 @@ components:
   - 작은 구멍은 채운 뒤에도 보이게 원본보다 조금 키운다(설정 가운데 구멍 반지름 2 → 2.5)
   - 채우면 뭉개지는 작은 디테일은 뺀다(문서의 접힌 모서리). 뺀 모양은 선 아이콘에도 똑같이 쓴다.
   - 점선처럼 끊긴 틈은 눈으로 같은 길이로 보이게 맞춘다. 바깥으로 열린 틈은 짧아 보여 조금 길게 한다(쿠폰 점선).
-  - 채울 면이 없는 아이콘(화살표 · 돋보기)은 선 아이콘을 그대로 쓴다
+  - 채울 면이 없는 아이콘(화살표 · 돋보기)은 선 아이콘을 그대로 쓴다. 예외: 고르기 표시용 채운 삼각형(`caret-down`)은 모음에 있는 것을 쓴다.
+- 고르기 표시: 누르면 드롭다운 · 시트가 열리는 글자 옆에는 선 화살표(`ChevronDown`)를 둔다. 좌우에 이동 화살표가 함께 있으면(예: 달 바꾸기 "12월") 채운 삼각형(`src/components/icons/caret-down.tsx`)을 둔다. 선 화살표 세 개가 나란하면 무엇이 이동이고 무엇이 고르기인지 헷갈린다.
 - 이 파일에 없는 토큰 · 스타일 · 컴포넌트는 만들지 않는다. 필요하면 사람에게 먼저 묻는다.
 - 기본 테마는 `theme.default`다(`brand.primary` = 주황 600, `radius.base` 16px)
 - 테마 프리셋(`theme.<name>`)은 `brand.primary`와 `radius.base` 두 값만 정한다. 나머지는 자동 계산하고 기본 토큰은 바뀌지 않는다.
@@ -788,7 +804,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 ## Typography
 
 - 글꼴은 Pretendard 하나만 쓴다. 앱 화면 전체에 웹폰트로 넣는다.
-- 위계: 화면 제목 `title-lg`, 섹션 제목 `title-md` · `title-sm`, 본문 `body-lg` · `body-md`, 목록 보조 글자 `body-sm`, 목록 · Accordion 제목 `emphasis-lg`, Banner 내용 · Toast 본문 `emphasis-md`, 보조 `caption`, 버튼 · 탭 · 라벨 `label-*`
+- 위계: 화면 제목 `title-lg`, 섹션 제목 `title-md` · `title-sm`, 본문 `body-lg` · `body-md`, 목록 보조 글자 `body-sm`, 목록 · Accordion 제목 `emphasis-lg`, 회색 카드(유의사항) 제목 `label-base` · 점 목록 `body-md`, Banner 내용 · Toast 본문 `emphasis-md`, 보조 `caption`, 버튼 · 탭 · 라벨 `label-*`
 - 제목과 본문의 계층을 분명히 나눈다. 한 화면에서 쓰는 글자 크기는 4단계 이내다.
 - 기기 글자 크기 설정을 따르는 규칙은 `docs/UX.md` "글자 크기와 콘텐츠 길이"와 "개인 설정 존중"을 따른다
 - 라벨 굵기: `label-lg` · `label-base` · `label-md`는 700(bold)이다. Button `xl` 라벨은 18px(`label-lg`), Button `lg` · Tabs `md` 라벨은 16px(`label-base`)다. Badge 라벨 굵기는 "컴포넌트별 사용 규칙"의 Badge를 따른다.
@@ -802,14 +818,15 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - **기준 화면 폭** `space.screen-width`: 375px. 좁은 화면 · 큰 글자에서의 동작은 `docs/UX.md` "글자 크기와 콘텐츠 길이"를 따른다.
 - **화면 여백** `space.screen-margin`: 16px. **간격** `space.gutter`: 16px.
 - **최대 폭** `space.screen-max`: 540px. 폭 540(Surface Duo)까지는 화면을 꽉 채우고, 더 넓은 화면에서는 콘텐츠를 늘리지 않고 가운데에 둔다.
-- **누르는 영역** `space.touch-min`: 44×44px. 공간이 부족한 곳의 최소값은 `space.touch-min-sm` 24×24px다. 언제 줄여도 되는지는 `docs/UX.md` "손가락으로 쓰기 쉽게"를 따른다.
+- **누르는 영역** `space.touch-min`: 44px. 44px로 넓히면 옆 요소의 누르는 영역과 겹치는 곳만 `space.touch-min-tight` 36px까지 줄인다. 체크박스 · 라디오 줄, 약관 줄의 화살표, 입력칸 지우기 버튼처럼 컴포넌트 값이 32px로 정해진 것은 그 값을 쓴다. 문장 속 링크처럼 더 작은 자리의 최소값은 `space.touch-min-sm` 24px다. 이 기준을 맞추려고 보이는 크기나 간격을 키우지 않는다. 언제 줄여도 되는지는 `docs/UX.md` "손가락으로 쓰기 쉽게"를 따른다.
 - 안전 영역 배치는 `docs/UX.md` "가려지면 안 되는 것"을 따른다
 - 간격은 `spacing`의 `space.*`만 쓴다
+- 새로 정하는 크기 · 간격은 8의 배수를 기본으로 한다. 맞지 않으면 4의 배수, 그래도 맞지 않으면 짝수를 쓴다. 처음부터 작은 단위로 정하지 않고, 세밀한 조정 요청을 받을 때 한 단계씩 내려간다. 홀수는 사용자가 그 값을 요청할 때만 쓴다. 이미 정한 토큰 · 컴포넌트 값은 그대로 쓴다.
 - 선택지(Radio · Checkbox 줄) 사이는 `space.8` 8px, 입력칸(라벨 포함 Text field · Select) 사이는 `space.24` 24px
 - 본문의 성격이 다른 영역(보여 주는 영역 · 입력 영역) 사이는 `space.32` 32px다. 무엇을 나눌지는 `docs/PATTERNS.md` "모든 화면에 공통"을 따른다.
 - 본문 큰 제목은 Top bar 아래 `space.nav-to-large-title` 40px, 제목 아래 내용과 `space.32` 32px다. 큰 제목이 아닌 화면은 Top bar 아래 첫 제목 · 내용까지 `space.nav-to-title` 20px다. 영역 제목은 아래 내용과 `space.component-default` 12px다.
 - 간격은 정보 사이의 관계로 고른다: 붙은 것 `space.4` · 한 묶음 안 `space.8` · 행 · 반복 `space.12` · 카드 · 영역 안 기본 여백 `space.16` · 묶음 사이 `space.24` · 구역 사이 `space.32`. 이 장과 컴포넌트 값에 없는 자리는 이 단계에서 고른다.
-- 컴포넌트 높이: Button `xl` · CTA 56px, `lg` 48px, `md` 40px, `sm` 36px, `xs` 32px, 입력창 52px. 44px보다 낮은 버튼은 누르는 영역을 44px로 넓힌다
+- 컴포넌트 높이: Button `xl` · CTA 56px, `lg` 48px, `md` 40px, `sm` 36px, `xs` 32px, 입력창 52px. 44px보다 낮은 버튼은 누르는 영역만 44px로 넓힌다. 버튼 자리를 누르는 영역만큼 따로 잡지 않는다.
 
 **형태별 간격**
 
@@ -818,7 +835,9 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 형태 | 간격 |
 | --- | --- |
 | 문단과 문단 사이 | `space.8` 8px |
-| 얇은 구분선(Divider) 위아래 | `space.16` 16px |
+| 얇은 구분선(Divider line) 위아래 | `space.16` 16px. 높이가 있는 목록 줄 옆에서는 글자가 아니라 줄 끝에서 잰다 |
+| 얇은 구분선 좌우 | 본문 여백 `space.screen-margin` 16px만큼 띄운다. 예외: 스크롤할 때 위에 고정되는 영역의 아래 선은 화면 끝까지 가도 된다 |
+| 두꺼운 구분선(Divider thick) | 위아래 `space.32` 32px, 좌우는 화면 끝까지 |
 | 같은 모양 카드가 세로로 반복될 때 | `space.12` 12px |
 | 좌우로 나란한 카드 사이 | `space.12` 12px |
 | 본문 안 버튼 위 | `space.32` 32px |
@@ -826,6 +845,9 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 제목 글자 바로 옆 배지 | `space.6` 6px |
 | 목록 글자 ~ 오른쪽 배지 | 최소 `space.12` 12px |
 | 늘 보이는 말풍선 ~ 가리키는 값 | `space.12` 12px(꼬리 포함) |
+| 늘 보이는 말풍선 ~ 아래 내용 | `space.24` 24px |
+| 시트 마지막 내용 ~ 시트 버튼 | `space.32` 32px |
+| 유의사항 점 목록의 줄 사이 | `space.8` 8px |
 | 탭 줄 ~ 첫 내용 | `space.16` 16px |
 
 **하단 고정 영역**
@@ -840,10 +862,10 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 버튼 사이 | `space.12` 12px. 위아래로 쌓을 때 버튼 · 글자 버튼 모두 같다. |
 | 배경 | `bg.layer-default`. 구분선 · 그림자는 두지 않는다 |
 | 위쪽 흐림 | 영역의 위 여백(버튼 위)을 투명 → `bg.layer-default`로 흐리게 하고, 버튼 위 끝부터 배경색을 채운다. 스크롤한 내용이 영역 경계에서 뚝 잘려 보이지 않게 한다. |
-| 버튼 2개 너비 | 닫기 성격의 보조 버튼 + 채움 버튼은 3:7, 그 밖은 5:5 |
+| 버튼 2개 너비 | 기본 5:5. 닫기 성격의 보조 버튼("닫기" · "취소") + 채움 버튼일 때만 3:7 |
 
 - 버튼 너비는 버튼이 아니라 영역이 정한다. 버튼 1개면 영역 폭을 다 채운다.
-- 글자 버튼도 높이 44px(`space.touch-min`) 영역을 잡고 그 영역부터 간격을 잰다.
+- 글자 버튼은 높이 36px 영역을 잡고 그 영역부터 간격을 잰다. 누르는 영역은 간격과 상관없이 44px로 넓힌다.
 - Bottom sheet 아래 여백도 같은 규칙이다: 맨 아래가 배경 있는 버튼이면 16px + 안전 영역.
 - 본문 맨 아래에 하단 고정 영역 높이만큼 여백을 두어 마지막 내용이 가려지지 않게 한다
 
@@ -861,6 +883,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 일시 알림 | Toast | 면 색(`bg.neutral-solid`) | 없음 |
 
 - 면 색이 바로 뒤 바탕과 같으면 `stroke.neutral-weak` 1px 테두리로 구분한다. 예: `bg.neutral-weak`(보조 버튼) · `bg.disabled` 면을 `bg.layer-basement` 위에 둘 때(모두 gray-200).
+- 배경이 회색(`bg.layer-basement`)인 화면은 Top bar와 상태 바도 같은 회색으로 한다(Top bar `tone=basement`). 화면 전체가 실패면 상단과 본문을 모두 `bg.layer-default`로 한다.
 - Skeleton은 테두리로 구분하지 않는다. 회색 바탕(`bg.layer-basement`)에 바로 두지 않고, 불러올 콘텐츠와 같은 면(Card · 목록의 `bg.layer-default`) 안에 둔다. 테두리를 두르면 빈 입력칸 · 빈 카드처럼 보인다.
 
 | 그림자 토큰 (라이트 모드) | 값 |
@@ -874,7 +897,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 
 - 라운드는 컴포넌트마다 SEED 값을 쓴다. 단계 값 6 · 8 · 12 · 16 · 20 · 24px는 SEED 라운드 단계이고, `radius.base`(= `radius.lg`) 16px에서 나머지를 비율로 계산한다. 테마는 이 값만 바꾼다.
 - 기본 테마는 SEED 값을 기준으로 한다. 화면 작업에서 라운드가 작게 느껴지면 `radius.base`를 다시 정한다.
-- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` 10(`radius.base` × 0.625), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않는다.
+- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` 10(`radius.base` × 0.625), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않고, 좌우를 띄운 `inset`만 `radius.md`(12)다.
 - 면이 크고 위로 뜰수록 라운드가 커진다(Vercel Geist 참고): 배지 6 < Button `sm` 8 < Button `md` 10 < Button `lg` · 입력 · Toast 12 < Button `xl` · 카드 16 < Modal 20 < Bottom sheet 24. 같은 컴포넌트에서 크기가 작아지면 라운드도 작게 한다.
 - 웹에서는 corner smoothing 보정을 늘 적용한다: 곡선(superellipse) + 라운드 1.45배. 곡선 보정을 지원하는 브라우저에서만 1.45배로 그리고, 완전히 둥근 모서리(`radius.full`)는 보정하지 않는다. 토큰 값은 피그마와 같고 보정은 그릴 때만 한다(`src/app/globals.css`).
 - Skeleton은 글자 줄 `radius.sm`(8), 카드 · 썸네일 `radius.lg`(16), 아바타 `radius.full`이다
@@ -961,38 +984,37 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | 확인 요청 | Modal | `modal` |
 | 선택 목록 | Bottom sheet(행동 · 옵션 목록, 선택지가 6개 이상이면 입력 버튼으로 연다) | `bottom-sheet` |
 | 제자리 메시지 | Input · Textarea · Select의 안내 · 오류 문구 | `fg.critical` 등 |
-| 지속 안내 | Banner | `banner-informative` · `banner-critical` |
+| 지속 안내 | Banner | `banner-informative` · `banner-critical` · `banner-inset` |
 
-### MVP 컴포넌트 38개
+### MVP 컴포넌트 37개
 
 | 컴포넌트 | 토큰 연결 | 비고 |
 | --- | --- | --- |
 | Button | `button-*` | variant: primary / secondary / critical / outline, 크기 `xl` · `lg` · `md` · `sm` · `xs` |
-| Input | `input` · `input-disabled` | 포커스 · 오류 상태는 "상태와 피드백" 표를 따른다 |
+| Input | `input` · `input-disabled` · `input-clear` | 포커스 · 오류 상태는 "상태와 피드백" 표를 따른다 |
 | Card | `card` | |
 | Badge | `badge-brand` | 다른 톤은 "컴포넌트별 사용 규칙"의 Badge를 따른다 |
 | Toast | `toast` | |
-| Banner | `banner-informative` · `banner-critical` | |
+| Banner | `banner-informative` · `banner-critical` · `banner-inset` | |
 | Bottom sheet | `bottom-sheet` | shadcn에 없다. 당근 · 토스를 따른다. |
 | Modal | `modal` | |
 | Checkbox, Radio, Switch | `checkbox-*` · `radio-*` · `switch-*` | 선택 상태는 `bg.brand-solid`. 나머지 상태는 "상태와 피드백" 표를 따른다. |
 | Select | `input` · `input-disabled` | 입력 버튼은 Input과 같은 크기 · 모양 · 상태를 쓴다. 목록은 Bottom sheet로 연다. |
 | Textarea | 연결 없음 | 크기는 "컴포넌트별 사용 규칙"을 따른다 |
 | Tabs | `tabs-*` | 쓰는 법은 "컴포넌트별 사용 규칙"의 Tabs를 따른다 |
-| List item | `list-item` · `list-item-detail` · `list-item-pressed` | 눌림은 `bg.transparent-pressed` |
+| List item | `list-item` · `list-item-info` · `list-item-detail` · `list-item-pressed` | variant: default(왼쪽 글자가 주인공) / info(항목 이름 - 값 한 줄). 눌림은 `bg.transparent-pressed` |
 | Top bar | `top-bar` | shadcn에 없다 |
 | Avatar, Spinner, Skeleton | `avatar` · `spinner-*` · `skeleton` | 시간 값은 "로딩과 알림 시간" 표를 따른다 |
 | Calendar · DateInput | `calendar` | 날짜 고르기 · 날짜 입력(누르면 Bottom sheet로 Calendar) |
-| SegmentedControl | `segmented-control` | 같은 내용의 기준 바꾸기(국내 / 해외 등) |
+| SegmentedControl | `segmented-control` | 2~4개 중 하나 고르기: 같은 내용의 기준 바꾸기(국내 / 해외 등) · 검색 조건 |
 | Stepper | `stepper` | 여러 단계 흐름의 진행 막대(Top bar 바로 아래) |
 | BottomNavigation | `bottom-navigation` | 앱 최상위 하단 탭 3~5개 |
-| Chip | `chip` | 필터(ChipGroup) · 금액 빠른 입력(Chip 단독) |
+| Chip | `chip` | 여러 개 고르는 검색 조건 · 필터(ChipGroup) · 금액 빠른 입력(Chip 단독) |
 | Counter | `counter` | 수량 조절(− / +) |
 | Carousel | `carousel` | 이미지 슬라이드. 점은 표시만, 넘기기는 밀기 · 끌기 · 화살표 키 |
-| IconButton · TextButton | `icon-button` · `text-button` | 아이콘만 있는 버튼(누르는 영역 44) · 글자 버튼 |
+| IconButton · TextButton | `icon-button` · `text-button` | 아이콘만 있는 버튼· 글자 버튼. 본문 안 이동 화살표(달 바꾸기 등)는 `sm`(아이콘 20)으로 Top bar 아이콘보다 작게 둔다 |
 | Divider · Accordion | `divider` | 구분선(line 1px · thick 10 · 세로 줄 · 점) · 펼치고 접는 묶음 |
 | Result | `result` | 결과 · 상태 화면 가운데 묶음(완료 · 비어 있음 · 실패) |
-| InfoRow | `info-row` · `info-list` | 라벨 - 값 한 줄 |
 | NumberKeypad | `number-keypad` | 화면 숫자 자판(간편 비밀번호 · 금액 입력) |
 | ProgressBar | `progress-bar` | 목표 달성률 · 업로드 막대(`sm` 4 · `md` 8) |
 | Tooltip | `tooltip` | 눌러서 여는 짧은 설명 말풍선 |
@@ -1008,16 +1030,17 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Button `md` | 높이 40 · 라운드 10 · 좌우 16 · 라벨 14 bold |
 | Button `sm` · `xs` | 높이 36 · 32 · 라운드 8 · 라벨 14 bold. `xs`는 Toast처럼 좁은 자리 |
 | Button outline | 크기 `xl` · `lg` · `md`. 크기 값은 채움 버튼과 같다. 배경 투명 · 테두리 `stroke.neutral-muted` 1px · 글자 `fg.neutral`. 눌림 `bg.transparent-pressed`. |
-| Input | 높이 52 · 라운드 12 · 좌우 16 · 글자 16 · 테두리 1px, 포커스 · 오류 2px. 라벨 굵기 600, placeholder 굵기 500, 오른쪽 아이콘 20 |
+| Input | 높이 52 · 라운드 12 · 좌우 16 · 글자 16 · 테두리 1px, 포커스 · 오류 2px. 라벨 굵기 600, placeholder 굵기 500, 오른쪽 아이콘 20. 지우기 버튼은 원 24 `bg.neutral-tint` · X 12 `fg.neutral-subtle` · 누르는 영역 32이고, 글자가 있을 때만 보인다 |
 | Toast | 라운드 12 · 위아래 여백 14 · 최소 높이 44 · 최대 폭 464 · 글자 14 굵기 500(`emphasis-md`) · 버튼 `xs` |
-| Banner | 좌우 여백 16 · 위아래 여백 10 · 간격 6 · 최소 높이 40 · 제목 14 bold · 내용 14 medium, 글자 · 아이콘색 `-contrast`, 모서리 없음 |
+| Banner | 좌우 여백 16 · 위아래 여백 10 · 간격 6 · 최소 높이 40 · 제목 14 bold · 내용 14 medium, 글자 · 아이콘색 `-contrast`, 모서리 없음. `inset`은 화면 좌우와 16 · Top bar와 8 띄움 · 라운드 12 · 여백 16 · 아이콘 20, 글자와 8 · 제목 14 bold ~ 내용 14(`body-md`) 4 |
 | Modal | 라운드 20 · 최대 폭 272 · 여백 20 · 제목 20 bold · 내용 16 |
-| Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 버튼 2개는 5:5 |
+| Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 제목 20 bold(`title-md`) · 내용 ~ 버튼 32 · 버튼 2개는 5:5 |
 | Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12 · 600 |
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
-| Top bar | 높이 44 · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
+| List item `info` | 줄 높이 40 · 줄 사이 0 · 항목 이름 14(`body-md`, `fg.neutral-muted`) · 값 14(`body-md`, `fg.neutral`) 오른쪽 정렬 · 화살표 16, 글자와 2 · 합계 줄(`emphasis`)은 항목 이름 16 bold(`label-base`) · 값 18 bold(`title-sm`), 둘 다 `fg.neutral` |
+| Top bar | 높이 44 · 제목은 가운데 18(`title-sm`). 뒤로가기 · 닫기가 없는 첫 화면은 왼쪽 24(`title-lg`)이고 줄 아래쪽에 맞춘다(`align=left`) · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
 | Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning · critical의 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자) 중 이름으로 정한 하나. 같은 이름은 늘 같은 색이다. |
-| BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`(제목 ~ 설명 `space.6` 6px), 오른쪽 작은 글자 버튼(`action`) |
+| BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`(제목 ~ 설명 `space.6` 6px), 기본 왼쪽 정렬 · 상품 그림이 있는 상세 요약만 가운데(`align=center`), 오른쪽 작은 글자 버튼(`action`) |
 | Select 카드형(임시) | 앞 아이콘 + 글자 2줄(주인 줄 14 · 600, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이는 4다. |
 | 늘 보이는 말풍선 TooltipBubble(임시) | 기본 톤 `brandWeak`: 면 `bg.brand-weak` · 그림자 없음 · 라운드 8(`radius.sm`) · 안 여백 12 × 8 · 글자 14 · 600 `fg.brand-contrast` 한 문장 · 폭은 글자만큼 · 꼬리로 가리킨다. `floating` 톤은 흰 면 + 그림자("Elevation" 표의 말풍선)다. |
 | Spinner | `md` 40 · 두께 5(전체 페이지 로딩용), `sm` 24 · 두께 3(요소 안) |
@@ -1025,9 +1048,11 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Radio | 마크 `md` 20 · `lg` 24, 안쪽 점 8 · 10(비활성 10 · 12), 줄 높이 32 · 36, 라벨 간격 8 |
 | Switch | 트랙 `sm` 26×16 · `md` 38×24 · `lg` 52×32, 손잡이 12 · 20 · 26, 트랙 안 여백 2 · 2 · 3, 줄 높이 24 · 24 · 32, 라벨 간격 6 · 8 · 10 |
 | Skeleton | 라운드 8 · 16 · full |
-| Card | 라운드 16 · 여백 16 · 배경 `bg.layer-default` · 테두리 `stroke.neutral-weak` 1px · 그림자 없음 · 안 이미지 라운드 `radius.sm` |
+| Result | 제목 24(`title-lg`) · 설명 14(`body-md`). 감싸는 영역 아래 여백 160으로 가운데보다 80 위에 둔다. 하단 고정 버튼이 없는 화면은 그 영역 높이만큼 여백을 더해 같은 높이에 놓는다. |
+| Card `weak` | 라운드 12(`radius.md`) · 여백 16 · 배경 `bg.neutral-weak` · 테두리 없음 · 제목 16(`label-base`) ~ 내용 8 |
+| Card | 제목 18(`title-sm`) · 라운드 16 · 여백 16 · 배경 `bg.layer-default` · 테두리 `stroke.neutral-weak` 1px · 그림자 없음 · 안 이미지 라운드 `radius.sm` |
 
-- 위 표에 없는 MVP 38개의 세부 값(크기 · 간격 · 색)은 YAML `components`의 "위에 없는 MVP 컴포넌트 값" 묶음이 기준이다
+- 위 표에 없는 MVP 37개의 세부 값(크기 · 간격 · 색)은 YAML `components`의 "위에 없는 MVP 컴포넌트 값" 묶음이 기준이다
 
 ### 컴포넌트별 사용 규칙
 
@@ -1038,7 +1063,9 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 
 **Banner**
 
-- 화면 맨 위(상단 이미지가 있으면 그 바로 아래)에 전체 폭으로 둔다. 한 화면에 하나만 둔다.
+- 화면 맨 위(상단 이미지가 있으면 그 바로 아래)에 둔다. 한 화면에 하나만 둔다.
+- 기본은 전체 폭(`full`)이다. 점검 · 인터넷 끊김처럼 화면 전체의 상태를 알릴 때 쓴다.
+- 지금 하려는 행동을 다시 하기 전에 알아야 할 안내는 좌우를 띄운 둥근 배너(`inset`)로 둔다(예: 송금이 10초를 넘어 확인 화면으로 돌아왔을 때)
 - 화면 전체의 상태나 중요한 메시지를 알린다. 특정 입력칸이나 영역에 대한 안내는 제자리 메시지를 쓴다.
 - 톤은 neutral · informative · positive · warning · critical이다. 배경은 `bg.<톤>-weak`, 글자와 아이콘은 `fg.<톤>-contrast`를 쓴다. neutral만 글자 · 아이콘이 `fg.neutral`이다.
 - 제목은 선택이고, 쓸 때는 상태를 나타내는 짧은 말로 한다. 내용은 제목을 반복하지 않는다.
@@ -1047,9 +1074,18 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 **Select**
 
 - 입력용 Select는 입력 버튼(고른 값만 보임)을 누르면 Bottom sheet로 선택 목록이 열린다. 입력창 아래로 펼치는 드롭다운은 쓰지 않는다.
-- 예외: 글자만 있는 작은 선택(정렬 · 기간처럼 테두리 없는 `plain`)은 버튼 아래 작은 드롭다운으로 연다. 최소 폭 120 · 줄 높이 40 · 고른 항목 `fg.brand-contrast` + 체크.
+- 고를 조건이 2개 이상이면(기간 + 유형 + 순서 등) 드롭다운을 나란히 두지 않고 글자 버튼 하나로 묶어 시트로 연다. 시트 구성은 `docs/PATTERNS.md` "검색 조건 시트"를 따른다.
+- 예외: 고를 조건이 1개이고 글자만 있는 작은 선택(정렬 · 기간처럼 테두리 없는 `plain`)이면 버튼 아래 작은 드롭다운으로 연다. 버튼 글자는 보통 굵기(`body-md`) · 최소 폭 120 · 줄 높이 40 · 고른 항목 `fg.brand-contrast` + 체크.
 
 **Select 카드형 (임시)**
+
+- 계좌 고르기는 자리에 따라 모양을 고른다
+
+  | 자리 | 모양 |
+  | --- | --- |
+  | 계좌 고르기가 화면의 주요 할 일(해지할 때 받을 계좌 등) | 카드형 Select |
+  | 정보 목록 안의 한 줄(송금 확인의 보내는 계좌 등) | List item `info` + 화살표 |
+  | 화면 맨 위 요약(거래 검색의 통장 등) | 글자 + 선 화살표 |
 
 - 기본값이 있고 바꿀 수 있는 값 중 로고 · 보조 정보가 있는 것(계좌 · 카드)에 쓴다. 고른 값을 다 보여 주고, 누르면 같은 아이콘의 List item `md` 목록이 Bottom sheet로 열린다. 따로 "바꾸기" 버튼을 두지 않는다.
 - 시트 맨 아래 보조 행동("다른 계좌 추가하기")은 꽉 찬 폭 secondary `md`로 CTA보다 약하게 둔다
@@ -1058,6 +1094,16 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 
 - Tooltip은 눌러서 여는 짧은 설명이다. 늘 보이는 말풍선(TooltipBubble)은 꼭 알아야 할 손해 · 조건이나 도움 되는 정보 · 혜택을 강조할 때 한 화면에 1개만 쓴다.
 - 가리키는 값 바로 아래 12px, 그 값 쪽 끝에 붙이고 꼬리로 가리킨다. 강조는 글자 크기가 아니라 색으로 한다.
+
+**Divider**
+
+- thick은 화면의 큰 영역(보여 주는 영역 · 입력 영역, 요약 · 자세한 정보)을 나눈다. line은 목록이 이어지는 화면에서 묶음을 나눈다.
+- 검색창처럼 테두리가 있고 폭을 다 채우는 요소 위에는 구분선을 두지 않는다. 위 내용과 성격이 다르면 `space.32` 32px로 띄운다.
+
+**List item**
+
+- 누르면 시트가 열리는 줄도 다른 화면으로 가는 줄과 같은 화살표(`ChevronRight`)를 쓴다
+- `info`는 확인 · 결과 · 상세처럼 항목 이름과 값을 나란히 보여 주는 줄에 쓴다. 합계 줄은 강조(`emphasis`)로 한다.
 
 **Badge**
 
@@ -1115,26 +1161,31 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] `fg.brand-contrast`(Lc 66.0)를 두 줄 이상 본문 문장에 쓰지 않는다. 본문은 `fg.neutral`이다.
 - [ ] 흰 배경 위 Lc 75 미만 글자색(`fg.neutral-subtle` · `fg.brand-contrast` · `fg.warning` · `fg.positive` · `fg.informative` · `fg.critical`)은 16px 미만이면 굵기 500 이상으로 쓴다. List item 보조 글자(13px 400)는 예외다.
 - [ ] `body-sm`(13px)은 List item 보조 글자 · 입력칸 도움말 · 글자 수 · 오류 문구 · Switch `sm` 라벨에만 쓴다
-- [ ] 입력용 Select는 Bottom sheet로 연다. 아래로 펼치는 드롭다운은 글자만 있는 작은 선택(`plain`)에만 쓴다
+- [ ] 입력용 Select는 Bottom sheet로 연다. 아래로 펼치는 드롭다운은 고를 조건이 1개인 글자만 있는 작은 선택(`plain`)에만 쓴다
 - [ ] 한 화면에서 쓰는 글자 크기는 4단계 이내다
 - [ ] 안내 문구는 `fg.neutral-subtle`이고, 안내 문구 · 말풍선 안의 강조는 글자를 키우지 않고 `fg.brand-contrast`로 한다
-- [ ] 아이콘은 Lucide만 쓴다
+- [ ] 아이콘은 Lucide만 쓴다. Lucide에 없는 것은 `src/components/icons/`에 있는 아이콘(채움 모음 · 채운 삼각형)만 쓴다
 
 ### 컴포넌트 · 상태
 
-- [ ] 누르는 영역이 공간이 부족한 곳에서도 `space.touch-min-sm`(24×24px) 이상이다
+- [ ] 누르는 영역이 44px 이상이다. 옆 요소와 겹치는 곳은 36px 이상, 컴포넌트 값이 32px로 정해진 것은 32px, 문장 속 링크처럼 더 작은 자리는 `space.touch-min-sm`(24px) 이상이다
+- [ ] 누르는 영역을 맞추려고 보이는 크기나 요소 사이 간격을 키우지 않았다
+- [ ] 새로 정한 크기 · 간격이 8의 배수, 안 되면 4의 배수나 짝수다. 홀수는 요청받은 값뿐이다
+- [ ] 두꺼운 구분선은 화면 좌우 끝까지, 얇은 구분선은 본문 여백 안쪽에 있다(스크롤할 때 고정되는 영역의 선은 예외)
+- [ ] 배경이 회색인 화면은 Top bar와 상태 바도 같은 회색이다
+- [ ] 좌우 이동 화살표가 있는 고르기 글자 옆은 채운 삼각형, 그 밖의 고르기 표시는 선 화살표다
 - [ ] 면 색과 바로 뒤 바탕 색이 같으면 `stroke.neutral-weak` 1px 테두리로 구분한다
 - [ ] Skeleton에 테두리를 두르지 않고, `bg.layer-basement` 위에 바로 두지 않는다
 - [ ] 눌림은 `-pressed` 토큰과 150ms 줄어듦으로 표현한다
 - [ ] 비활성 요소에 눌림 · 선택 모양을 겹쳐 쓰지 않는다
 - [ ] 로딩 중인 버튼은 로딩 전과 너비가 같다
 - [ ] 채움 버튼(`button-primary-xl` · `button-primary-md` · `button-critical-xl`)은 한 화면에 하나만 둔다
-- [ ] 닫기 성격의 보조 버튼과 채움 버튼을 나란히 둘 때 너비 비율은 3:7, 그 밖의 두 버튼은 5:5로 한다
+- [ ] 나란한 두 버튼의 너비는 5:5다. 하단 고정 영역에서 닫기 성격의 보조 버튼과 채움 버튼일 때만 3:7로 한다
 - [ ] 화면 요소 사이 간격은 "Layout"에 정한 값(형태별 간격 표 포함)과 컴포넌트 값을 쓰고, 그 밖의 자리는 관계 단계(4 · 8 · 12 · 16 · 24 · 32)에서 고른다
 - [ ] 하단 고정 영역은 좌우 16px(`space.screen-margin`) · 위 12px(`space.component-default`) · 아래 16px(`space.16`, 맨 아래가 글자 버튼이면 8px) + 안전 영역, 버튼 사이 12px(`space.12`)이고, 배경은 `bg.layer-default`이며 구분선 · 그림자를 두지 않는다
 - [ ] 한 버튼에 앞 아이콘과 뒤 아이콘을 함께 쓰지 않는다
 - [ ] Banner는 한 화면에 하나만 둔다
 - [ ] 늘 보이는 말풍선(TooltipBubble)은 한 화면에 하나만 둔다
-- [ ] 계좌 · 카드처럼 기본값이 있는 값은 카드형 Select로 보이고, 따로 "바꾸기" 버튼이 없다
+- [ ] 계좌 고르기는 자리에 맞는 모양이고(주요 할 일은 카드형 Select, 정보 목록 안은 List item `info`, 화면 맨 위 요약은 글자 + 선 화살표), 따로 "바꾸기" 버튼이 없다
 - [ ] Bottom sheet 안 고르기 목록은 List item `md`이고, 맨 아래 보조 행동은 secondary `md`다
 - [ ] 닫을 수 있는 Banner에 경고 · 오류를 담지 않는다

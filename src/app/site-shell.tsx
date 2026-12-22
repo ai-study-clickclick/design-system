@@ -48,7 +48,7 @@ export default function SiteShell({ screens, children }: { screens: string[]; ch
             aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="-ml-8 flex size-touch-min items-center justify-center rounded-sm hover:bg-transparent-pressed md:hidden"
+            className="-ml-8 flex size-touch-min-tight items-center justify-center rounded-sm hover:bg-transparent-pressed md:hidden"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -63,7 +63,7 @@ export default function SiteShell({ screens, children }: { screens: string[]; ch
                   key={s.key}
                   href={s.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-touch-min items-center whitespace-nowrap rounded-sm px-12 hover:bg-transparent-pressed ${
+                  className={`flex min-h-touch-min-tight items-center whitespace-nowrap rounded-sm px-12 hover:bg-transparent-pressed ${
                     active ? "text-label-md text-neutral" : "text-body-md text-neutral-muted"
                   }`}
                 >

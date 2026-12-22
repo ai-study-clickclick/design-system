@@ -31,6 +31,7 @@ const banks = [
 ];
 
 export function InputStates() {
+  const [query, setQuery] = useState("김하늘");
   return (
     <Grid>
       <Phone label="기본 · 도움말">
@@ -50,6 +51,9 @@ export function InputStates() {
       </Phone>
       <Phone label="prefix · 아이콘 · 검색(라벨 없음)">
         <Input aria-label="검색" placeholder="은행 · 증권사 이름" prefix={<Search className="size-20" aria-hidden />} />
+      </Phone>
+      <Phone label="onClear · 지우기 버튼(글자가 있을 때만)">
+        <Input aria-label="받는 사람 검색" placeholder="받는 사람 이름" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery("")} prefix={<Search className="size-20" aria-hidden />} />
       </Phone>
     </Grid>
   );
@@ -321,14 +325,14 @@ export function ChipDemo() {
   const [amount, setAmount] = useState(0);
   return (
     <Board column>
-      <Part title='ChipGroup type="single" · variant="solid" · 탭처럼 하나만 고르기(기간 필터)'>
+      <Part title='ChipGroup type="multiple" · variant="outline" · 여러 개 고르기(거래 종류 필터)'>
         <Example label='layout="wrap"'>
-          <ChipGroup type="single" defaultValue="1m" aria-label="조회 기간">
+          <ChipGroup type="multiple" defaultValue={["in"]} aria-label="거래 종류">
             {[
-              ["1w", "1주일"],
-              ["1m", "1개월"],
-              ["3m", "3개월"],
-              ["6m", "6개월"],
+              ["in", "입금"],
+              ["out", "출금"],
+              ["auto", "자동이체"],
+              ["card", "카드 결제"],
             ].map(([v, l]) => (
               <ChipGroupItem key={v} value={v}>
                 {l}

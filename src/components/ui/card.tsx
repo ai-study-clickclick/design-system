@@ -1,15 +1,17 @@
 import { cn } from "./cn";
 
 // Card: 사진이 주인 항목이나 묶음을 담는 면. shadcn 구조 그대로
-// 라운드 16 · 여백 16 · bg.layer-default · stroke.neutral-weak 1px · 그림자 없음
-export type CardProps = React.ComponentProps<"div">;
+// variant default · weak(회색 카드, 테두리 없음. 유의사항처럼 꼭 확인할 짧은 안내를 화면 아래쪽에 묶는다)
+// 라운드 16(weak 12) · 여백 16 · bg.layer-default · stroke.neutral-weak 1px · 그림자 없음
+export type CardProps = React.ComponentProps<"div"> & { variant?: "default" | "weak" };
 
-export function Card({ className, ...props }: CardProps) {
+export function Card({ variant = "default", className, ...props }: CardProps) {
   return (
     <div
       data-slot="card"
       className={cn(
-        "flex flex-col gap-16 rounded-lg border border-neutral-weak bg-layer-default p-16 text-neutral",
+        "flex flex-col p-16 text-neutral",
+        variant === "weak" ? "gap-8 rounded-md bg-neutral-weak" : "gap-16 rounded-lg border border-neutral-weak bg-layer-default",
         className,
       )}
       {...props}

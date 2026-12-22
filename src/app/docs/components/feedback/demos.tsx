@@ -15,6 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { Tooltip } from "@/components/ui/tooltip";
+import { TopBar, TopBarBackButton } from "@/components/ui/top-bar";
 import { Board, Example, Grid, Part, Phone } from "../gallery";
 
 export function ModalDemo() {
@@ -109,7 +110,7 @@ export function BottomSheetDemo() {
       </BottomSheet>
       <BottomSheet
         trigger={<Button size="md" variant="secondary">닫기 · 버튼 2개(5:5)</Button>}
-        title="이체 시간 바꾸기"
+        title="이체 시간"
         showCloseButton
         footer={
           <>
@@ -211,6 +212,15 @@ export function BannerDemo() {
       <Phone label='tone="neutral" · dismissible'>
         <Banner tone="neutral" description="새로운 송금 화면을 써 보세요" dismissible />
       </Phone>
+      <Phone label='variant="inset" · tone="warning" · 송금이 10초를 넘어 확인 화면으로 돌아왔을 때' bare>
+        <TopBar title="송금 확인" left={<TopBarBackButton />} />
+        <Banner variant="inset" tone="warning" title="보냈는지 확인하고 있어요" description="다시 보내기 전에 거래내역을 확인해 주세요" />
+        <h3 className="px-screen-margin py-24 text-title-lg text-neutral">
+          김딸깍님에게 50,000원을
+          <br />
+          보낼게요
+        </h3>
+      </Phone>
     </Grid>
   );
 }
@@ -268,8 +278,11 @@ export function ResultDemo() {
         <div className="flex flex-1 flex-col justify-center px-16 pb-(--result-screen-lift)">
           <Result title="50,000원을 보냈어요" description={"김딸깍님 국민은행 계좌로\n바로 입금돼요"} />
         </div>
-        <div className="px-16 pt-component-default pb-16">
-          <Button className="w-full">확인</Button>
+        <div className="flex gap-12 px-16 pt-component-default pb-16">
+          <Button variant="secondary" className="flex-1">
+            공유
+          </Button>
+          <Button className="flex-1">홈으로 가기</Button>
         </div>
       </Phone>
       <Phone label='tone="neutral" · 비어 있음'>
@@ -341,9 +354,9 @@ export function TooltipDemo() {
           </span>
         </Example>
         <Example label='side="bottom" · align="start"'>
-          <Tooltip content="여기서 계좌를 바꿀 수 있어요" side="bottom" align="start">
+          <Tooltip content="하루 1,000만 원까지 올릴 수 있어요" side="bottom" align="start">
             <Button size="sm" variant="secondary">
-              계좌 바꾸기
+              한도 올리기
             </Button>
           </Tooltip>
         </Example>

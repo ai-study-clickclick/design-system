@@ -39,8 +39,9 @@ export function Agreement({ items, value, onValueChange, allLabel = "전체 동�
               onCheckedChange={(v) => toggle(item.id, v === true)}
               className="min-w-0 flex-1"
             />
+            {/* 줄 높이 32가 붙어 있어 누르는 영역을 위아래로 넓히지 않는다 */}
             {item.onView && (
-              <IconButton size="sm" aria-label={`${item.label} 보기`} onClick={item.onView}>
+              <IconButton size="sm" className="before:inset-y-0" aria-label={`${item.label} 보기`} onClick={item.onView}>
                 <ChevronRight aria-hidden className="text-neutral-subtle" />
               </IconButton>
             )}

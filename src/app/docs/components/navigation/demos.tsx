@@ -47,6 +47,20 @@ export function TopBarDemo() {
       <Phone label="닫기(위로 덮은 화면 · 완료 화면)" bare>
         <TopBar title="송금 완료" right={<TopBarCloseButton />} />
       </Phone>
+      <Phone label='align="left" · 뒤로가기가 없는 첫 화면' bare>
+        <TopBar
+          title="홈"
+          align="left"
+          right={
+            <TopBarIconButton aria-label="설정">
+              <Settings aria-hidden />
+            </TopBarIconButton>
+          }
+        />
+      </Phone>
+      <Phone label='tone="basement" · 배경이 회색인 화면' bare>
+        <TopBar title="홈" align="left" tone="basement" />
+      </Phone>
       <Phone label="제목 없음 · 뒤로가기만" bare>
         <TopBar left={<TopBarBackButton />} />
       </Phone>
@@ -102,6 +116,7 @@ export function SegmentedControlDemo() {
     { value: "3m", label: "3개월" },
     { value: "6m", label: "6개월" },
   ];
+  const four = [...three, { value: "custom", label: "직접 입력" }];
   return (
     <Board column>
       <Part title="size=md · 높이 44 · 놓인 자리 폭을 똑같이 나눔" column>
@@ -113,6 +128,11 @@ export function SegmentedControlDemo() {
         <Example label="3개" grow>
           <div className="w-(--gallery-content-width)">
             <SegmentedControl aria-label="조회 기간" options={three} />
+          </div>
+        </Example>
+        <Example label="4개(최대)" grow>
+          <div className="w-(--gallery-content-width)">
+            <SegmentedControl aria-label="조회 기간" options={four} />
           </div>
         </Example>
       </Part>

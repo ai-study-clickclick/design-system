@@ -33,6 +33,7 @@ repo/
 │  ├─ build-lucide-meta.mjs  # Lucide 원본 저장소의 카테고리 · 태그 → 사이트 Icons 페이지용 `src/app/docs/icons/lucide-meta.json`. lucide-react 판을 올릴 때 다시 실행
 │  └─ figma-text-styles/  # 글자 스타일 피그마 플러그인. 피그마 앱에서 사람이 실행
 ├─ src/
+│  ├─ components/icons/caret-down.tsx  # 화면에서 쓰는 채운 삼각형(좌우 이동 화살표가 있는 고르기 표시)
 │  ├─ components/icons/fill/  # 직접 그린 Lucide 채움 아이콘 모음(`DESIGN.md` 아이콘 채움 규칙). README 표가 목록이고, 사이트 Icons 페이지와 /sync 3단계가 이 표를 읽는다
 │  ├─ components/ui/     # 컴포넌트 코드(컴포넌트 하나 = 파일 하나, cn.ts · field.tsx · press.ts · active-indicator.ts · css-var.ts · portal-container.tsx는 공통 도우미)
 │  ├─ styles/tokens.css  # DESIGN.md에서 자동 생성

@@ -11,7 +11,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardHeading, CardImageSlot, CardTitle } from "@/components/ui/card";
 import { IconButton } from "@/components/ui/icon-button";
-import { InfoList, InfoRow } from "@/components/ui/info-row";
 import { ListItem } from "@/components/ui/list-item";
 import { NotificationBadge } from "@/components/ui/notification-badge";
 import { Board, Example, Grid, Part, Phone, fakeLogos } from "../gallery";
@@ -29,6 +28,15 @@ function ImagePlaceholder({ label }: { label: string }) {
 export function CardDemo() {
   return (
     <Grid>
+      <Phone label='variant="weak" · 유의사항(꼭 확인할 짧은 안내)'>
+        <Card variant="weak">
+          <h3 className="text-label-base">유의사항</h3>
+          <ul className="flex list-disc flex-col gap-8 pl-16 text-body-md text-neutral-muted">
+            <li>중간에 해지하면 약속한 금리보다 낮은 금리가 적용돼요</li>
+            <li>우대 금리는 만기까지 유지해야 받을 수 있어요</li>
+          </ul>
+        </Card>
+      </Phone>
       <Phone label="기본 · 제목 + 부제">
         <Card>
           <CardHeading>
@@ -149,6 +157,21 @@ export function ListItemDemo() {
             <ListItem size="md" title="스타벅스" description="오전 8:42 · 체크카드" prefix={<Avatar size="sm" src={fakeLogos.coffee} fallback="스" />} suffix={<span className="text-label-base">-5,600원</span>} onClick={() => {}} />
             <ListItem size="md" title="김딸깍" description="오전 11:05 · 이체" prefix={<Avatar size="sm" src={fakeLogos.person} fallback="김" />} suffix={<span className="text-label-base text-informative">+30,000원</span>} onClick={() => {}} />
             <ListItem size="md" title="딸깍 적금" description="오후 1:00 · 자동이체" prefix={<Avatar size="sm" src={fakeLogos.saving} fallback="적" />} suffix={<span className="text-label-base">-200,000원</span>} onClick={() => {}} />
+          </div>
+        </Phone>
+        <Phone label='variant="info" · 거래 상세(보기만 하는 줄)' bare>
+          <div className="py-8">
+            <ListItem variant="info" title="받는 분" suffix="김딸깍" />
+            <ListItem variant="info" title="받는 계좌" suffix="국민은행 123-456-789012" />
+            <ListItem variant="info" title="보낸 날짜" suffix="12월 1일 오후 2:14" />
+          </div>
+        </Phone>
+        <Phone label='variant="info" · 누르는 줄(withArrow) · 합계(emphasis)' bare>
+          <div className="py-8">
+            <ListItem variant="info" title="보내는 계좌" suffix="생활비 통장" withArrow onClick={() => {}} />
+            <ListItem variant="info" title="내 통장 표기" suffix="김딸깍" withArrow onClick={() => {}} />
+            <Divider className="mx-16 my-16 w-auto" />
+            <ListItem variant="info" title="결제 금액" suffix="30,000원" emphasis />
           </div>
         </Phone>
         <Phone label="메뉴 목록" bare>
@@ -304,30 +327,6 @@ export function CarouselDemo() {
             </div>
           ))}
         </Carousel>
-      </Phone>
-    </Grid>
-  );
-}
-
-export function InfoRowDemo() {
-  return (
-    <Grid>
-      <Phone label="거래 상세 · 라벨 - 값">
-        <InfoList>
-          <InfoRow label="받는 분" value="김딸깍" />
-          <InfoRow label="받는 계좌" value="국민은행 123-456-789012" />
-          <InfoRow label="보낸 날짜" value="12월 1일 오후 2:14" />
-          <InfoRow label="메모" value="점심값 고마워" />
-        </InfoList>
-      </Phone>
-      <Phone label="결제 확인 · 합계는 emphasis + 구분선">
-        <InfoList>
-          <InfoRow label="상품 금액" value="32,000원" />
-          <InfoRow label="배송비" value="3,000원" />
-          <InfoRow label="할인" value="-5,000원" />
-          <Divider />
-          <InfoRow label="결제 금액" value="30,000원" emphasis />
-        </InfoList>
       </Phone>
     </Grid>
   );

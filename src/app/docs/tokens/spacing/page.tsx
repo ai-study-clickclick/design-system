@@ -15,6 +15,7 @@ const usage: Record<string, string> = {
   "space.screen-margin": "화면 좌우 여백",
   "space.gutter": "칸 사이 간격",
   "space.touch-min": "누르는 영역 기본 크기",
+  "space.touch-min-tight": "옆 요소와 겹치는 곳의 누르는 영역",
   "space.touch-min-sm": "공간이 부족한 곳의 누르는 영역 최소 크기",
 };
 

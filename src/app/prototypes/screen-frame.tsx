@@ -153,7 +153,7 @@ export default function ScreenFrame(props: ScreenFrameProps) {
           style={{ "--frame-w": `${size.w}px` } as React.CSSProperties}
         >
           <div
-            className="flex min-h-[calc(100vh-56px)] flex-col bg-layer-default md:h-[var(--frame-h)] md:min-h-0 md:overflow-hidden md:rounded-lg md:border md:border-neutral-weak"
+            className="flex min-h-[calc(100vh-56px)] flex-col bg-layer-default has-[[data-slot=top-bar][data-tone=basement]]:bg-layer-basement md:h-[var(--frame-h)] md:min-h-0 md:overflow-hidden md:rounded-lg md:border md:border-neutral-weak"
             style={{ "--frame-h": `${size.h}px` } as React.CSSProperties}
           >
             {chrome !== "none" && <StatusBar />}
@@ -233,8 +233,9 @@ export default function ScreenFrame(props: ScreenFrameProps) {
 // 기기 화면 그림. 앱 화면이 아니라 미리보기용이라 토큰 예외(사이트 틀)
 function StatusBar() {
   // iPhone 13 mini(375 × 812) 기준: 상태 바 50pt, 시간은 왼쪽 귀 가운데, 셀룰러 · Wi-Fi · 배터리는 오른쪽 귀 가운데
+  // 바탕색은 틀을 따른다. Top bar가 회색(tone="basement")이면 틀 바탕도 회색이라 상태 바까지 같은 색이 된다
   return (
-    <div aria-hidden className="hidden h-[50px] shrink-0 items-center justify-between bg-layer-default pt-[4px] pr-[26px] pl-[38px] text-neutral md:flex">
+    <div aria-hidden className="hidden h-[50px] shrink-0 items-center justify-between pt-[4px] pr-[26px] pl-[38px] text-neutral md:flex">
       <span className="w-[54px] text-center text-[17px] leading-none font-semibold tracking-[-0.4px] tabular-nums">9:41</span>
       <span className="flex items-center gap-[6px]">
         <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">

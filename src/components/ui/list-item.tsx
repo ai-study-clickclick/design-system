@@ -7,11 +7,18 @@ import { cn } from "./cn";
 // ListItem: 글이 주인 항목(알림 · 내역 · 설정 등)의 한 줄
 // title · description · prefix · suffix · withArrow · disabled(3-2 비교표)
 // 위아래 12 · 좌우 16 · 제목 16(emphasis-lg) · 보조 13(body-sm, fg.neutral-subtle) · 눌림 bg.transparent-pressed
+// variant info(정보형): 오른쪽 값이 주인공인 줄(송금 확인 · 거래 상세의 받는 분 · 수수료). title에 항목 이름, suffix에 값을 넣는다
+//   줄 높이 40 · 줄 사이 0 · 항목 이름 body-md fg.neutral-muted · 값 body-md fg.neutral 오른쪽 정렬 · 화살표 16(글자와 2). emphasis는 합계 줄
+//   누르면 시트가 열리는 줄도 화살표(›)를 쓴다
 // 고르는 목록(BottomSheet 선택 등)은 selected를 주면 오른쪽 끝에 체크를 둔다. 꺼짐 fg.unselected · 켜짐 fg.brand(Ghost 체크박스와 같은 모양)
 // 오른쪽 값과 화살표 사이는 6(목록 간격의 반), 화살표 20. 앞 요소 Avatar는 size="sm"(40)을 쓴다
 export type ListItemProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "prefix"> & {
   title: React.ReactNode;
   description?: React.ReactNode;
+  /** default: 왼쪽 글자가 주인공 · info: 항목 이름 - 값 한 줄 */
+  variant?: "default" | "info";
+  /** info에서 합계처럼 강조할 줄 */
+  emphasis?: boolean;
   /** 왼쪽(Avatar · 아이콘 · 썸네일) */
   prefix?: React.ReactNode;
   /** 오른쪽(Badge · Switch · 값 등) */
@@ -36,6 +43,8 @@ export function ListItem({
   withArrow,
   selected,
   size = "lg",
+  variant = "default",
+  emphasis,
   disabled,
   asChild,
   onClick,
@@ -45,7 +54,16 @@ export function ListItem({
 }: ListItemProps) {
   const pressable = !disabled && (asChild || onClick || withArrow);
   const Comp = asChild ? Slot.Root : onClick ? "button" : "div";
-  const content = (
+  const info = variant === "info";
+  const content = info ? (
+    <>
+      <span className={cn("shrink-0", disabled ? "text-disabled" : emphasis ? "text-label-base text-neutral" : "text-body-md text-neutral-muted")}>{title}</span>
+      <span className="flex min-w-0 flex-1 items-center justify-end gap-(--list-item-info-suffix-gap)">
+        <span className={cn("min-w-0 text-right break-keep", emphasis ? "text-title-sm" : "text-body-md", disabled ? "text-disabled" : "text-neutral")}>{suffix}</span>
+        {withArrow && <ChevronRight aria-hidden className={cn("size-(--list-item-info-arrow-size) shrink-0", disabled ? "text-disabled" : "text-neutral-subtle")} />}
+      </span>
+    </>
+  ) : (
     <>
       {/* 앞 요소(Avatar · 아이콘)와 제목 사이는 목록 간격 12보다 조금 좁은 10 */}
       <span className="flex min-w-0 flex-1 items-center gap-(--list-item-prefix-gap)">
@@ -74,7 +92,8 @@ export function ListItem({
       onClick={disabled ? undefined : onClick}
       {...(Comp === "button" ? { type: "button" as const, disabled } : {})}
       className={cn(
-        "flex w-full items-center gap-12 px-(--list-item-padding-x) py-12 text-left",
+        "flex w-full items-center px-(--list-item-padding-x) text-left",
+        info ? "min-h-(--list-item-info-min-height) gap-(--list-item-info-gap) py-8" : "gap-12 py-12",
         pressable && "active:bg-transparent-pressed",
         className,
       )}
