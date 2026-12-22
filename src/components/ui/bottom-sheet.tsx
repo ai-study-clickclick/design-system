@@ -11,8 +11,8 @@ import { usePortalContainer } from "./portal-container";
 // open · title · description · footer(하단 버튼) · showHandle · showCloseButton(3-2 비교표)
 // 핸들과 닫기는 함께 쓰지 않는다. showCloseButton을 켜면 핸들은 숨긴다. 핸들과 제목 사이는 20(빡빡해 보이지 않게)
 // 높이: 최소 240, 최대 화면 − 48. 그 사이는 내용만큼. 넘치면 내용만 스크롤하고 제목 · 버튼은 고정
-// 버튼 2개는 비율 없이 5:5로 나눈다(3:7은 화면 하단 고정 버튼에만)
-// 아래 여백: 버튼이 없으면 내용 아래 24, 있으면 내용과 버튼 사이 16 · 버튼 아래 16(+ 안전 영역)
+// 버튼 2개는 5:5로 나눈다
+// 아래 여백: 버튼이 없으면 내용 아래 24, 있으면 내용과 버튼 사이 32 · 버튼 아래 16(+ 안전 영역)
 export type BottomSheetProps = {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -64,12 +64,12 @@ export function BottomSheet({
               )}
             </div>
             {showCloseButton && (
-              <Drawer.Close aria-label="닫기" className="-m-10 flex size-touch-min shrink-0 items-center justify-center rounded-full active:bg-transparent-pressed">
+              <Drawer.Close aria-label="닫기" className="-m-6 flex size-touch-min shrink-0 items-center justify-center rounded-full active:bg-transparent-pressed">
                 <X aria-hidden className="size-24" />
               </Drawer.Close>
             )}
           </div>
-          <div className={cn("min-h-0 flex-1 overflow-y-auto px-(--bottom-sheet-padding) pt-16", footer ? "pb-16" : "pb-(--bottom-sheet-content-bottom)")}>{children}</div>
+          <div className={cn("min-h-0 flex-1 overflow-y-auto px-(--bottom-sheet-padding) pt-16", footer ? "pb-32" : "pb-(--bottom-sheet-content-bottom)")}>{children}</div>
           {/* 화면에서 넣은 버튼에 어떤 폭이 있어도 5:5로 맞추려고 강제 적용(!)을 쓴다 */}
           {footer && <div className="flex gap-8 px-(--bottom-sheet-padding) pb-(--bottom-sheet-footer-bottom) *:flex-1!">{footer}</div>}
         </Drawer.Content>

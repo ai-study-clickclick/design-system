@@ -31,6 +31,7 @@ const banks = [
 ];
 
 export function InputStates() {
+  const [query, setQuery] = useState("김하늘");
   return (
     <Grid>
       <Phone label="기본 · 도움말">
@@ -50,6 +51,9 @@ export function InputStates() {
       </Phone>
       <Phone label="prefix · 아이콘 · 검색(라벨 없음)">
         <Input aria-label="검색" placeholder="은행 · 증권사 이름" prefix={<Search className="size-20" aria-hidden />} />
+      </Phone>
+      <Phone label="onClear · 지우기 버튼(글자가 있을 때만)">
+        <Input aria-label="받는 사람 검색" placeholder="받는 사람 이름" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery("")} prefix={<Search className="size-20" aria-hidden />} />
       </Phone>
     </Grid>
   );

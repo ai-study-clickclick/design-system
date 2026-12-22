@@ -50,7 +50,7 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
    - 상태 장면은 `docs/PATTERNS.md` "화면 성격별 상태 장면"의 그 성격 줄에서 고른다. 브리프 `scope`에 상태가 있으면 그것을 따른다.
    - 규칙상 다른 화면에서 보여 줄 장면(되돌릴 수 없는 제출의 실패 → 결과 화면 등)인데 그 화면이 `scope` 밖이면, 이 화면 어디에 어떻게 보여 줄지 상태 장면 줄에 적어 구성 계획과 함께 확인받는다
    - 기다림이 길어 지금 하는 일을 알려야 하면(`docs/UX.md` "로딩") 그 문장을 어디에 둘지 상태 장면 줄에 적는다
-   - 컴포넌트는 MVP 38개와 `DESIGN.md`에 있는 것만 쓴다. 없는 것이 필요하면 브리프 단계에서 이미 물었다(`docs/BRIEF.md` "없는 컴포넌트가 필요할 때"). 새로 만들기로 했으면 "(임시)"를 붙인다.
+   - 컴포넌트는 MVP 37개와 `DESIGN.md`에 있는 것만 쓴다. 없는 것이 필요하면 브리프 단계에서 이미 물었다(`docs/BRIEF.md` "없는 컴포넌트가 필요할 때"). 새로 만들기로 했으면 "(임시)"를 붙인다.
    - 지도 · 동영상 · 사진처럼 실제 내용을 넣을 수 없는 영역은 "이미지 자리"로 적는다
 3. 브리프 전체와 구성 계획을 함께 보여 주고 "이대로 만들까요?"를 글로 묻는다. 선택 창은 쓰지 않는다(`docs/BRIEF.md` "확인·확정·수정").
 4. 고칠 것이 있으면 브리프와 구성 계획을 고쳐 바뀐 부분만 다시 확인받는다. 확인받으면 브리프를 저장한다(`docs/BRIEF.md` "확인·확정·수정"의 저장 알림 문장).
@@ -88,7 +88,7 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
 - 하단 고정 버튼은 `BottomFixed`(`src/app/prototypes/bottom-fixed.tsx`)에 넣고, 본문 맨 아래에 `BottomFixedSpacer`를 둔다. 버튼 2개의 너비 비율은 `ratio`로 고른다(`DESIGN.md` "Layout"의 하단 고정 영역). 채움 버튼 아래에 글자 버튼을 쌓으면 둘 다 `layout="stack"`이다.
 - Top bar 바로 아래에 Tabs가 있으면 둘을 `ScrollHeader`(`src/app/prototypes/scroll-header.tsx`)로 감싼다
 - 이미지 자리는 `ImageSlot`(`src/app/prototypes/image-slot.tsx`)을 쓴다. `label`에 무엇의 자리인지 쓰고, 지도면 `Map` 아이콘처럼 내용에 맞는 Lucide 아이콘을 넘긴다. 크기는 `aspect-4/3`처럼 비율로 정한다.
-- 실패 · 비어 있음 · 이용 불가처럼 본문 전체를 바꾸는 장면은 `Result`를 본문 가운데보다 살짝 위에 둔다(`pb-(--result-screen-lift)`). 버튼은 `docs/PATTERNS.md` "상태 화면 구성"을 따른다.
+- 실패 · 비어 있음 · 이용 불가처럼 본문 전체를 바꾸는 장면은 `Result`를 본문 가운데보다 위에 둔다(`pb-(--result-screen-lift)`, 하단 고정 버튼이 없는 장면은 `pb-(--result-screen-lift-no-button)`). 버튼은 `docs/PATTERNS.md` "상태 화면 구성"을 따른다.
 
 **값과 컴포넌트**
 

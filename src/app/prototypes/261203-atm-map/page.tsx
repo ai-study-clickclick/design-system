@@ -125,5 +125,5 @@ function Loading() {
 
 // 실패 · 이용 불가: 본문 자리 전체를 Result로 바꾼다. 가운데보다 살짝 위(docs/PATTERNS.md "상태 화면 구성")
 function StateBody({ children }: { children: React.ReactNode }) {
-  return <main className="flex flex-1 flex-col justify-center px-screen-margin pb-(--result-screen-lift)">{children}</main>;
+  return <main className="flex flex-1 flex-col justify-center px-screen-margin pb-(--result-screen-lift-no-button)">{children}</main>;
 }

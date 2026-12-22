@@ -9,10 +9,10 @@ import { Field, fieldBoxClass, fieldIconClass, useFieldIds, type FieldProps } fr
 import { ListItem } from "./list-item";
 
 // Select: 입력 버튼(고른 값만 보임)을 누르면 BottomSheet로 선택 목록이 열린다(box)
-// plain은 버튼 바로 아래에 작은 드롭다운으로 연다. 정렬 · 필터처럼 고를 것이 적고 화면 흐름을 끊지 않아야 할 때
+// plain은 버튼 바로 아래에 작은 드롭다운으로 연다. 정렬 · 필터처럼 고를 조건이 1개일 때. 조건이 2개 이상이면 버튼 하나로 묶어 BottomSheet로 연다
 // label · placeholder · errorMessage · invalid · disabled(3-2 비교표)
 // variant box(입력칸, 기본) · plain(테두리 없는 작은 글자, 정렬 · 필터 등). plain 드롭다운은 DESIGN.md Select 예외(9차 미팅)
-// plain 글자는 fg.neutral-muted(box 값보다 한 단계 연하게), 화살표는 box와 같은 fieldIconClass
+// plain 글자는 보통 굵기(body-md) fg.neutral-muted, 화살표는 box와 같은 fieldIconClass
 // card(아이콘 + 글자 2줄, 임시): 고른 값을 카드처럼 다 보여 주는 입력 버튼. 계좌 · 카드처럼 로고와 보조 정보가 있는 값
 //   모서리 radius.lg(입력칸보다 한 단계 둥글게), 시트 목록 사이 4. 테두리 · 포커스 · 오류는 입력칸과 같음(stroke.neutral-weak), 주인 줄 14 굵기 600(카드 · 시트 목록 같게) · 보조 줄 body-sm
 //   기본값이 있고 바꿀 수 있는 값에 쓴다. 오른쪽 화살표로 누르면 바뀐다는 것을 알린다. 시트 목록은 ListItem md + 같은 아이콘
@@ -88,7 +88,7 @@ export function Select({
           : variant === "box"
           ? cn(fieldBoxClass({ invalid, disabled }), "h-(--input-height) text-left focus-visible:outline-none")
           : cn(
-              "inline-flex h-(--select-plain-height) w-fit items-center gap-2 rounded-sm px-4 text-label-md active:bg-transparent-pressed disabled:text-disabled",
+              "inline-flex h-(--select-plain-height) w-fit items-center gap-2 rounded-sm px-4 text-body-md active:bg-transparent-pressed disabled:text-disabled",
               invalid ? "text-critical" : "text-neutral-muted",
             )
       }

@@ -258,7 +258,7 @@
   --space-screen-max: 540px;
   --space-screen-margin: 16px;
   --space-gutter: 16px;
-  --space-touch-min: 44px;
+  --space-touch-min: 36px;
   --space-touch-min-sm: 24px;
   /* 움직임 */
   --duration-d2: 100ms;
@@ -425,6 +425,10 @@
   --list-item-padding-y: var(--space-12);
   --list-item-prefix-gap: var(--space-10);
   --list-item-suffix-gap: var(--space-6);
+  --list-item-info-min-height: 40px;
+  --list-item-info-gap: var(--space-16);
+  --list-item-info-suffix-gap: var(--space-2);
+  --list-item-info-arrow-size: 16px;
   --list-item-detail-text-color: var(--fg-neutral-subtle);
   --list-item-detail-typography-font-size: var(--typography-body-sm-font-size);
   --list-item-detail-typography-font-weight: var(--typography-body-sm-font-weight);
@@ -526,6 +530,10 @@
   --button-xs-rounded: var(--radius-sm);
   --button-sm-height: 36px;
   --button-xs-height: 32px;
+  --input-clear-size: 24px;
+  --input-clear-icon-size: 12px;
+  --input-clear-background-color: var(--bg-neutral-tint);
+  --input-clear-icon-color: var(--fg-neutral-subtle);
   --divider-thick-height: var(--space-10);
   --divider-vertical-width: 2px;
   --divider-vertical-height: 12px;
@@ -600,14 +608,12 @@
   --counter-button-width: 36px;
   --counter-value-min-width: 48px;
   --counter-icon-size: 16px;
-  --result-screen-lift: 64px;
+  --result-screen-lift: 160px;
   --result-icon-circle-size: 56px;
   --result-icon-size: 28px;
   --result-icon-gap: var(--space-20);
   --result-text-gap: var(--space-8);
   --result-action-gap: var(--space-24);
-  --info-list-gap: var(--space-12);
-  --info-row-gap: var(--space-16);
   --number-keypad-key-height: 56px;
   --number-keypad-icon-size: 24px;
   --number-keypad-delete-icon-color: var(--fg-unselected);
