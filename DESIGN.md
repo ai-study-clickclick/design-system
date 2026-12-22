@@ -1030,7 +1030,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 제목 20 bold(`title-md`) · 내용 ~ 버튼 32 · 버튼 2개는 5:5 |
 | Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12 · 600 |
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
-| List item `info` | 줄 높이 40 · 줄 사이 0 · 항목 이름 14(`body-md`, `fg.neutral-muted`) · 값 14(`body-md`, `fg.neutral`) 오른쪽 정렬 · 화살표 16, 글자와 2 |
+| List item `info` | 줄 높이 40 · 줄 사이 0 · 항목 이름 14(`body-md`, `fg.neutral-muted`) · 값 14(`body-md`, `fg.neutral`) 오른쪽 정렬 · 화살표 16, 글자와 2 · 합계 줄(`emphasis`)은 항목 이름 16 bold(`label-base`) · 값 18 bold(`title-sm`), 둘 다 `fg.neutral` |
 | Top bar | 높이 44 · 제목은 가운데 18(`title-sm`). 뒤로가기 · 닫기가 없는 첫 화면은 왼쪽 24(`title-lg`)이고 줄 아래쪽에 맞춘다(`align=left`) · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
 | Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning · critical의 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자) 중 이름으로 정한 하나. 같은 이름은 늘 같은 색이다. |
 | BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`(제목 ~ 설명 `space.6` 6px), 기본 왼쪽 정렬 · 상품 그림이 있는 상세 요약만 가운데(`align=center`), 오른쪽 작은 글자 버튼(`action`) |
@@ -1155,7 +1155,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] 입력용 Select는 Bottom sheet로 연다. 아래로 펼치는 드롭다운은 고를 조건이 1개인 글자만 있는 작은 선택(`plain`)에만 쓴다
 - [ ] 한 화면에서 쓰는 글자 크기는 4단계 이내다
 - [ ] 안내 문구는 `fg.neutral-subtle`이고, 안내 문구 · 말풍선 안의 강조는 글자를 키우지 않고 `fg.brand-contrast`로 한다
-- [ ] 아이콘은 Lucide만 쓴다
+- [ ] 아이콘은 Lucide만 쓴다. Lucide에 없는 것은 `src/components/icons/`에 있는 아이콘(채움 모음 · 채운 삼각형)만 쓴다
 
 ### 컴포넌트 · 상태
 
@@ -1171,7 +1171,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] 비활성 요소에 눌림 · 선택 모양을 겹쳐 쓰지 않는다
 - [ ] 로딩 중인 버튼은 로딩 전과 너비가 같다
 - [ ] 채움 버튼(`button-primary-xl` · `button-primary-md` · `button-critical-xl`)은 한 화면에 하나만 둔다
-- [ ] 나란한 두 버튼의 너비는 5:5다. 닫기 성격의 보조 버튼과 채움 버튼일 때만 3:7로 한다
+- [ ] 나란한 두 버튼의 너비는 5:5다. 하단 고정 영역에서 닫기 성격의 보조 버튼과 채움 버튼일 때만 3:7로 한다
 - [ ] 화면 요소 사이 간격은 "Layout"에 정한 값(형태별 간격 표 포함)과 컴포넌트 값을 쓰고, 그 밖의 자리는 관계 단계(4 · 8 · 12 · 16 · 24 · 32)에서 고른다
 - [ ] 하단 고정 영역은 좌우 16px(`space.screen-margin`) · 위 12px(`space.component-default`) · 아래 16px(`space.16`, 맨 아래가 글자 버튼이면 8px) + 안전 영역, 버튼 사이 12px(`space.12`)이고, 배경은 `bg.layer-default`이며 구분선 · 그림자를 두지 않는다
 - [ ] 한 버튼에 앞 아이콘과 뒤 아이콘을 함께 쓰지 않는다

@@ -54,9 +54,9 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
       components={{
         Chevron: ({ orientation, className: c }) =>
           orientation === "left" ? (
-            <ChevronLeft aria-hidden className={cn("size-24", c)} />
+            <ChevronLeft aria-hidden className={cn("size-20", c)} />
           ) : (
-            <ChevronRight aria-hidden className={cn("size-24", c)} />
+            <ChevronRight aria-hidden className={cn("size-20", c)} />
           ),
       }}
       {...props}

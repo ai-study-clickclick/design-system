@@ -109,7 +109,7 @@ export function BottomSheetDemo() {
       </BottomSheet>
       <BottomSheet
         trigger={<Button size="md" variant="secondary">닫기 · 버튼 2개(5:5)</Button>}
-        title="이체 시간 바꾸기"
+        title="이체 시간"
         showCloseButton
         footer={
           <>
@@ -268,8 +268,11 @@ export function ResultDemo() {
         <div className="flex flex-1 flex-col justify-center px-16 pb-(--result-screen-lift)">
           <Result title="50,000원을 보냈어요" description={"김딸깍님 국민은행 계좌로\n바로 입금돼요"} />
         </div>
-        <div className="px-16 pt-component-default pb-16">
-          <Button className="w-full">확인</Button>
+        <div className="flex gap-12 px-16 pt-component-default pb-16">
+          <Button variant="secondary" className="flex-1">
+            공유
+          </Button>
+          <Button className="flex-1">홈으로 가기</Button>
         </div>
       </Phone>
       <Phone label='tone="neutral" · 비어 있음'>
@@ -341,9 +344,9 @@ export function TooltipDemo() {
           </span>
         </Example>
         <Example label='side="bottom" · align="start"'>
-          <Tooltip content="여기서 계좌를 바꿀 수 있어요" side="bottom" align="start">
+          <Tooltip content="하루 1,000만 원까지 올릴 수 있어요" side="bottom" align="start">
             <Button size="sm" variant="secondary">
-              계좌 바꾸기
+              한도 올리기
             </Button>
           </Tooltip>
         </Example>

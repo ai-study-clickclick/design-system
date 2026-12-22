@@ -28,7 +28,7 @@ export default function ActionsPage() {
       <Section id="button-layout" title="Button · 배치" description='폭은 버튼이 아니라 놓는 자리가 정한다. 화면 하단 고정 영역에 두 개를 나란히 두면 닫기 + 채움은 3:7, 그 밖은 5:5. Bottom sheet 안은 늘 5:5. 하지 않고 나가는 길("다음에 할게요")은 꽉 찬 버튼 아래 회색 글자 버튼으로 둔다(BottomFixed layout="stack", 임시).'>
         <ButtonLayouts />
       </Section>
-      <Section id="icon-button" title="IconButton" description="아이콘만 있는 버튼. 보이는 크기가 작아도 누르는 영역은 44다. aria-label을 꼭 준다.">
+      <Section id="icon-button" title="IconButton" description="아이콘만 있는 버튼. 보이는 크기가 작아도 누르는 영역은 36이다. aria-label을 꼭 준다.">
         <IconButtonDemo />
       </Section>
       <Section id="text-button" title="TextButton" description="글자만 있는 가벼운 버튼. 다른 화면으로 가면 화살표를 붙인다. 화면의 주된 행동에는 쓰지 않는다.">
