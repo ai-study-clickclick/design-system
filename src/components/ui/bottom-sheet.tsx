@@ -64,7 +64,7 @@ export function BottomSheet({
               )}
             </div>
             {showCloseButton && (
-              <Drawer.Close aria-label="닫기" className="-m-6 flex size-touch-min shrink-0 items-center justify-center rounded-full active:bg-transparent-pressed">
+              <Drawer.Close aria-label="닫기" className="relative -m-6 flex size-touch-min-tight shrink-0 items-center justify-center rounded-full before:absolute before:-inset-4 before:content-[''] active:bg-transparent-pressed">
                 <X aria-hidden className="size-24" />
               </Drawer.Close>
             )}

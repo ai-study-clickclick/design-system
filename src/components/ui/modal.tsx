@@ -39,7 +39,7 @@ export function Modal({ open, onOpenChange, trigger, title, description, childre
           {showCloseButton && (
             <AlertDialog.Cancel
               aria-label="닫기"
-              className="absolute top-12 right-12 flex size-touch-min items-center justify-center rounded-full text-neutral-subtle active:bg-transparent-pressed"
+              className="absolute top-12 right-12 flex size-touch-min-tight items-center justify-center rounded-full text-neutral-subtle before:absolute before:-inset-4 before:content-[''] active:bg-transparent-pressed"
             >
               <X aria-hidden className="size-20" />
             </AlertDialog.Cancel>

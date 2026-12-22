@@ -258,7 +258,8 @@
   --space-screen-max: 540px;
   --space-screen-margin: 16px;
   --space-gutter: 16px;
-  --space-touch-min: 36px;
+  --space-touch-min: 44px;
+  --space-touch-min-tight: 36px;
   --space-touch-min-sm: 24px;
   /* 움직임 */
   --duration-d2: 100ms;
@@ -405,8 +406,6 @@
   --banner-critical-padding-x: var(--space-16);
   --banner-critical-padding-y: var(--space-10);
   --banner-critical-gap: var(--space-6);
-  --banner-inset-background-color: var(--bg-warning-weak);
-  --banner-inset-text-color: var(--fg-warning-contrast);
   --banner-inset-typography-font-size: var(--typography-body-md-font-size);
   --banner-inset-typography-font-weight: var(--typography-body-md-font-weight);
   --banner-inset-typography-line-height: var(--typography-body-md-line-height);
@@ -869,5 +868,6 @@
   --spacing-screen-margin: var(--space-screen-margin);
   --spacing-gutter: var(--space-gutter);
   --spacing-touch-min: var(--space-touch-min);
+  --spacing-touch-min-tight: var(--space-touch-min-tight);
   --spacing-touch-min-sm: var(--space-touch-min-sm);
 }

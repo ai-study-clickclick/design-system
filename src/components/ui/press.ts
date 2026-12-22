@@ -24,3 +24,6 @@ export function usePressScale<T extends HTMLElement>() {
   const up = useCallback((e: React.PointerEvent<T>) => setScale(e.currentTarget, false), []);
   return { onPointerDown: down, onPointerUp: up, onPointerLeave: up, onPointerCancel: up };
 }
+
+/** 보이는 높이는 그대로 두고 누르는 영역만 위아래로 넓혀 44(space.touch-min)를 맞춘다. 요소에 relative가 있어야 한다 */
+export const touchArea = "after:absolute after:inset-x-0 after:top-1/2 after:h-touch-min after:-translate-y-1/2 after:content-['']";

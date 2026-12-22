@@ -277,7 +277,8 @@ spacing:
   "space.screen-max": 540px     # 넓은 화면에서 콘텐츠 최대 폭(Surface Duo 540까지 꽉 차게)
   "space.screen-margin": 16px   # 화면 좌우 여백 (SEED global-gutter)
   "space.gutter": 16px          # SEED 모바일 gutter 16px
-  "space.touch-min": 36px       # 누르는 영역 기본 크기 (docs/UX.md "손가락으로 쓰기 쉽게")
+  "space.touch-min": 44px       # 누르는 영역 기본 크기 (docs/UX.md "손가락으로 쓰기 쉽게")
+  "space.touch-min-tight": 36px # 44로 넓히면 옆 요소와 겹치는 곳의 누르는 영역
   "space.touch-min-sm": 24px    # 공간이 부족한 곳의 누르는 영역 최소 크기
 
 shadows:
@@ -302,7 +303,7 @@ components:
   # 상태(pressed·disabled·loading·selected)는 별도 키로 둔다
   # padding은 가로 값이다. 가로·세로가 다르면 paddingX · paddingY를 함께 둔다
   # 크기는 docs/CONVENTIONS.md "코드·피그마"의 줄임말(xs · sm · md · lg · xl). 크기가 둘 이상이면 모든 크기와 상태 토큰 이름에 크기를 붙인다
-  # 값은 SEED 컴포넌트 스펙 값. Button 높이는 xl 56 · lg 48 · md 40 · sm 36 · xs 32(토스 TDS 크기 단계 참고). 36보다 낮은 버튼은 누르는 영역을 36으로 넓힌다
+  # 값은 SEED 컴포넌트 스펙 값. Button 높이는 xl 56 · lg 48 · md 40 · sm 36 · xs 32(토스 TDS 크기 단계 참고). 44보다 낮은 버튼은 누르는 영역만 44로 넓힌다
   # MVP 37개 중 아래에 없는 값은 "Components"의 "MVP 컴포넌트 37개" 표를 따른다
   button-primary-xl:
     backgroundColor: "{colors.bg.brand-solid}"
@@ -446,9 +447,8 @@ components:
     paddingX: "{spacing.space.16}"
     paddingY: "{spacing.space.10}"
     gap: "{spacing.space.6}"
+  # 둥근 배너의 색은 전체 폭 배너처럼 tone을 따른다
   banner-inset:
-    backgroundColor: "{colors.bg.warning-weak}"
-    textColor: "{colors.fg.warning-contrast}"
     typography: "{typography.body-md}"
     rounded: "{rounded.radius.md}"
     padding: "{spacing.space.16}"
@@ -818,7 +818,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - **기준 화면 폭** `space.screen-width`: 375px. 좁은 화면 · 큰 글자에서의 동작은 `docs/UX.md` "글자 크기와 콘텐츠 길이"를 따른다.
 - **화면 여백** `space.screen-margin`: 16px. **간격** `space.gutter`: 16px.
 - **최대 폭** `space.screen-max`: 540px. 폭 540(Surface Duo)까지는 화면을 꽉 채우고, 더 넓은 화면에서는 콘텐츠를 늘리지 않고 가운데에 둔다.
-- **누르는 영역** `space.touch-min`: 36px. 32px까지 줄일 수 있고, 문장 속 링크처럼 더 작은 자리의 최소값은 `space.touch-min-sm` 24px다. 이 기준을 맞추려고 보이는 크기나 간격을 키우지 않는다. 언제 줄여도 되는지는 `docs/UX.md` "손가락으로 쓰기 쉽게"를 따른다.
+- **누르는 영역** `space.touch-min`: 44px. 44px로 넓히면 옆 요소의 누르는 영역과 겹치는 곳만 `space.touch-min-tight` 36px까지 줄인다. 체크박스 · 라디오 줄, 약관 줄의 화살표, 입력칸 지우기 버튼처럼 컴포넌트 값이 32px로 정해진 것은 그 값을 쓴다. 문장 속 링크처럼 더 작은 자리의 최소값은 `space.touch-min-sm` 24px다. 이 기준을 맞추려고 보이는 크기나 간격을 키우지 않는다. 언제 줄여도 되는지는 `docs/UX.md` "손가락으로 쓰기 쉽게"를 따른다.
 - 안전 영역 배치는 `docs/UX.md` "가려지면 안 되는 것"을 따른다
 - 간격은 `spacing`의 `space.*`만 쓴다
 - 새로 정하는 크기 · 간격은 8의 배수를 기본으로 한다. 맞지 않으면 4의 배수, 그래도 맞지 않으면 짝수를 쓴다. 처음부터 작은 단위로 정하지 않고, 세밀한 조정 요청을 받을 때 한 단계씩 내려간다. 홀수는 사용자가 그 값을 요청할 때만 쓴다. 이미 정한 토큰 · 컴포넌트 값은 그대로 쓴다.
@@ -826,7 +826,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - 본문의 성격이 다른 영역(보여 주는 영역 · 입력 영역) 사이는 `space.32` 32px다. 무엇을 나눌지는 `docs/PATTERNS.md` "모든 화면에 공통"을 따른다.
 - 본문 큰 제목은 Top bar 아래 `space.nav-to-large-title` 40px, 제목 아래 내용과 `space.32` 32px다. 큰 제목이 아닌 화면은 Top bar 아래 첫 제목 · 내용까지 `space.nav-to-title` 20px다. 영역 제목은 아래 내용과 `space.component-default` 12px다.
 - 간격은 정보 사이의 관계로 고른다: 붙은 것 `space.4` · 한 묶음 안 `space.8` · 행 · 반복 `space.12` · 카드 · 영역 안 기본 여백 `space.16` · 묶음 사이 `space.24` · 구역 사이 `space.32`. 이 장과 컴포넌트 값에 없는 자리는 이 단계에서 고른다.
-- 컴포넌트 높이: Button `xl` · CTA 56px, `lg` 48px, `md` 40px, `sm` 36px, `xs` 32px, 입력창 52px. 36px보다 낮은 버튼은 누르는 영역을 36px로 넓힌다. 버튼 자리를 누르는 영역만큼 따로 잡지 않는다.
+- 컴포넌트 높이: Button `xl` · CTA 56px, `lg` 48px, `md` 40px, `sm` 36px, `xs` 32px, 입력창 52px. 44px보다 낮은 버튼은 누르는 영역만 44px로 넓힌다. 버튼 자리를 누르는 영역만큼 따로 잡지 않는다.
 
 **형태별 간격**
 
@@ -865,7 +865,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 버튼 2개 너비 | 기본 5:5. 닫기 성격의 보조 버튼("닫기" · "취소") + 채움 버튼일 때만 3:7 |
 
 - 버튼 너비는 버튼이 아니라 영역이 정한다. 버튼 1개면 영역 폭을 다 채운다.
-- 글자 버튼도 높이 36px(`space.touch-min`) 영역을 잡고 그 영역부터 간격을 잰다.
+- 글자 버튼은 높이 36px 영역을 잡고 그 영역부터 간격을 잰다. 누르는 영역은 간격과 상관없이 44px로 넓힌다.
 - Bottom sheet 아래 여백도 같은 규칙이다: 맨 아래가 배경 있는 버튼이면 16px + 안전 영역.
 - 본문 맨 아래에 하단 고정 영역 높이만큼 여백을 두어 마지막 내용이 가려지지 않게 한다
 
@@ -1168,7 +1168,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 
 ### 컴포넌트 · 상태
 
-- [ ] 누르는 영역이 32px 이상이고, 문장 속 링크처럼 더 작은 자리도 `space.touch-min-sm`(24px) 이상이다
+- [ ] 누르는 영역이 44px 이상이다. 옆 요소와 겹치는 곳은 36px 이상, 컴포넌트 값이 32px로 정해진 것은 32px, 문장 속 링크처럼 더 작은 자리는 `space.touch-min-sm`(24px) 이상이다
 - [ ] 누르는 영역을 맞추려고 보이는 크기나 요소 사이 간격을 키우지 않았다
 - [ ] 새로 정한 크기 · 간격이 8의 배수, 안 되면 4의 배수나 짝수다. 홀수는 요청받은 값뿐이다
 - [ ] 두꺼운 구분선은 화면 좌우 끝까지, 얇은 구분선은 본문 여백 안쪽에 있다(스크롤할 때 고정되는 영역의 선은 예외)

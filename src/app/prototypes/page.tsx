@@ -25,7 +25,7 @@ export default function PrototypesPage() {
             <li key={name}>
               <Link
                 href={`/prototypes/${name}`}
-                className="flex min-h-touch-min items-center justify-between px-12 text-body-md hover:bg-transparent-pressed"
+                className="flex min-h-touch-min-tight items-center justify-between px-12 text-body-md hover:bg-transparent-pressed"
               >
                 {name}
                 <span aria-hidden className="text-neutral-muted">→</span>

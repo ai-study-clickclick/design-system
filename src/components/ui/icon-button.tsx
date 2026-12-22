@@ -4,7 +4,7 @@ import { cn } from "./cn";
 import { usePressScale } from "./press";
 
 // IconButton: 아이콘만 있는 버튼. 9차 미팅에서 MVP에 넣음. aria-label을 꼭 준다
-// size sm 32(아이콘 20) · md 40(아이콘 24). sm은 누르는 영역만 36(space.touch-min)으로 넓힌다. 본문 안 이동 화살표(달 바꾸기 등)는 sm
+// size sm 32(아이콘 20) · md 40(아이콘 24). 둘 다 누르는 영역만 44(space.touch-min)로 넓힌다. 옆 요소와 겹치면 그 자리에서 before:inset-x-0 · before:inset-y-0으로 줄인다. 본문 안 이동 화살표(달 바꾸기 등)는 sm
 // variant ghost(배경 없음, 눌리면 bg.transparent-pressed) · weak(회색 연한 면, Button secondary와 같은 bg.button-weak)
 export type IconButtonProps = React.ComponentProps<"button"> & {
   "aria-label": string;

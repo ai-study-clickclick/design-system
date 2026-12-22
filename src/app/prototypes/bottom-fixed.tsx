@@ -20,7 +20,7 @@ export function BottomFixed({
       className={cn(
         "fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-screen-max bg-(image:--bottom-fixed-fade) px-screen-margin pt-component-default",
         layout === "stack"
-          ? "flex-col items-center gap-12 pb-(--bottom-fixed-text-bottom) *:first:w-full *:last:min-h-touch-min"
+          ? "flex-col items-center gap-12 pb-(--bottom-fixed-text-bottom) *:first:w-full *:last:min-h-touch-min-tight"
           : cn("gap-12 pb-(--bottom-fixed-bottom)", ratio === "3:7" ? "*:min-w-0 *:shrink *:first:basis-3/10 *:last:basis-7/10" : "*:flex-1"),
         className,
       )}

@@ -36,7 +36,7 @@ html.keyboard-nav :focus-visible {
 
 /* 계산하는 값 */
 :root {
-  /* IconButton: 보이는 크기가 작아도 누르는 영역은 36까지 넓힌다((36 − 크기) ÷ 2). 이미 36보다 크면 그대로 */
+  /* IconButton: 보이는 크기가 작아도 누르는 영역은 44까지 넓힌다((44 − 크기) ÷ 2). 이미 44보다 크면 그대로 */
   --icon-button-sm-hit-inset: max(0px, (var(--space-touch-min) - var(--icon-button-sm-size)) / 2);
   --icon-button-md-hit-inset: max(0px, (var(--space-touch-min) - var(--icon-button-md-size)) / 2);
   /* 기기 아래 안전 영역. 프로토타입 틀(ScreenFrame)이 "상태 바" 화면에서 홈 표시줄 높이로 바꾼다. 화면 높이도 틀이 기기 화면 높이로 바꾼다 */
@@ -53,7 +53,7 @@ html.keyboard-nav :focus-visible {
   /* 맨 아래가 배경 없는 글자 버튼이면 아래 여백 8 + 기기 안전 영역 */
   --bottom-fixed-text-bottom: calc(var(--space-8) + var(--safe-area-bottom));
   /* 하단 고정 영역에 채움 버튼 + 아래 글자 버튼(BottomFixed layout="stack"): 위 여백 12 + 버튼 56 + 사이 12 + 글자 버튼 36 + 아래 여백 8 */
-  --bottom-fixed-stack-height: calc(var(--space-component-default) + var(--button-primary-xl-height) + var(--space-12) + var(--space-touch-min) + var(--bottom-fixed-text-bottom));
+  --bottom-fixed-stack-height: calc(var(--space-component-default) + var(--button-primary-xl-height) + var(--space-12) + var(--space-touch-min-tight) + var(--bottom-fixed-text-bottom));
   /* 하단 고정 영역 위쪽 흐림(DESIGN.md "Layout"): 배경색 → 투명 */
   --bottom-fixed-fade: linear-gradient(to bottom, transparent, var(--bg-layer-default) var(--space-component-default));
   /* 하단 고정 버튼이 없는 화면의 Result 아래 여백. 버튼이 있는 화면과 같은 높이에 놓이게 하단 고정 영역 높이만큼 더한다 */
@@ -73,7 +73,7 @@ html.keyboard-nav :focus-visible {
   --bottom-fixed-bottom: calc(var(--space-16) + var(--safe-area-bottom));
   --bottom-fixed-height: calc(var(--space-component-default) + var(--button-primary-xl-height) + var(--bottom-fixed-bottom));
   --bottom-fixed-text-bottom: calc(var(--space-8) + var(--safe-area-bottom));
-  --bottom-fixed-stack-height: calc(var(--space-component-default) + var(--button-primary-xl-height) + var(--space-12) + var(--space-touch-min) + var(--bottom-fixed-text-bottom));
+  --bottom-fixed-stack-height: calc(var(--space-component-default) + var(--button-primary-xl-height) + var(--space-12) + var(--space-touch-min-tight) + var(--bottom-fixed-text-bottom));
   --result-screen-lift-no-button: calc(var(--result-screen-lift) + var(--bottom-fixed-height));
 }
 

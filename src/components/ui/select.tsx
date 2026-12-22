@@ -5,6 +5,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { BottomSheet } from "./bottom-sheet";
 import { cn } from "./cn";
+import { touchArea } from "./press";
 import { Field, fieldBoxClass, fieldIconClass, useFieldIds, type FieldProps } from "./field";
 import { ListItem } from "./list-item";
 
@@ -88,7 +89,8 @@ export function Select({
           : variant === "box"
           ? cn(fieldBoxClass({ invalid, disabled }), "h-(--input-height) text-left focus-visible:outline-none")
           : cn(
-              "inline-flex h-(--select-plain-height) w-fit items-center gap-2 rounded-sm px-4 text-body-md active:bg-transparent-pressed disabled:text-disabled",
+              touchArea,
+              "relative inline-flex h-(--select-plain-height) w-fit items-center gap-2 rounded-sm px-4 text-body-md active:bg-transparent-pressed disabled:text-disabled",
               invalid ? "text-critical" : "text-neutral-muted",
             )
       }

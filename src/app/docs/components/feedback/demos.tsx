@@ -216,9 +216,9 @@ export function BannerDemo() {
         <TopBar title="송금 확인" left={<TopBarBackButton />} />
         <Banner variant="inset" tone="warning" title="보냈는지 확인하고 있어요" description="다시 보내기 전에 거래내역을 확인해 주세요" />
         <h3 className="px-screen-margin py-24 text-title-lg text-neutral">
-          김딸깍님에게
+          김딸깍님에게 50,000원을
           <br />
-          50,000원을 보낼까요?
+          보낼게요
         </h3>
       </Phone>
     </Grid>
