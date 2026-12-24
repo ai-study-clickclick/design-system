@@ -16,20 +16,31 @@ const ACCOUNT = { bank: "딸깍은행", number: "1002-381-554821", name: "입출
 
 export default function AccountOpenDoneScreen() {
   return (
-    <ScreenFrame>
-      <TopBar title="계좌 개설" left={<TopBarCloseButton />} />
-      <main className="flex flex-1 flex-col">
-        <div className="flex flex-1 flex-col justify-center gap-32 px-screen-margin pb-(--result-screen-lift)">
-          <Result title="계좌를 만들었어요" />
-          <Card>
-            <ListItem className="p-0" title={`${ACCOUNT.bank} ${ACCOUNT.number}`} description={ACCOUNT.name} />
-          </Card>
-        </div>
-        <BottomFixedSpacer />
-      </main>
-      <BottomFixed>
-        <Button>입금하러 가기</Button>
-      </BottomFixed>
-    </ScreenFrame>
+    <ScreenFrame
+      versions={[
+        {
+          name: "v0.1",
+          author: "Claude · 요청 1nah",
+          createdAt: "26.12.23 08:44",
+          render: () => (
+            <>
+              <TopBar title="계좌 개설" left={<TopBarCloseButton />} />
+              <main className="flex flex-1 flex-col">
+                <div className="flex flex-1 flex-col justify-center gap-32 px-screen-margin pb-(--result-screen-lift)">
+                  <Result title="계좌를 만들었어요" />
+                  <Card>
+                    <ListItem className="p-0" title={`${ACCOUNT.bank} ${ACCOUNT.number}`} description={ACCOUNT.name} />
+                  </Card>
+                </div>
+                <BottomFixedSpacer />
+              </main>
+              <BottomFixed>
+                <Button>입금하러 가기</Button>
+              </BottomFixed>
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

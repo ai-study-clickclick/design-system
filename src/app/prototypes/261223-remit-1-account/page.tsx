@@ -42,17 +42,25 @@ type Status = "idle" | "checking" | "found" | "notFound";
 
 export default function RemitAccountScreen() {
   return (
-    <ScreenFrame states={STATES}>
-      {(state) => (
-        <>
-          <TopBar title="송금" left={<TopBarCloseButton />} />
-          {state === "정상" && <AccountForm key={state} />}
-          {state === "신고 계좌" && <AccountForm key={state} initialAccount={REPORTED} initialStatus="found" />}
-          {state === "기다림" && <AccountForm key={state} initialAccount={COPIED} initialStatus="checking" />}
-          {state === "실패" && <AccountForm key={state} initialAccount="352-0187-663" initialStatus="notFound" />}
-        </>
-      )}
-    </ScreenFrame>
+    <ScreenFrame
+      versions={[
+        {
+          name: "v0.1",
+          states: STATES,
+          author: "Claude · 요청 1nah",
+          createdAt: "26.12.23 23:19",
+          render: (state) => (
+            <>
+              <TopBar title="송금" left={<TopBarCloseButton />} />
+              {state === "정상" && <AccountForm key={state} />}
+              {state === "신고 계좌" && <AccountForm key={state} initialAccount={REPORTED} initialStatus="found" />}
+              {state === "기다림" && <AccountForm key={state} initialAccount={COPIED} initialStatus="checking" />}
+              {state === "실패" && <AccountForm key={state} initialAccount="352-0187-663" initialStatus="notFound" />}
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }
 

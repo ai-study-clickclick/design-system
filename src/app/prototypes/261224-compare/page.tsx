@@ -17,8 +17,8 @@ import YouthSavingsDone from "../261223-youth-savings-done/page";
 const ITEMS = [
   { key: "remit-1", short: "송금 1차", by: "Claude가 쓴 브리프", path: "261223-transfer-1-recipient", Screen: TransferRecipient },
   { key: "remit-2", short: "송금 2차", by: "직접 답한 브리프", path: "261223-remit-1-account", Screen: RemitAccount },
-  { key: "account-1", short: "계좌 1차", by: "Claude가 쓴 브리프", path: "261223-account-open-done", Screen: AccountOpenDone, noStates: true },
-  { key: "account-2", short: "계좌 2차", by: "직접 답한 브리프", path: "261223-youth-savings-done", Screen: YouthSavingsDone, noStates: true },
+  { key: "account-1", short: "계좌 1차", by: "Claude가 쓴 브리프", path: "261223-account-open-done", Screen: AccountOpenDone },
+  { key: "account-2", short: "계좌 2차", by: "직접 답한 브리프", path: "261223-youth-savings-done", Screen: YouthSavingsDone },
 ];
 
 const titleOf = (path: string) => compareScreens.find((s) => s.name === path)?.title ?? path;
@@ -53,15 +53,15 @@ export default function ComparePage() {
       />
 
       <div className="md:mx-auto md:flex md:w-[1644px] md:gap-32 md:px-24 md:pt-24" style={{ zoom }}>
-        {ITEMS.map(({ key, by, path, Screen, noStates }) => (
+        {ITEMS.map(({ key, by, path, Screen }) => (
           <section
             key={key}
             data-compare={key}
             aria-label={titleOf(path)}
-            // 비교판에서는 기기 화면 · 기기 크기 조절을 숨기고 상태 장면만 남긴다. 상태 장면이 없는 화면은 막대를 숨기되 높이는 맞춘다
-            className={`md:block md:w-[375px] md:shrink-0 [&_.touch-none]:hidden! [&_[aria-label='기기_화면']]:hidden! [&>div:last-child]:md:pt-12! [&>div:last-child>div:first-child]:md:min-h-[58px] [&>div:last-child>div:first-child>div:last-child]:hidden! ${
+            // 비교판에서는 기기 화면 · 기기 크기 조절을 숨기고 상태 장면 · 만든 사람 · 일시만 남긴다. 상태 장면이 없는 화면도 막대 높이를 맞춘다
+            className={`md:block md:w-[375px] md:shrink-0 [&_.touch-none]:hidden! [&_[aria-label='기기_화면']]:hidden! [&>div:last-child]:md:pt-12! [&>div:last-child>div:first-child]:md:min-h-[90px] [&>div:last-child>div:first-child>div:first-child]:md:flex-col [&>div:last-child>div:first-child>div:first-child]:md:items-start! [&>div:last-child>div:first-child>div:last-child]:hidden! ${
               key === picked ? "" : "hidden"
-            } ${noStates ? "[&>div:last-child>div:first-child]:md:invisible" : ""}`}
+            }`}
           >
             <header className="flex items-end justify-between gap-8">
               <div>

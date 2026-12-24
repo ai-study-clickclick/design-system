@@ -30,42 +30,53 @@ const EXPECTED_TOTAL = "20,467,500원";
 
 export default function YouthSavingsDoneScreen() {
   return (
-    <ScreenFrame>
-      <TopBar left={<TopBarCloseButton />} />
-      <main className="flex flex-1 flex-col">
-        <BodyTitle
-          variant="page"
-          title={"청년 미래 적금을\n만들었어요"}
-          description="자동이체를 걸면 매달 잊지 않고 넣을 수 있어요"
-        />
+    <ScreenFrame
+      versions={[
+        {
+          name: "v0.1",
+          author: "Claude · 요청 1nah",
+          createdAt: "26.12.23 22:29",
+          render: () => (
+            <>
+              <TopBar left={<TopBarCloseButton />} />
+              <main className="flex flex-1 flex-col">
+                <BodyTitle
+                  variant="page"
+                  title={"청년 미래 적금을\n만들었어요"}
+                  description="자동이체를 걸면 매달 잊지 않고 넣을 수 있어요"
+                />
 
-        <section aria-label="가입한 내용" className="flex flex-col">
-          {JOINED.map((row) => (
-            <ListItem key={row.label} variant="info" title={row.label} suffix={row.value} />
-          ))}
-        </section>
+                <section aria-label="가입한 내용" className="flex flex-col">
+                  {JOINED.map((row) => (
+                    <ListItem key={row.label} variant="info" title={row.label} suffix={row.value} />
+                  ))}
+                </section>
 
-        <Divider variant="thick" className="my-32" />
+                <Divider variant="thick" className="my-32" />
 
-        {/* 계산에 들어가는 값 → 구분선 → 합계 */}
-        <section aria-labelledby="expected-amount" className="flex flex-col">
-          <BodyTitle variant="section" title="만기에 받을 예상 금액" id="expected-amount" />
-          {EXPECTED.map((row) => (
-            <ListItem key={row.label} variant="info" title={row.label} suffix={row.value} />
-          ))}
-          <Divider className="mx-screen-margin my-16 w-auto" />
-          <ListItem variant="info" emphasis title="예상 금액" suffix={EXPECTED_TOTAL} />
-          <p className="px-screen-margin pt-12 text-caption font-medium break-keep text-neutral-subtle">
-            매달 500,000원씩 넣었을 때예요. 실제 금액은 달라질 수 있어요.
-          </p>
-        </section>
-        <BottomFixedSpacer />
-      </main>
+                {/* 계산에 들어가는 값 → 구분선 → 합계 */}
+                <section aria-labelledby="expected-amount" className="flex flex-col">
+                  <BodyTitle variant="section" title="만기에 받을 예상 금액" id="expected-amount" />
+                  {EXPECTED.map((row) => (
+                    <ListItem key={row.label} variant="info" title={row.label} suffix={row.value} />
+                  ))}
+                  <Divider className="mx-screen-margin my-16 w-auto" />
+                  <ListItem variant="info" emphasis title="예상 금액" suffix={EXPECTED_TOTAL} />
+                  <p className="px-screen-margin pt-12 text-caption font-medium break-keep text-neutral-subtle">
+                    매달 500,000원씩 넣었을 때예요. 실제 금액은 달라질 수 있어요.
+                  </p>
+                </section>
+                <BottomFixedSpacer />
+              </main>
 
-      <BottomFixed>
-        <Button variant="secondary">나중에 하기</Button>
-        <Button>자동이체 걸기</Button>
-      </BottomFixed>
-    </ScreenFrame>
+              <BottomFixed>
+                <Button variant="secondary">나중에 하기</Button>
+                <Button>자동이체 걸기</Button>
+              </BottomFixed>
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

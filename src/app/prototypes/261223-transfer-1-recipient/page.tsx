@@ -38,16 +38,24 @@ const FILLED = { bank: "모아은행", number: "352-0187-6630-19" };
 
 export default function TransferRecipientScreen() {
   return (
-    <ScreenFrame states={STATES}>
-      {(state) => (
-        <RecipientForm
-          key={state}
-          initial={state === "정상" ? undefined : FILLED}
-          loading={state === "기다림"}
-          submitError={state === "실패" ? "은행과 계좌번호가 맞는지 확인해 주세요" : undefined}
-        />
-      )}
-    </ScreenFrame>
+    <ScreenFrame
+      versions={[
+        {
+          name: "v0.1",
+          states: STATES,
+          author: "Claude · 요청 1nah",
+          createdAt: "26.12.23 08:44",
+          render: (state) => (
+            <RecipientForm
+              key={state}
+              initial={state === "정상" ? undefined : FILLED}
+              loading={state === "기다림"}
+              submitError={state === "실패" ? "은행과 계좌번호가 맞는지 확인해 주세요" : undefined}
+            />
+          ),
+        },
+      ]}
+    />
   );
 }
 
