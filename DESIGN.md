@@ -238,8 +238,8 @@ rounded:
   # 테마는 radius.base 하나만 정하고 나머지는 /sync가 비율로 계산한다. 비율 = 0.375 / 0.5 / 0.75 / 1 / 1.25 / 1.5 (기본값 16px일 때 6/8/12/16/20/24)
   "radius.base": 16px
   "radius.xs": 6px      # 배지
-  "radius.sm": 8px      # Button sm · xs, Toast, Skeleton 글자 줄
-  "radius.md": 12px     # Button lg, 입력창
+  "radius.sm": 8px      # Button sm · xs, Skeleton 글자 줄
+  "radius.md": 12px     # Button lg, 입력창, Toast
   "radius.lg": 16px     # 카드
   "radius.xl": 20px     # Modal
   "radius.2xl": 24px    # Bottom sheet
@@ -426,7 +426,8 @@ components:
     rounded: "{rounded.radius.md}"
     minHeight: 44px
     maxWidth: 464px
-    padding: "{spacing.space.10}"
+    paddingLeft: "{spacing.space.16}"
+    paddingRight: "{spacing.space.10}"   # 오른쪽 끝 버튼 자리
     paddingY: "{spacing.space.14}"
   # Banner는 SEED Page Banner 값. 전체 폭(full)은 모서리를 두지 않고, 둥근 배너(inset)만 banner-inset 값을 쓴다
   banner-informative:
@@ -491,7 +492,7 @@ components:
     textColor: "{colors.fg.neutral}"
     typography: "{typography.title-sm}"
     height: 44px
-    padding: "{spacing.space.16}"
+    padding: "{spacing.space.6}"   # 아이콘 버튼(40) 바깥 여백. 아이콘은 화면 끝에서 14
     iconSize: 24px
     iconOpticalSize: 26px
   avatar:
@@ -956,7 +957,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 
 | 컴포넌트 | 나타남 | 사라짐 |
 | --- | --- | --- |
-| Toast | 투명 0 + 크기 0.8에서 시작, `d3` 150ms, `enter` | `d2` 100ms, `exit`(같은 크기 · 투명으로) |
+| Toast | 투명 0 + 크기 0.8에서 시작, `d3` 150ms, `enter` | `d2` 100ms, `exit`(나타날 때와 같은 크기 0.8 · 투명 0으로) |
 | Modal | 뒤 배경 `d2` `enter`. 내용은 크기 1.3에서 시작, `d4` 200ms, `enter-expressive`. | 뒤 배경 · 내용 모두 `d2` 100ms, `exit` |
 | Bottom sheet | 뒤 배경 `enter` `d6` 300ms. 내용 `d6` 300ms, `enter-expressive`. | 뒤 배경 · 내용 `d4` 200ms, `exit` |
 
@@ -1030,15 +1031,16 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Button `md` | 높이 40 · 라운드 10 · 좌우 16 · 라벨 14 bold |
 | Button `sm` · `xs` | 높이 36 · 32 · 라운드 8 · 라벨 14 bold. `xs`는 Toast처럼 좁은 자리 |
 | Button outline | 크기 `xl` · `lg` · `md`. 크기 값은 채움 버튼과 같다. 배경 투명 · 테두리 `stroke.neutral-weak` 1px · 글자 `fg.neutral`. 눌림 `bg.transparent-pressed`. |
+| Button `primaryWeak` · `neutral` · `staticWhiteWeak`(임시) | 크기 값은 채움 버튼과 같다. `primaryWeak`: `bg.brand-weak` + `fg.brand-contrast` · `neutral`: `bg.neutral-solid` + `fg.on-neutral-solid` · `staticWhiteWeak`: `bg.static-white-weak` + `fg.static-white`(Toast처럼 어두운 면 위). 눌림은 각 배경의 `-pressed`다. |
 | Input | 높이 52 · 라운드 12 · 좌우 16 · 글자 16 · 테두리 1px, 포커스 · 오류 2px. 라벨 굵기 600, placeholder 굵기 500, 오른쪽 아이콘 20. 지우기 버튼은 원 24 `bg.neutral-tint` · X 12 `fg.neutral-subtle` · 누르는 영역 32이고, 글자가 있을 때만 보인다 |
-| Toast | 라운드 12 · 위아래 여백 14 · 최소 높이 44 · 최대 폭 464 · 글자 14 굵기 500(`emphasis-md`) · 버튼 `xs` |
+| Toast | 라운드 12 · 왼쪽 여백 16 · 오른쪽 여백 10 · 위아래 여백 14 · 최소 높이 44 · 최대 폭 464 · 글자 14 굵기 500(`emphasis-md`) · 버튼 `xs` |
 | Banner | 좌우 여백 16 · 위아래 여백 10 · 간격 6 · 최소 높이 40 · 제목 14 bold · 내용 14 medium, 글자 · 아이콘색 `-contrast`, 모서리 없음. `inset`은 화면 좌우와 16 · Top bar와 8 띄움 · 라운드 12 · 여백 16 · 아이콘 20, 글자와 8 · 제목 14 bold ~ 내용 14(`body-md`) 4 |
 | Modal | 라운드 20 · 최대 폭 272 · 여백 20 · 제목 20 bold · 내용 16 |
 | Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 제목 20 bold(`title-md`) · 내용 ~ 버튼 32 · 버튼 2개는 5:5 |
 | Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12 · 600 |
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
 | List item `info` | 줄 높이 40 · 줄 사이 0 · 항목 이름 14(`body-md`, `fg.neutral-muted`) · 값 14(`body-md`, `fg.neutral`) 오른쪽 정렬 · 화살표 16, 글자와 2 · 합계 줄(`emphasis`)은 항목 이름 16 bold(`label-base`) · 값 18 bold(`title-sm`), 둘 다 `fg.neutral` |
-| Top bar | 높이 44 · 제목은 가운데 18(`title-sm`). 뒤로가기 · 닫기가 없는 첫 화면은 왼쪽 24(`title-lg`)이고 줄 아래쪽에 맞춘다(`align=left`) · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
+| Top bar | 높이 44 · 좌우 여백 6(아이콘 버튼 40의 바깥. 왼쪽 제목은 화면 여백 16) · 제목은 가운데 18(`title-sm`). 뒤로가기 · 닫기가 없는 첫 화면은 왼쪽 24(`title-lg`)이고 줄 아래쪽에 맞춘다(`align=left`) · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
 | Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning · critical의 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자) 중 이름으로 정한 하나. 같은 이름은 늘 같은 색이다. |
 | BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`(제목 ~ 설명 `space.6` 6px), 기본 왼쪽 정렬 · 상품 그림이 있는 상세 요약만 가운데(`align=center`), 오른쪽 작은 글자 버튼(`action`) |
 | Select 카드형(임시) | 앞 아이콘 + 글자 2줄(주인 줄 14 · 600, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이는 4다. |
@@ -1135,7 +1137,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 
 **Tabs**
 
-- 크기 `md` · `sm`. 높이 44(`md`) · 40(`sm`), 좌우 · 상하 여백 10px, 글자 `label-base` 16px(`md`) · `label-md` 14px(`sm`) 굵게. 색은 선택 `fg.neutral`, 미선택 `fg.neutral-subtle`, 비활성 `fg.disabled`.
+- 크기 `md` · `sm`. 높이 44(`md`) · 40(`sm`), 좌우 · 상하 여백 10px, 글자 `label-base` 16px(`md`) · `label-md` 14px(`sm`) 굵게. 색은 선택 `fg.neutral`, 미선택 `fg.neutral-subtle`, 비활성 `fg.disabled-subtle`.
 - 탭이 5개 이하면 칸을 꽉 채우는 Fill, 6개 이상이거나 라벨이 길면 라벨 길이에 맞추는 Hug를 쓴다. 알림 배지는 여러 탭에 동시에 달지 않고, 내용을 확인하면 사라진다.
 
 ## Do's and Don'ts

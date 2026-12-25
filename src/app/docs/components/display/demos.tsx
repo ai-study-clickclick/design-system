@@ -30,7 +30,7 @@ export function CardDemo() {
     <Grid>
       <Phone label='variant="weak" · 유의사항(꼭 확인할 짧은 안내)'>
         <Card variant="weak">
-          <h3 className="text-label-base">유의사항</h3>
+          <CardTitle>유의사항</CardTitle>
           <ul className="flex list-disc flex-col gap-8 pl-16 text-body-md text-neutral-muted">
             <li>중간에 해지하면 약속한 금리보다 낮은 금리가 적용돼요</li>
             <li>우대 금리는 만기까지 유지해야 받을 수 있어요</li>
@@ -209,14 +209,16 @@ export function BadgeDemo() {
 export function AvatarDemo() {
   return (
     <Board>
-      <Example label="사진 없음 · 글자">
-        <Avatar fallback="김" />
+      <Example label="사진 없음 · 이름 첫 글자 + 이름으로 정한 색">
+        <Avatar name="김딸깍" />
+        <Avatar name="딸깍은행" />
+        <Avatar name="모아은행" />
       </Example>
-      <Example label="사진 없음 · 기본 아이콘">
+      <Example label="이름도 없음 · 기본 아이콘">
         <Avatar />
       </Example>
-      <Example label="size=sm · 40(목록 줄 앞, 임시)">
-        <Avatar size="sm" fallback="김" />
+      <Example label="size=sm · 40(목록 줄 앞)">
+        <Avatar size="sm" name="김딸깍" />
       </Example>
     </Board>
   );

@@ -384,7 +384,8 @@
   --toast-rounded: var(--radius-md);
   --toast-min-height: 44px;
   --toast-max-width: 464px;
-  --toast-padding: var(--space-10);
+  --toast-padding-left: var(--space-16);
+  --toast-padding-right: var(--space-10);
   --toast-padding-y: var(--space-14);
   --banner-informative-background-color: var(--bg-informative-weak);
   --banner-informative-text-color: var(--fg-informative-contrast);
@@ -448,7 +449,7 @@
   --top-bar-typography-font-weight: var(--typography-title-sm-font-weight);
   --top-bar-typography-line-height: var(--typography-title-sm-line-height);
   --top-bar-height: 44px;
-  --top-bar-padding: var(--space-16);
+  --top-bar-padding: var(--space-6);
   --top-bar-icon-size: 24px;
   --top-bar-icon-optical-size: 26px;
   --avatar-rounded: var(--radius-full);
