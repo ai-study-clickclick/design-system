@@ -43,6 +43,7 @@
 - 2-3 임시 값(`temp-tokens.css`)은 `DESIGN.md` v0.7로 옮기고 파일을 지웠다. 웹에서만 쓰는 계산 값(calc · env) · corner smoothing 보정 · 라운드 미리보기 · 움직임(keyframes)은 `src/app/globals.css`에 있다(토큰 아님). 3-2 비교표(이름 · 속성)에 아직 없는 속성(Button `sm` · `xs` · `primaryWeak` 등)은 3-2에서 맞춘다.
 - 2-3에서 사이트 위 메뉴에 메인 컬러(주황 기본 · 파랑 · 초록 · 빨강 · 노랑 · 보라 · 핑크 · 하늘)와 Light / Dark를 고르는 임시 미리보기를 넣었다(`src/styles/temp-theme.css`). 라운드 Small(`radius.base` 10) · Medium(16) · Large(20, Button · Badge · Checkbox · SegmentedControl · Counter · Tooltip은 완전히 둥글게, Small은 Chip · Calendar 날짜를 radius.md로)도 같은 메뉴에서 고른다(`src/app/globals.css`). 다크모드는 MVP 밖이라 느낌만 보는 용도다. 9차 미팅에서 미리보기는 두고 나중에 색 직접 지정 · 라운드 슬라이더로 고도화하기로 함. 사이트 설명 문구는 모두 "~한다"체로 쓴다.
 - 7차 미팅에서 `docs/PATTERNS.md`의 `[결정 필요]` 3묶음은 규칙 담당이 정하기로 함. 새 화면 성격 5개를 확정했고, 상태 화면 버튼은 `button-outline-md`로 정했다. `button-outline-md`는 `DESIGN.md` v0.6에 추가했다.
+- 3-5에서 `/audit`을 만들 때 점검에 넣을 것: `DESIGN.md` 컴포넌트 토큰과 `src/components/ui/` 코드 값이 같은지, 코드가 쓰지 않는 컴포넌트 토큰(365개 중 179개. `DESIGN.md` 값을 바꿔도 컴포넌트가 안 바뀜), 피그마 Variables와 `tokens.css`가 같은지, 피그마 컴포넌트의 모든 상태(눌림 · 비활성 포함)에 Variables가 연결됐는지, 안에 든 컴포넌트가 원본과 연결돼 있는지. 직접 쓴 값 · 없는 토큰은 값 검사(`npm run check:values`)가 보므로 넣지 않는다.
 - 규칙 문서 형식 통일은 `docs/CONVENTIONS.md` "MD 작성"을 따른다
 - 4-2(`/ui-review`)가 머지되면 `AGENTS.md`에 두 가지를 더한다: 규칙 지도의 `docs/EVAL.md` 줄, "역할과 작업 범위"의 "화면 1개 = `screen/` 브랜치 1개"에 평가는 평가 브랜치 하나에 모은다는 예외. 두 브랜치가 같은 파일을 고치지 않게 4-2 뒤로 미뤘다.
 - 6차 미팅에서 화면 상태를 정상 + 조건에 맞는 묶음(기다림 · 비어 있음 · 실패 · 이용 불가)으로 정함. 정의는 `docs/UX.md` "상태", 화면 성격별 장면은 `docs/PATTERNS.md` "화면 성격별 상태 장면"이 기준이다.
