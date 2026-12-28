@@ -1,0 +1,56 @@
+import { TriangleAlert } from "lucide-react";
+import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { Button } from "@/components/ui/button";
+import { ListItem } from "@/components/ui/list-item";
+import { TextButton } from "@/components/ui/text-button";
+
+// ReportSheet(이 화면 안에서만): 사기 신고가 있는 계좌일 때만, "다음"을 누르면 넘어가기 전에 묻는다
+// 안전한 쪽(보내지 않기)이 주요 버튼이고, 그래도 보내는 쪽은 아래 글자 버튼이다. 바깥을 누르거나 내려서 닫아도 송금은 진행되지 않는다
+export function ReportSheet({
+  open,
+  onOpenChange,
+  recipient,
+  account,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  recipient: string;
+  account: string;
+}) {
+  return (
+    <BottomSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      className="text-center"
+      title={
+        <span className="flex flex-col items-center gap-16">
+          <span className="flex size-56 items-center justify-center rounded-full bg-critical-tint text-critical">
+            <TriangleAlert aria-hidden className="size-32" />
+          </span>
+          {recipient}님이 맞나요?
+        </span>
+      }
+      description={
+        <>
+          사기 신고가 있는 계좌예요.
+          <br />
+          보내면 돌려받기 어려울 수 있어요.
+        </>
+      }
+      footer={
+        // 다음 단계(금액 입력)와 송금을 그만둔 뒤 화면은 범위 밖이라 두 버튼 모두 시트만 닫는다
+        <div className="flex flex-col items-center gap-12">
+          <Button className="w-full" onClick={() => onOpenChange(false)}>보내지 않기</Button>
+          <TextButton className="min-h-touch-min-tight" onClick={() => onOpenChange(false)}>
+            그래도 보내기
+          </TextButton>
+        </div>
+      }
+    >
+      <div className="rounded-lg bg-neutral-weak py-8">
+        <ListItem variant="info" title="받는 계좌" suffix={account} />
+        <ListItem variant="info" title="사기 신고" suffix={<span className="text-label-md text-critical-contrast">최근 3개월 동안 3번</span>} />
+      </div>
+    </BottomSheet>
+  );
+}
