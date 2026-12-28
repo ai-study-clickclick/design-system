@@ -5,7 +5,7 @@ import { User } from "lucide-react";
 import { cn } from "./cn";
 
 // Avatar: 사람 · 가게를 나타내는 동그란 사진. size md 48(기본) · sm 40(목록 줄 앞)
-// 사진이 없거나 못 불러오면 이름 첫 글자 + 이름으로 정한 색(DESIGN.md Avatar). 이름도 글자도 없으면 기본 아이콘
+// 사진이 없거나 못 불러오면 이름 첫 글자 + 이름으로 정한 색(DESIGN.md Avatar). 색은 name으로만 정하고, 이름 없이 글자만 주면 회색이다. 둘 다 없으면 기본 아이콘
 const TONES = [
   "bg-brand-tint text-brand-contrast",
   "bg-informative-tint text-informative-contrast",
@@ -26,14 +26,14 @@ export type AvatarProps = React.ComponentProps<typeof AvatarPrimitive.Root> & {
   alt?: string;
   /** 사람 · 가게 이름. 사진이 없을 때 첫 글자와 색을 정한다 */
   name?: string;
-  /** 이름 첫 글자 대신 보여 줄 것. 글자만 주면 그 글자로 색을 정한다 */
+  /** 이름 첫 글자 대신 보여 줄 것. 색은 정하지 않는다(이름을 알면 name을 준다) */
   fallback?: React.ReactNode;
   size?: "sm" | "md";
 };
 
 export function Avatar({ src, alt = "", name, fallback, size = "md", className, ...props }: AvatarProps) {
   const letter = fallback ?? name?.trim().slice(0, 1);
-  const toneKey = name?.trim() || (typeof fallback === "string" ? fallback : "");
+  const toneKey = name?.trim();
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"

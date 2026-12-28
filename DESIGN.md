@@ -235,10 +235,11 @@ typography:
 
 rounded:
   # 컴포넌트마다 SEED 라운드 값을 쓴다
-  # 테마는 radius.base 하나만 정하고 나머지는 /sync가 비율로 계산한다. 비율 = 0.375 / 0.5 / 0.75 / 1 / 1.25 / 1.5 (기본값 16px일 때 6/8/12/16/20/24)
+  # 테마는 radius.base 하나만 정하고 나머지는 /sync가 비율로 계산한다. 비율 = 0.375 / 0.5 / 0.625 / 0.75 / 1 / 1.25 / 1.5 (기본값 16px일 때 6/8/10/12/16/20/24)
   "radius.base": 16px
   "radius.xs": 6px      # 배지
   "radius.sm": 8px      # Button sm · xs, Skeleton 글자 줄
+  "radius.control": 10px  # Button md, SegmentedControl md, Counter
   "radius.md": 12px     # Button lg, 입력창, Toast
   "radius.lg": 16px     # 카드
   "radius.xl": 20px     # Modal
@@ -348,7 +349,7 @@ components:
     backgroundColor: "{colors.bg.brand-solid}"
     textColor: "{colors.fg.on-brand-solid}"
     typography: "{typography.label-md}"
-    rounded: 10px  # radius.base × 0.625
+    rounded: "{rounded.radius.control}"
     height: 40px
     padding: "{spacing.space.16}"
   button-primary-md-pressed:
@@ -380,7 +381,7 @@ components:
     borderColor: "{colors.stroke.neutral-weak}"
     borderWidth: 1px
     typography: "{typography.label-md}"
-    rounded: 10px  # radius.base × 0.625
+    rounded: "{rounded.radius.control}"
     height: 40px
     padding: "{spacing.space.16}"
   button-outline-md-pressed:
@@ -896,9 +897,9 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 
 ## Shapes
 
-- 라운드는 컴포넌트마다 SEED 값을 쓴다. 단계 값 6 · 8 · 12 · 16 · 20 · 24px는 SEED 라운드 단계이고, `radius.base`(= `radius.lg`) 16px에서 나머지를 비율로 계산한다. 테마는 이 값만 바꾼다.
+- 라운드는 컴포넌트마다 SEED 값을 쓴다. 단계 값 6 · 8 · 10 · 12 · 16 · 20 · 24px는 SEED 라운드 단계이고, `radius.base`(= `radius.lg`) 16px에서 나머지를 비율로 계산한다. 테마는 이 값만 바꾼다.
 - 기본 테마는 SEED 값을 기준으로 한다. 화면 작업에서 라운드가 작게 느껴지면 `radius.base`를 다시 정한다.
-- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` 10(`radius.base` × 0.625), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않고, 좌우를 띄운 `inset`만 `radius.md`(12)다.
+- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` · SegmentedControl `md` · Counter `radius.control`(10), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않고, 좌우를 띄운 `inset`만 `radius.md`(12)다.
 - 면이 크고 위로 뜰수록 라운드가 커진다(Vercel Geist 참고): 배지 6 < Button `sm` 8 < Button `md` 10 < Button `lg` · 입력 · Toast 12 < Button `xl` · 카드 16 < Modal 20 < Bottom sheet 24. 같은 컴포넌트에서 크기가 작아지면 라운드도 작게 한다.
 - 웹에서는 corner smoothing 보정을 늘 적용한다: 곡선(superellipse) + 라운드 1.45배. 곡선 보정을 지원하는 브라우저에서만 1.45배로 그리고, 완전히 둥근 모서리(`radius.full`)는 보정하지 않는다. 토큰 값은 피그마와 같고 보정은 그릴 때만 한다(`src/app/globals.css`).
 - Skeleton은 글자 줄 `radius.sm`(8), 카드 · 썸네일 `radius.lg`(16), 아바타 `radius.full`이다
@@ -1041,7 +1042,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
 | List item `info` | 줄 높이 40 · 줄 사이 0 · 항목 이름 14(`body-md`, `fg.neutral-muted`) · 값 14(`body-md`, `fg.neutral`) 오른쪽 정렬 · 화살표 16, 글자와 2 · 합계 줄(`emphasis`)은 항목 이름 16 bold(`label-base`) · 값 18 bold(`title-sm`), 둘 다 `fg.neutral` |
 | Top bar | 높이 44 · 좌우 여백 6(아이콘 버튼 40의 바깥. 왼쪽 제목은 화면 여백 16) · 제목은 가운데 18(`title-sm`). 뒤로가기 · 닫기가 없는 첫 화면은 왼쪽 24(`title-lg`)이고 줄 아래쪽에 맞춘다(`align=left`) · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
-| Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning은 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자, neutral은 `bg.neutral-tint` 면 + `fg.neutral-muted` 글자) 중 이름으로 정한 하나. 빨강(critical)은 오류 배지와 헷갈려 쓰지 않는다. 같은 이름은 늘 같은 색이다. |
+| Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning은 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자, neutral은 `bg.neutral-tint` 면 + `fg.neutral-muted` 글자) 중 이름으로 정한 하나. 빨강(critical)은 오류 배지와 헷갈려 쓰지 않는다. 색은 이름(`name`)으로만 정하고, 이름 없이 글자만 있으면 기본 회색(`bg.neutral-weak`)이다. 같은 이름은 늘 같은 색이다. |
 | BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`(제목 ~ 설명 `space.6` 6px), 기본 왼쪽 정렬 · 상품 그림이 있는 상세 요약만 가운데(`align=center`), 오른쪽 작은 글자 버튼(`action`) |
 | Select 카드형(임시) | 앞 아이콘 + 글자 2줄(주인 줄 14 · 600, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이는 4다. |
 | 늘 보이는 말풍선 TooltipBubble(임시) | 기본 톤 `brandWeak`: 면 `bg.brand-weak` · 그림자 없음 · 라운드 8(`radius.sm`) · 안 여백 12 × 8 · 글자 14 · 600 `fg.brand-contrast` 한 문장 · 폭은 글자만큼 · 꼬리로 가리킨다. `floating` 톤은 흰 면 + 그림자("Elevation" 표의 말풍선)다. |

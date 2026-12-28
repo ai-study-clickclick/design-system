@@ -311,7 +311,7 @@
   --button-primary-md-typography-font-size: var(--typography-label-md-font-size);
   --button-primary-md-typography-font-weight: var(--typography-label-md-font-weight);
   --button-primary-md-typography-line-height: var(--typography-label-md-line-height);
-  --button-primary-md-rounded: 10px;
+  --button-primary-md-rounded: var(--radius-control);
   --button-primary-md-height: 40px;
   --button-primary-md-padding: var(--space-16);
   --button-primary-md-pressed-background-color: var(--bg-brand-solid-pressed);
@@ -339,7 +339,7 @@
   --button-outline-md-typography-font-size: var(--typography-label-md-font-size);
   --button-outline-md-typography-font-weight: var(--typography-label-md-font-weight);
   --button-outline-md-typography-line-height: var(--typography-label-md-line-height);
-  --button-outline-md-rounded: 10px;
+  --button-outline-md-rounded: var(--radius-control);
   --button-outline-md-height: 40px;
   --button-outline-md-padding: var(--space-16);
   --button-outline-md-pressed-background-color: var(--bg-transparent-pressed);
@@ -643,6 +643,7 @@
   --radius-*: initial;
   --radius-xs: 6px;
   --radius-sm: 8px;
+  --radius-control: 10px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 20px;
