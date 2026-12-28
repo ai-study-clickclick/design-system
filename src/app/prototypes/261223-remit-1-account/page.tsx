@@ -3,9 +3,10 @@
 import ScreenFrame from "../screen-frame";
 import * as v01 from "./v0-1";
 import * as v02 from "./v0-2";
+import * as v03 from "./v0-3";
 
 // 브리프: briefs/261223-remit-1-account.md · 화면 성격: 입력(여러 단계 흐름의 1단계)
-// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx). 위 막대의 "버전"으로 바꿔 비교한다. 버전별 피드백은 evals/261223-1nah.md
+// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx). 위 막대의 "버전"으로 바꿔 비교한다. 버전별 피드백은 evals/261223-1nah.md
 const BY = { author: "Claude · 요청 1nah" };
 
 export default function RemitAccountScreen() {
@@ -14,6 +15,9 @@ export default function RemitAccountScreen() {
       versions={[
         { name: "v0.1", states: v01.STATES, render: v01.render, ...BY, createdAt: "26.12.23 23:19" },
         { name: "v0.2", states: v02.STATES, render: v02.render, ...BY, createdAt: "26.12.28 20:22" },
+        // v0.3은 은행 시트만 다른 두 시안이다
+        { name: "v0.3 2열", states: v03.STATES, render: v03.renderSide, ...BY, createdAt: "26.12.28 20:45" },
+        { name: "v0.3 3열", states: v03.STATES, render: v03.renderTop, ...BY, createdAt: "26.12.28 20:45" },
       ]}
     />
   );
