@@ -4,6 +4,7 @@ import { cn } from "@/components/ui/cn";
 import { Button } from "@/components/ui/button";
 import { ListItem } from "@/components/ui/list-item";
 import { TextButton } from "@/components/ui/text-button";
+import { TriangleAlertFill } from "./triangle-alert-fill";
 
 // ReportSheet(이 화면 안에서만): 사기 신고가 있는 계좌일 때만, "다음"을 누르면 넘어가기 전에 묻는다
 // 안전한 쪽(송금을 멈추는 쪽)이 주요 버튼이고, 그래도 보내는 쪽은 아래 글자 버튼이다. 바깥을 누르거나 내려서 닫아도 송금은 진행되지 않는다
@@ -13,6 +14,7 @@ export function ReportSheet({
   recipient,
   account,
   v3 = false,
+  v5 = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -20,6 +22,8 @@ export function ReportSheet({
   account: string;
   /** v0.3부터: 손잡이 없음 · 시트 위 끝 ~ 아이콘 40 · 버튼 이름을 "취소하기" 형태로 */
   v3?: boolean;
+  /** v0.5부터: 경고 아이콘 채움 · 아이콘 배경 64(아이콘 크기 32는 그대로) */
+  v5?: boolean;
 }) {
   return (
     <BottomSheet
@@ -29,8 +33,8 @@ export function ReportSheet({
       className="text-center"
       title={
         <span className={cn("flex flex-col items-center gap-16", v3 && "pt-20")}>
-          <span className="flex size-56 items-center justify-center rounded-full bg-critical-tint text-critical">
-            <TriangleAlert aria-hidden className="size-32" />
+          <span className={cn("flex items-center justify-center rounded-full bg-critical-tint text-critical", v5 ? "size-64" : "size-56")}>
+            {v5 ? <TriangleAlertFill aria-hidden className="size-32" /> : <TriangleAlert aria-hidden className="size-32" />}
           </span>
           {recipient}님이 맞나요?
         </span>
