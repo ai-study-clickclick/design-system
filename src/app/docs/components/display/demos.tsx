@@ -209,10 +209,12 @@ export function BadgeDemo() {
 export function AvatarDemo() {
   return (
     <Board>
-      <Example label="사진 없음 · 이름 첫 글자 + 이름으로 정한 색">
+      <Example label="사진 없음 · 이름 첫 글자 + 이름으로 정한 색 5종">
         <Avatar name="김딸깍" />
-        <Avatar name="딸깍은행" />
+        <Avatar name="나무은행" />
         <Avatar name="모아은행" />
+        <Avatar name="새싹은행" />
+        <Avatar name="하늘은행" />
       </Example>
       <Example label="이름도 없음 · 기본 아이콘">
         <Avatar />

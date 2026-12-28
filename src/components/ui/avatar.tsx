@@ -11,7 +11,7 @@ const TONES = [
   "bg-informative-tint text-informative-contrast",
   "bg-positive-tint text-positive-contrast",
   "bg-warning-tint text-warning-contrast",
-  "bg-critical-tint text-critical-contrast",
+  "bg-neutral-tint text-neutral-muted",
 ];
 
 // 같은 이름은 늘 같은 색
