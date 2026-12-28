@@ -17,6 +17,8 @@ const TOPICS = [
   { value: "remit", label: "송금 첫 화면" },
   { value: "account", label: "계좌 개설 완료" },
 ];
+// 위 막대 높이. 버전 고르기가 있는 화면은 세 줄이라 높다. 같은 주제끼리 화면 시작 위치를 맞춘다
+const BAR_HEIGHT: Record<string, string> = { remit: "122px", account: "90px" };
 const ROUNDS = [
   { value: "1", label: "1차" },
   { value: "2", label: "2차" },
@@ -56,9 +58,10 @@ export default function ComparePage() {
           <section
             key={path}
             data-compare={path}
+            style={{ "--bar-height": BAR_HEIGHT[itemTopic] } as React.CSSProperties}
             aria-label={title}
             // 비교판에서는 기기 화면 · 기기 크기 조절을 숨기고 상태 장면 · 만든 사람 · 일시만 남긴다. 상태 장면이 없는 화면도 막대 높이를 맞춘다
-            className={`md:w-[375px] md:shrink-0 [&_.touch-none]:hidden! [&_[aria-label='기기_화면']]:hidden! [&>div:last-child]:md:pt-12! [&>div:last-child>div:first-child]:md:min-h-[90px] [&>div:last-child>div:first-child>div:first-child]:md:flex-col [&>div:last-child>div:first-child>div:first-child]:md:items-start! [&>div:last-child>div:first-child>div:last-child]:hidden! ${
+            className={`md:w-[375px] md:shrink-0 [&_.touch-none]:hidden! [&_[aria-label='기기_화면']]:hidden! [&>div:last-child]:md:pt-12! [&>div:last-child>div:first-child]:md:min-h-(--bar-height) [&>div:last-child>div:first-child>div:first-child]:md:flex-col [&>div:last-child>div:first-child>div:first-child]:md:items-start! [&>div:last-child>div:first-child>div:last-child]:hidden! ${
               itemTopic !== topic ? "hidden" : itemRound === round ? "" : "hidden md:block"
             }`}
           >
