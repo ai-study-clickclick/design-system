@@ -5,8 +5,9 @@ import { cn } from "./cn";
 import { IconButton, type IconButtonProps } from "./icon-button";
 
 // TopBar: 화면 맨 위 제목 줄. 높이 44, 당근 AppBar 참고
-// title · left(뒤로 · 닫기) · right(아이콘 버튼) · tone default · basement · transparent
+// title · left(뒤로가기만) · right(닫기 · 아이콘 버튼) · tone default · basement · transparent
 // align center(가운데 18, 기본) · left(뒤로가기 · 닫기가 없는 첫 화면: 왼쪽 24, 줄 아래쪽에 맞춤)
+// 뒤로가기(화살표)는 늘 왼쪽, 닫기(X)는 늘 오른쪽에 둔다. 닫기를 left에 넣지 않는다
 // 뒤로가기와 닫기 중 무엇을 쓸지는 docs/UX.md "뒤로가기와 닫기는 다르다"
 // 스크롤해도 화면 맨 위에 붙어 있다(sticky). 아래에 Tabs가 있으면 prototypes의 ScrollHeader로 함께 감싼다(내리면 TopBar만 사라지고 Tabs는 남음)
 // 아이콘은 top-bar-icon-size(24). 뒤로가기 · 닫기는 선 하나짜리라 작아 보여 top-bar-icon-optical-size(26)로 보정한다. 선 굵기는 다른 아이콘과 같은 2px(icon-fixed-stroke)
