@@ -11,6 +11,7 @@ const sections = [
   { id: "notification-badge", title: "NotificationBadge", description: "새 소식이 있다는 빨간 점 · 숫자. 아이콘 오른쪽 위에 겹친다. 상태 · 분류는 Badge를 쓴다.", Demo: D.NotificationBadgeDemo },
   { id: "divider", title: "Divider", description: "내용 사이를 나누는 줄. 목록 · 묶음 사이는 line(좌우 여백 안쪽), 화면 안 큰 구역 사이는 thick(좌우 끝까지).", Demo: D.DividerDemo },
   { id: "accordion", title: "Accordion", description: "눌러서 펼치고 접는 묶음. 자주 묻는 질문 · 약관 · 유의 사항처럼 긴 글을 정리한다.", Demo: D.AccordionDemo },
+  { id: "bullet-info", title: "BulletInfo", description: "유의사항 · 조건 안내처럼 짧은 문장을 점 목록으로 보여 준다(팀 검토 전). 강조는 검정이 기본이고, 주황은 혜택 · 꼭 볼 값, 빨강은 매우 위험한 일에만 쓴다.", Demo: D.BulletInfoDemo },
   { id: "carousel", title: "Carousel", description: "옆으로 넘기는 이미지 슬라이드(배너 · 상품 사진). 손가락으로 밀거나 마우스로 끌어 넘긴다. 자동으로 넘기지 않는다.", Demo: D.CarouselDemo },
   { id: "avatar", title: "Avatar", description: "사람 · 가게를 나타내는 동그란 사진. 기본 48, 목록 줄 앞은 sm 40.", Demo: D.AvatarDemo },
 ];

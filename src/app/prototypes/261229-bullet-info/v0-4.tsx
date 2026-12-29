@@ -4,7 +4,7 @@
 
 import { Card } from "@/components/ui/card";
 import { TopBar, TopBarBackButton } from "@/components/ui/top-bar";
-import { BulletInfo, BulletStrong, type BulletInfoItem } from "./bullet-info";
+import { BulletInfo, BulletStrong, type BulletInfoItem } from "./bullet-info-v0-4";
 
 const ITEMS: BulletInfoItem[] = [
   { text: "매달 500,000원씩 넣었을 때 금액이에요" },

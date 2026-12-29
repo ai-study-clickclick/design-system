@@ -7,7 +7,7 @@ export const metadata = { title: "Components · 딸깍 디자인 시스템" };
 const groups = [
   { href: "/docs/components/actions", title: "Actions", description: "누르면 실행하는 부품", items: ["Button", "IconButton", "TextButton"] },
   { href: "/docs/components/inputs", title: "Inputs", description: "값을 넣거나 고르는 부품", items: ["Input", "DateInput", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Chip", "Counter", "Calendar", "NumberKeypad", "Agreement"] },
-  { href: "/docs/components/display", title: "Display", description: "내용을 담아 보여 주는 부품", items: ["Card", "ListItem", "Divider", "Accordion", "Badge", "Avatar", "NotificationBadge", "Carousel"] },
+  { href: "/docs/components/display", title: "Display", description: "내용을 담아 보여 주는 부품", items: ["Card", "ListItem", "Divider", "Accordion", "BulletInfo", "Badge", "Avatar", "NotificationBadge", "Carousel"] },
   { href: "/docs/components/navigation", title: "Navigation", description: "위치를 알려 주고 오가게 하는 부품", items: ["TopBar", "Tabs", "SegmentedControl", "Stepper", "BottomNavigation"] },
   { href: "/docs/components/feedback", title: "Feedback", description: "상태와 결과를 알려 주는 부품", items: ["Modal", "BottomSheet", "Toast", "Banner", "Spinner", "Skeleton", "Result", "ProgressBar", "Tooltip"] },
 ];
