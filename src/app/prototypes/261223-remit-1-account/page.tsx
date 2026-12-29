@@ -6,9 +6,10 @@ import * as v02 from "./v0-2";
 import * as v03 from "./v0-3";
 import * as v04 from "./v0-4";
 import * as v05 from "./v0-5";
+import * as v06 from "./v0-6";
 
 // 브리프: briefs/261223-remit-1-account.md · 화면 성격: 입력(여러 단계 흐름의 1단계)
-// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx · v0-4.tsx · v0-5.tsx). 위 막대의 "버전"으로 바꿔 비교한다. 버전별 피드백은 evals/261223-1nah.md
+// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx · v0-4.tsx · v0-5.tsx · v0-6.tsx). 위 막대의 "버전"으로 바꿔 비교한다. 버전별 피드백은 evals/261223-1nah.md
 const BY = { author: "Claude · 요청 1nah" };
 
 export default function RemitAccountScreen() {
@@ -22,6 +23,7 @@ export default function RemitAccountScreen() {
         { name: "v0.3 3열", states: v03.STATES, render: v03.renderTop, ...BY, createdAt: "26.12.28 20:45" },
         { name: "v0.4", states: v04.STATES, render: v04.render, ...BY, createdAt: "26.12.28 21:56" },
         { name: "v0.5", states: v05.STATES, render: v05.render, ...BY, createdAt: "26.12.28 22:17" },
+        { name: "v0.6", states: v06.STATES, render: v06.render, ...BY, createdAt: "26.12.29 13:30" },
       ]}
     />
   );

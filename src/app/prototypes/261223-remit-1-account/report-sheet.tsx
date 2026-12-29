@@ -15,6 +15,7 @@ export function ReportSheet({
   account,
   v3 = false,
   v5 = false,
+  v6 = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -24,6 +25,8 @@ export function ReportSheet({
   v3?: boolean;
   /** v0.5부터: 경고 아이콘 채움 · 아이콘 배경 64(아이콘 크기 32는 그대로) */
   v5?: boolean;
+  /** v0.6부터: 맨 아래가 글자 버튼이라 시트 아래 여백 16 → 8(DESIGN.md "하단 고정 영역"). 공용 시트의 16에서 8만큼 당긴다 */
+  v6?: boolean;
 }) {
   return (
     <BottomSheet
@@ -48,7 +51,7 @@ export function ReportSheet({
       }
       footer={
         // 다음 단계(금액 입력)와 송금을 그만둔 뒤 화면은 범위 밖이라 두 버튼 모두 시트만 닫는다
-        <div className="flex flex-col items-center gap-12">
+        <div className={cn("flex flex-col items-center gap-12", v6 && "-mb-8")}>
           <Button className="w-full" onClick={() => onOpenChange(false)}>
             {v3 ? "송금 취소하기" : "보내지 않기"}
           </Button>
