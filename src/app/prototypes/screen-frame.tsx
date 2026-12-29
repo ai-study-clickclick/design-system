@@ -1,7 +1,7 @@
 "use client";
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { useRef, useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import {
   ChevronDown,
   ChevronLeft,
@@ -73,9 +73,13 @@ type ScreenFrameProps =
   | { versions?: undefined; states: readonly string[]; children: (state: string) => React.ReactNode }
   | { versions: readonly ScreenVersion[]; states?: undefined; children?: undefined };
 
+/** true로 감싸면 첫 버전만 보이고 버전 고르기가 없다(비교 페이지) */
+export const FirstVersionOnlyContext = createContext(false);
+
 export default function ScreenFrame(props: ScreenFrameProps) {
+  const firstOnly = useContext(FirstVersionOnlyContext);
   const versions: readonly ScreenVersion[] =
-    props.versions ??
+    (firstOnly ? props.versions?.slice(0, 1) : props.versions) ??
     [
       {
         name: "",
