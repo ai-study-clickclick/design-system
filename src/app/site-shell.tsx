@@ -77,7 +77,7 @@ export default function SiteShell({ screens, children }: { screens: string[]; ch
       </header>
 
       <div className="mx-auto flex max-w-[1280px] gap-32 px-16 md:px-24 lg:gap-40">
-        <aside className="sticky top-56 hidden h-[calc(100vh-56px)] w-[240px] shrink-0 overflow-y-auto py-32 md:block">
+        <aside className="sticky top-56 hidden h-[calc(100vh-56px)] w-[264px] shrink-0 overflow-y-auto py-32 md:block">
           <Lnb groups={groups} pathname={pathname} />
         </aside>
         <div className="min-w-0 flex-1">{children}</div>
