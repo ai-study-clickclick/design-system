@@ -3,9 +3,10 @@
 import ScreenFrame from "../screen-frame";
 import * as v01 from "./v0-1";
 import * as v02 from "./v0-2";
+import * as v03 from "./v0-3";
 
 // 브리프: briefs/261223-youth-savings-done.md · 화면 성격: 완료 안내
-// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx). 위 막대의 "버전"으로 바꿔 비교한다. 버전별 피드백은 evals/261223-1nah.md
+// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx). 위 막대의 "버전"으로 바꿔 비교한다. 버전별 피드백은 evals/261223-1nah.md
 const BY = { author: "Claude · 요청 1nah" };
 
 export default function YouthSavingsDoneScreen() {
@@ -14,6 +15,7 @@ export default function YouthSavingsDoneScreen() {
       versions={[
         { name: "v0.1", render: v01.render, ...BY, createdAt: "26.12.23 22:29" },
         { name: "v0.2", render: v02.render, ...BY, createdAt: "26.12.28 22:58" },
+        { name: "v0.3", render: v03.render, ...BY, createdAt: "26.12.29 09:48" },
       ]}
     />
   );
