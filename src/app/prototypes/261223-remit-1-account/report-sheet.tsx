@@ -1,5 +1,7 @@
 import { TriangleAlert } from "lucide-react";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
+import { BulletStrong } from "@/components/ui/bullet-info";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/components/ui/cn";
 import { Button } from "@/components/ui/button";
 import { ListItem } from "@/components/ui/list-item";
@@ -16,6 +18,7 @@ export function ReportSheet({
   v3 = false,
   v5 = false,
   v6 = false,
+  v7 = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -27,6 +30,8 @@ export function ReportSheet({
   v5?: boolean;
   /** v0.6부터: 맨 아래가 글자 버튼이라 시트 아래 여백 16 → 8(DESIGN.md "하단 고정 영역"). 공용 시트의 16에서 8만큼 당긴다 */
   v6?: boolean;
+  /** v0.7부터: 계좌 개설 완료와 같은 규칙. 카드 안 정보 줄 사이 12 · 여백 16, 빨강 강조는 블릿 인포와 같은 색 */
+  v7?: boolean;
 }) {
   return (
     <BottomSheet
@@ -61,10 +66,26 @@ export function ReportSheet({
         </div>
       }
     >
-      <div className="rounded-lg bg-neutral-weak py-8">
-        <ListItem variant="info" title="받는 계좌" suffix={account} />
-        <ListItem variant="info" title="사기 신고" suffix={<span className="text-label-md text-critical-contrast">최근 3개월 동안 3번</span>} />
-      </div>
+      {v7 ? (
+        <Card variant="weak" className="gap-12 rounded-lg">
+          <ListItem variant="info" className="min-h-0 px-0 py-0" title="받는 계좌" suffix={account} />
+          <ListItem
+            variant="info"
+            className="min-h-0 px-0 py-0"
+            title="사기 신고"
+            suffix={
+              <BulletStrong tone="critical">
+                <span className="font-bold">최근 3개월 동안 3번</span>
+              </BulletStrong>
+            }
+          />
+        </Card>
+      ) : (
+        <div className="rounded-lg bg-neutral-weak py-8">
+          <ListItem variant="info" title="받는 계좌" suffix={account} />
+          <ListItem variant="info" title="사기 신고" suffix={<span className="text-label-md text-critical-contrast">최근 3개월 동안 3번</span>} />
+        </div>
+      )}
     </BottomSheet>
   );
 }

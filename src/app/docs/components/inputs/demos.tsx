@@ -113,6 +113,14 @@ export function SelectDemo() {
           <Select label="통신사" options={[]} invalid errorMessage="통신사를 골라 주세요" />
         </Phone>
       </Part>
+      <Part title="variant=box · smallIcon · 아이콘 + 글자 한 줄(은행처럼 로고와 이름만 있는 값)">
+        <Phone label="variant=box · smallIcon · 고르기 전">
+          <Select label="은행" options={bankLogos} placeholder="은행 선택" />
+        </Phone>
+        <Phone label="variant=box · smallIcon · 선택됨(높이 같음)">
+          <Select label="은행" options={bankLogos} defaultValue="ddal" />
+        </Phone>
+      </Part>
       <Part title="variant=plain · 테두리 없는 작은 선택(정렬 · 기간 필터)">
         <Example label="정렬">
           <Select
@@ -155,6 +163,17 @@ const accounts = [
   { value: "a", icon: <Avatar size="sm" fallback="딸" />, label: "딸깍은행 1002-381-554821", description: "입출금통장" },
   { value: "b", icon: <Avatar size="sm" fallback="모" />, label: "모아은행 352-0187-6630-13", description: "월급통장" },
 ];
+
+// 시트 목록에는 40, 고른 값 앞에는 24 아이콘을 쓴다
+const bankLogos = [
+  { value: "ddal", label: "딸깍은행", initial: "딸" },
+  { value: "moa", label: "모아은행", initial: "모" },
+  { value: "saebom", label: "새봄은행", initial: "새" },
+].map(({ initial, ...bank }) => ({
+  ...bank,
+  icon: <Avatar size="sm" fallback={initial} />,
+  smallIcon: <Avatar size="sm" className="size-24" fallback={<span className="text-label-sm">{initial}</span>} />,
+}));
 
 export function CheckboxDemo() {
   const items = ["서비스 이용약관 동의(필수)", "개인정보 수집 · 이용 동의(필수)", "마케팅 정보 수신 동의(선택)"];

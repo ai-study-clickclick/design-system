@@ -17,6 +17,7 @@ import { ListItem } from "./list-item";
 // card(아이콘 + 글자 2줄, 임시): 고른 값을 카드처럼 다 보여 주는 입력 버튼. 계좌 · 카드처럼 로고와 보조 정보가 있는 값
 //   모서리 radius.lg(입력칸보다 한 단계 둥글게), 시트 목록 사이 4. 테두리 · 포커스 · 오류는 입력칸과 같음(stroke.neutral-weak), 주인 줄 14 굵기 600(카드 · 시트 목록 같게) · 보조 줄 body-sm
 //   기본값이 있고 바꿀 수 있는 값에 쓴다. 오른쪽 화살표로 누르면 바뀐다는 것을 알린다. 시트 목록은 ListItem md + 같은 아이콘
+// box + smallIcon(아이콘 + 글자 한 줄): 은행처럼 로고와 이름만 있는 값. 고르기 전후 높이가 입력칸 높이(52)로 같다. 아이콘 24, 글자와 8. 보조 줄이 있으면 card를 쓴다
 // 시트 안 선택 목록은 ListItem selected(오른쪽 끝 체크: 꺼짐 · 켜짐)
 export type SelectOption = {
   value: string;
@@ -24,6 +25,8 @@ export type SelectOption = {
   disabled?: boolean;
   /** card: 앞 아이콘(은행 로고 등, Avatar sm) */
   icon?: React.ReactNode;
+  /** box: 고른 값 앞 작은 아이콘(24). 글자 한 줄만 있는 값에 쓴다. 시트 목록에는 icon이 보인다 */
+  smallIcon?: React.ReactNode;
   /** card: 보조 줄(계좌 이름 등) */
   description?: React.ReactNode;
 };
@@ -106,9 +109,12 @@ export function Select({
           </span>
         </>
       ) : (
+      <>
+      {variant === "box" && selected?.smallIcon && <span className="flex size-24 shrink-0 items-center justify-center">{selected.smallIcon}</span>}
       <span className={cn("min-w-0 truncate", variant === "box" && "flex-1", !selected && variant === "box" && "text-placeholder font-(--input-placeholder-font-weight)")}>
         {selected ? selected.label : placeholder}
       </span>
+      </>
       )}
       <ChevronDown aria-hidden className={cn(fieldIconClass, disabled && "text-disabled")} />
     </button>
