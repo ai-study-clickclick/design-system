@@ -6,7 +6,7 @@ import { cn } from "@/components/ui/cn";
 // 강조 tone: 줄 전체(item.tone)나 문장 일부(BulletStrong). 굵기 600이고, 줄 전체를 강조하면 점도 같은 색이다
 //   neutral 검정 fg.neutral(기본) · brand 주황 fg.brand-contrast(혜택 · 꼭 볼 값) · critical 빨강(돈을 잃는 등 매우 위험한 일에만)
 //   빨강은 흰 배경 fg.critical(red-700) · 회색 배경 red-800(red-700은 연한 배경 위 대비 60에 못 미친다. 쓰임새 토큰이 없어 견본에서만 기본 색표를 쓴다)
-// children: 하위 내용. 앞 표시는 짧은 줄(6 × 1), 줄 사이 4
+// children: 하위 내용. 앞 표시는 짧은 줄(4 × 1, 글자가 아니라 그린 선), 줄 사이 4
 export type BulletTone = "neutral" | "brand" | "critical";
 export type BulletInfoItem = { text: React.ReactNode; tone?: BulletTone; children?: React.ReactNode[] };
 
@@ -37,7 +37,7 @@ export function BulletInfo({ items, surface = "default", className }: { items: B
                 {item.children.map((child, j) => (
                   <li key={j} className="flex gap-6">
                     <span aria-hidden className={MARK}>
-                      <span className="w-6 border-t border-current" />
+                      <span className="w-4 border-t border-current" />
                     </span>
                     <span className="min-w-0 flex-1">{child}</span>
                   </li>
