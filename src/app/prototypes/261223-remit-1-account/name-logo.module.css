@@ -1,0 +1,9 @@
+/* 은행 로고 이미지 대신 쓰는 임시 색이다. 은행마다 다른 로고 색을 흉내 낸 것이라 디자인 토큰이 아니다. 실제 로고 이미지가 생기면 이 파일을 지운다 */
+.logo { color: var(--fg-static-white); }
+.c0 { background: #10ab7d; }
+.c1 { background: #217cf9; }
+.c2 { background: #f5468c; }
+.c3 { background: #12a5e3; }
+.c4 { background: #ff6600; }
+.c5 { background: #8a5cf6; }
+.c6 { background: #fa342c; }

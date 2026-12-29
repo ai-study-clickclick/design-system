@@ -19,6 +19,7 @@ export function ReportSheet({
   v5 = false,
   v6 = false,
   v7 = false,
+  v9 = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -32,15 +33,17 @@ export function ReportSheet({
   v6?: boolean;
   /** v0.7부터: 계좌 개설 완료와 같은 규칙. 카드 안 정보 줄 사이 12 · 여백 16, 빨강 강조는 블릿 인포와 같은 색 */
   v7?: boolean;
+  /** v0.9부터: 버튼이 있는 시트라 핸들을 둔다. 핸들 자리 12를 빼고 시트 위 끝 ~ 아이콘은 그대로 40 */
+  v9?: boolean;
 }) {
   return (
     <BottomSheet
       open={open}
       onOpenChange={onOpenChange}
-      showHandle={!v3}
+      showHandle={!v3 || v9}
       className="text-center"
       title={
-        <span className={cn("flex flex-col items-center gap-16", v3 && "pt-20")}>
+        <span className={cn("flex flex-col items-center gap-16", v3 && (v9 ? "pt-8" : "pt-20"))}>
           <span className={cn("flex items-center justify-center rounded-full bg-critical-tint text-critical", v5 ? "size-64" : "size-56")}>
             {v5 ? <TriangleAlertFill aria-hidden className="size-32" /> : <TriangleAlert aria-hidden className="size-32" />}
           </span>
