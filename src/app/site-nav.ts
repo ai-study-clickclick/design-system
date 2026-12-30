@@ -1,6 +1,6 @@
 // 사이트 메뉴. 위 메뉴(라이브러리 · 프로토타입)를 고르면 왼쪽 메뉴(LNB)가 그 영역의 목록으로 바뀐다
 // 라이브러리 목록 순서대로 이전 · 다음 문서 링크도 만든다
-export type NavItem = { href: string; title: string; ready?: boolean };
+export type NavItem = { href: string; title: string; ready?: boolean; /** 위 화면의 연관 화면 */ branch?: boolean };
 export type NavGroup = { title: string; items: NavItem[] };
 export type Section = { key: "docs" | "prototypes"; href: string; title: string };
 
@@ -41,11 +41,20 @@ export const libraryGroups: NavGroup[] = [
   },
 ];
 
-export function prototypeGroups(screens: string[]): NavGroup[] {
+type NavTree = { screen: { name: string }; related: { name: string }[] };
+
+// 원래 화면 아래에 연관 화면을 가지(ㄴ)로 붙인다. 테스트 화면과 기록은 Tests에 모은다
+const screenItems = (trees: NavTree[]): NavItem[] =>
+  trees.flatMap(({ screen, related }) =>
+    [screen, ...related].map(({ name }, i) => ({ href: `/prototypes/${name}`, title: name, ready: true, branch: i > 0 })),
+  );
+
+export function prototypeGroups({ tests, screens }: { tests: NavTree[]; screens: NavTree[] }): NavGroup[] {
   return [
     { title: "Prototypes", items: [{ href: "/prototypes", title: "All screens", ready: true }] },
-    { title: "Screens", items: screens.map((name) => ({ href: `/prototypes/${name}`, title: name, ready: true })) },
-  ];
+    { title: "Tests", items: [{ href: "/prototypes/records", title: "Test records", ready: true }, ...screenItems(tests)] },
+    { title: "Screens", items: screenItems(screens) },
+  ].filter((g) => g.items.length > 0);
 }
 
 export const sectionOf = (pathname: string): Section["key"] =>

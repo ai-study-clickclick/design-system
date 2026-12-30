@@ -1,17 +1,18 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { cn } from "@/components/ui/cn";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { createContext, useContext, useRef, useState } from "react";
 import {
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Ellipsis,
   Lock,
-  Maximize,
   Plus,
   RotateCcw,
 } from "lucide-react";
+import { Select, type SelectProps } from "@/components/ui/select";
 import { PortalContainerProvider } from "@/components/ui/portal-container";
 import { AppViewExit, enterAppView, useAppView } from "./app-view";
 
@@ -20,7 +21,7 @@ import { AppViewExit, enterAppView, useAppView } from "./app-view";
 // 화면 이동은 사이트 왼쪽 메뉴에서 한다
 // 앱 콘텐츠 폭은 기준 375px, 최대 540px(`DESIGN.md` "Layout")라서, 540px보다 넓은 기기에서는 콘텐츠가 가운데에 놓인다
 // 기기 크기는 CSS 픽셀(브라우저가 쓰는 크기) 기준이다
-// 휴대폰(768px 미만)에서는 기기 크기 조절 · 기기 화면 없이 화면 폭을 다 쓴다. 위 막대는 한 줄(버전 · 상태 장면 · 앱으로 보기)이고, "앱으로 보기"를 누르면 앱 화면만 꽉 찬다(app-view.tsx)
+// 휴대폰(768px 미만)에서는 기기 크기 조절 · 기기 화면 없이 화면 폭을 다 쓴다. 위 막대는 한 줄(버전 · 상태 장면 · 전체보기)이고, "전체보기"를 누르면 앱 화면만 꽉 찬다(app-view.tsx)
 // PC에서는 앱 화면 영역에 transform을 걸어, 화면에 고정되는 요소(하단 고정 버튼 · Toast의 fixed)가 브라우저 창이 아니라 앱 화면 기준으로 붙게 한다
 // Modal · BottomSheet는 PortalContainerProvider로 앱 화면 영역 안에 붙여 기기 화면 안에 뜨게 한다
 // 상태 장면(docs/PATTERNS.md "화면 성격별 상태 장면")은 한 화면 안에서 위 막대의 "상태 장면"으로 바꿔 본다
@@ -344,19 +345,19 @@ function Toolbar({
     <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak px-16 py-8 md:rounded-lg md:border md:p-12">
       <div className="flex min-w-0 flex-1 items-center gap-8 md:flex-initial md:flex-wrap">
         {versions && (
-          <SelectBox
+          <ToolSelect
             label="버전"
             value={version}
-            onChange={onVersion}
+            onValueChange={onVersion}
             options={[...versions].reverse().map((name) => ({ value: name, label: name }))}
           />
         )}
         {states && states.length > 1 && (
-          <SelectBox
+          <ToolSelect
             label="상태 장면"
             className="md:hidden"
             value={state}
-            onChange={onState}
+            onValueChange={onState}
             options={states.map((name) => ({ value: name, label: STATE_LABELS[name] ?? name }))}
           />
         )}
@@ -379,22 +380,17 @@ function Toolbar({
           options={(Object.keys(CHROMES) as Chrome[]).map((k) => ({ value: k, label: CHROMES[k].label }))}
         />
         {meta && <span className="hidden px-4 md:inline text-label-sm text-neutral-subtle">{meta}</span>}
-        <button
-          type="button"
-          onClick={enterAppView}
-          className="ml-auto flex h-40 shrink-0 items-center gap-6 rounded-sm bg-neutral-weak px-12 text-label-md whitespace-nowrap text-neutral active:bg-neutral-weak-pressed md:hidden"
-        >
-          <Maximize size={16} aria-hidden className="max-[359px]:hidden" />
-          앱으로 보기
-        </button>
+        <Button size="sm" variant="secondary" onClick={enterAppView} className="ml-auto md:hidden">
+          전체보기
+        </Button>
       </div>
       {meta && <p className="w-full truncate text-label-sm text-neutral-subtle md:hidden">{meta}</p>}
 
       <div className="hidden items-center gap-8 md:flex">
-        <SelectBox
+        <ToolSelect
           label="기기 크기"
           value={device}
-          onChange={(name) => {
+          onValueChange={(name) => {
             const found = DEVICES.find((d) => d.name === name);
             if (found) onSize(found.size);
           }}
@@ -422,36 +418,16 @@ function Toolbar({
   );
 }
 
-function SelectBox({
+// 고르기 칸은 디자인 시스템의 Select plain(작은 드롭다운)을 그대로 쓴다
+function ToolSelect({
   label,
-  value,
-  onChange,
-  options,
-  className = "",
-}: {
-  label: string;
-  className?: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string }[];
-}) {
+  className,
+  ...props
+}: { label: string; className?: string } & Pick<SelectProps, "value" | "onValueChange" | "options">) {
   return (
-    <label className={`relative flex min-w-0 items-center ${className}`}>
-      <span className="sr-only">{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        // 휴대폰은 글자 16. iPhone Safari가 16보다 작은 선택 칸을 누르면 화면을 확대한다
-        className="h-40 w-full min-w-0 cursor-pointer appearance-none truncate rounded-sm border border-neutral-weak bg-layer-default pr-24 pl-8 text-label-base text-neutral hover:bg-transparent-pressed md:h-32 md:w-auto md:pr-32 md:pl-12 md:text-label-md"
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown size={16} aria-hidden className="pointer-events-none absolute right-6 text-neutral-muted md:right-10" />
-    </label>
+    <div role="group" aria-label={label} className={cn("shrink-0", className)}>
+      <Select variant="plain" {...props} />
+    </div>
   );
 }
 

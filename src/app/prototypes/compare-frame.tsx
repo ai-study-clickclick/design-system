@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { TextButton } from "@/components/ui/text-button";
 import { FirstVersionOnlyContext } from "./screen-frame";
 
 export type CompareItem = {
@@ -30,9 +31,9 @@ export default function CompareFrame({ title, items }: { title: string; items: C
         <SegmentedControl size="sm" aria-label="회차" value={round} onValueChange={setRound} options={items.map((i) => ({ value: i.round, label: i.round }))} />
         <p className="min-w-0 flex-1 truncate text-body-sm text-neutral-muted">{current.by}</p>
         {current.path && (
-          <Link href={`/prototypes/${current.path}`} className="flex min-h-touch-min-tight shrink-0 items-center text-label-md text-neutral-muted underline">
-            따로 열기
-          </Link>
+          <TextButton asChild className="mx-0 -mr-12 shrink-0">
+            <Link href={`/prototypes/${current.path}`}>따로 열기</Link>
+          </TextButton>
         )}
       </div>
 
@@ -54,9 +55,9 @@ export default function CompareFrame({ title, items }: { title: string; items: C
                   <p className="mt-4 text-body-sm text-neutral-muted">{by}</p>
                 </div>
                 {path && (
-                  <Link href={`/prototypes/${path}`} className="text-label-md text-neutral-muted underline">
-                    따로 열기
-                  </Link>
+                  <TextButton asChild className="shrink-0">
+                    <Link href={`/prototypes/${path}`}>따로 열기</Link>
+                  </TextButton>
                 )}
               </header>
               {/* 첫 시안(v0.1)끼리만 비교한다. 고친 버전은 "따로 열기"에서 본다 */}
