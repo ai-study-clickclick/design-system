@@ -5,11 +5,12 @@ import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
 import { BodyTitle } from "@/components/ui/body-title";
+import { BulletInfo, BulletStrong } from "@/components/ui/bullet-info";
 import { Carousel } from "@/components/ui/carousel";
 import { Divider } from "@/components/ui/divider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardHeading, CardImageSlot, CardTitle } from "@/components/ui/card";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardHeading, CardImageSlot, CardRows, CardTitle } from "@/components/ui/card";
 import { IconButton } from "@/components/ui/icon-button";
 import { ListItem } from "@/components/ui/list-item";
 import { NotificationBadge } from "@/components/ui/notification-badge";
@@ -28,13 +29,38 @@ function ImagePlaceholder({ label }: { label: string }) {
 export function CardDemo() {
   return (
     <Grid>
-      <Phone label='variant="weak" · 유의사항(꼭 확인할 짧은 안내)'>
+      <Phone label='variant="weak" · 유의사항(보조 안내, 라운드 12)'>
         <Card variant="weak">
           <CardTitle>유의사항</CardTitle>
-          <ul className="flex list-disc flex-col gap-8 pl-16 text-body-md text-neutral-muted">
-            <li>중간에 해지하면 약속한 금리보다 낮은 금리가 적용돼요</li>
-            <li>우대 금리는 만기까지 유지해야 받을 수 있어요</li>
-          </ul>
+          <BulletInfo
+            items={[
+              { text: "중간에 해지하면 약속한 금리보다 낮은 금리가 적용돼요" },
+              { text: "우대 금리는 만기까지 유지해야 받을 수 있어요" },
+            ]}
+          />
+        </Card>
+      </Phone>
+      <Phone label='variant="weak" level="main" · 완료 화면의 꼭 볼 값(라운드 16) + CardRows'>
+        <div className="flex flex-col gap-12">
+          <Card variant="weak" level="main">
+            <CardRows>
+              <ListItem variant="info" title="계좌번호" suffix="123-456-789012" />
+              <ListItem variant="info" title="만기일" suffix="2029년 12월 23일" />
+              <ListItem variant="info" title="금리" suffix="연 5%" highlight />
+              <Divider />
+              <ListItem variant="info" title="예상 금액" suffix="20,467,500원" emphasis />
+            </CardRows>
+          </Card>
+          <BulletInfo items={[{ text: "매달 500,000원씩 넣었을 때 금액이에요" }]} />
+        </div>
+      </Phone>
+      <Phone label="elevated · 화면을 대표하는 큰 카드 하나">
+        <Card elevated>
+          <CardHeading>
+            <CardTitle>내 자산</CardTitle>
+            <CardDescription>12월 30일 기준</CardDescription>
+          </CardHeading>
+          <CardContent className="text-title-lg">4,760,000원</CardContent>
         </Card>
       </Phone>
       <Phone label="기본 · 제목 + 부제">
@@ -192,7 +218,17 @@ const toneLabels = { neutral: "보통", brand: "추천", informative: "안내", 
 
 export function BadgeDemo() {
   return (
-    <Board title="최소 높이 24 · 글자 12" column>
+    <Board title="글자 12 · 굵기 600" column>
+      <Example label="size=md · 24(기본)">
+        <Badge tone="brand">추천</Badge>
+        <Badge tone="positive">완료</Badge>
+      </Example>
+      <Example label="size=sm · 20(좁은 자리)">
+        <Badge size="sm" tone="brand">추천</Badge>
+        <Badge size="sm" tone="positive">완료</Badge>
+        <Badge size="sm" variant="solid" tone="critical">실패</Badge>
+        <Badge size="sm" variant="outline">보통</Badge>
+      </Example>
       {(["weak", "solid", "outline"] as const).map((variant) => (
         <Example key={variant} label={`variant=${variant}`}>
           {tones.map((tone) => (
@@ -223,6 +259,42 @@ export function AvatarDemo() {
         <Avatar size="sm" name="김딸깍" />
       </Example>
     </Board>
+  );
+}
+
+export function BulletInfoDemo() {
+  return (
+    <Grid>
+      <Phone label="기본 · 하위 내용(children)">
+        <BulletInfo
+          items={[
+            { text: "매달 500,000원씩 넣었을 때 금액이에요" },
+            { text: "정부 기여금은 넣은 돈에 맞춰 매달 쌓여요", children: ["한 달에 500,000원까지 넣은 돈만 계산해요", "소득이 바뀌면 다음 해부터 기여금 비율이 달라질 수 있어요"] },
+            { text: "한두 달 넣지 못해도 계좌는 그대로 유지돼요" },
+          ]}
+        />
+      </Phone>
+      <Phone label="줄 전체 강조(tone)">
+        <BulletInfo
+          items={[
+            { text: "한 사람이 계좌를 하나만 만들 수 있어요", tone: "neutral" },
+            { text: "만기 전에 해지하면 정부 기여금을 받을 수 없어요", tone: "critical" },
+          ]}
+        />
+      </Phone>
+      <Phone label="문장 일부 강조(BulletStrong) · 회색 카드 안">
+        <Card variant="weak">
+          <h3 className="text-label-base">유의사항</h3>
+          <BulletInfo
+            items={[
+              { text: <>자동이체는 <BulletStrong>매달 25일 오전 9시</BulletStrong>에 빠져나가요</> },
+              { text: <>만기까지 넣으면 <BulletStrong>최대 연 5%</BulletStrong>를 받을 수 있어요</> },
+              { text: <><BulletStrong tone="critical">6달 이상</BulletStrong> 돈을 넣지 않으면 해지될 수 있어요</> },
+            ]}
+          />
+        </Card>
+      </Phone>
+    </Grid>
   );
 }
 

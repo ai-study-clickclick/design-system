@@ -1,18 +1,26 @@
 import { cn } from "./cn";
 
 // Card: 사진이 주인 항목이나 묶음을 담는 면. shadcn 구조 그대로
-// variant default · weak(회색 카드, 테두리 없음. 유의사항처럼 꼭 확인할 짧은 안내를 화면 아래쪽에 묶는다)
-// 라운드 16(weak 12) · 여백 16 · bg.layer-default · stroke.neutral-weak 1px · 그림자 없음
-export type CardProps = React.ComponentProps<"div"> & { variant?: "default" | "weak" };
+// variant default · weak(회색 카드 bg.neutral-muted, 테두리 없음. 완료 화면의 꼭 볼 값 · 유의사항)
+// level main(라운드 16) · sub(라운드 12). 모서리는 카드 색이 아니라 화면에서 맡은 일로 정한다. 화면의 주인공 카드는 main, 보조 안내는 sub. 기본값은 default면 main, weak면 sub
+// elevated: 그림자 shadow.s1. 화면을 대표하는 큰 카드가 하나만 있을 때만 쓴다. 목록 · 작은 카드에는 쓰지 않는다
+// 여백 16 · bg.layer-default · stroke.neutral-weak 1px
+export type CardProps = React.ComponentProps<"div"> & {
+  variant?: "default" | "weak";
+  level?: "main" | "sub";
+  elevated?: boolean;
+};
 
-export function Card({ variant = "default", className, ...props }: CardProps) {
+export function Card({ variant = "default", level = variant === "weak" ? "sub" : "main", elevated, className, ...props }: CardProps) {
   return (
     <div
       data-slot="card"
       data-variant={variant}
       className={cn(
         "group/card flex flex-col p-16 text-neutral",
-        variant === "weak" ? "gap-8 rounded-md bg-neutral-weak" : "gap-16 rounded-lg border border-neutral-weak bg-layer-default",
+        variant === "weak" ? "gap-8 bg-neutral-muted" : "gap-16 border border-neutral-weak bg-layer-default",
+        level === "main" ? "rounded-lg" : "rounded-md",
+        elevated && "shadow-s1",
         className,
       )}
       {...props}
@@ -58,6 +66,12 @@ export function CardImageSlot({ className, ...props }: React.ComponentProps<"div
 
 export function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-content" className={cn("text-body-lg", className)} {...props} />;
+}
+
+/** 카드 안 정보 줄 묶음(ListItem info). 줄 사이 12, Divider 위아래 16. 줄의 좌우 · 위아래 여백은 카드 여백이 대신한다(globals.css)
+ * 누르는 줄(화살표)은 좁히지 않고 높이 40을 지킨다 */
+export function CardRows({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="card-rows" className={cn("flex flex-col gap-(--card-row-gap) *:data-[slot=divider]:my-4", className)} {...props} />;
 }
 
 export function CardFooter({ className, ...props }: React.ComponentProps<"div">) {

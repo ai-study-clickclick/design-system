@@ -7,6 +7,8 @@ const groups = [
   { key: "title", title: "Title", description: "화면 제목과 큰 묶음의 제목에 쓴다" },
   { key: "body", title: "Body", description: "본문과 설명 글에 쓴다" },
   { key: "emphasis", title: "Emphasis", description: "본문 크기에서 조금 힘을 줄 때 쓴다" },
+  { key: "strong", title: "Strong", description: "작은 글자를 Emphasis보다 더 또렷하게 보여 줄 때 쓴다(고른 계좌 이름 · 안내 글자 강조)" },
+  { key: "article", title: "Article", description: "약관 · 처리방침처럼 긴 글의 본문. 줄 높이가 넓다" },
   { key: "label", title: "Label", description: "버튼 · 탭 · 배지처럼 누르거나 고르는 요소의 글자" },
   { key: "caption", title: "Caption", description: "작은 보조 글자" },
 ];

@@ -21,13 +21,15 @@
 
 ## 주의 사항
 
+- 11차 미팅 결정과 화면 테스트 의견을 `DESIGN.md` v0.12 · `docs/UX.md` v0.12 · `docs/WRITING.md` v0.6 · `docs/PATTERNS.md` v0.6과 공용 부품에 반영했다. BodyTitle · BulletInfo · TooltipBubble을 정식으로 넣어 MVP가 40개가 됐다(카드형 Select는 Select의 한 종류라 세지 않음). 회색 카드는 gray-100, 기준 화면 폭은 393이다. 바뀐 컴포넌트와 새 토큰은 피그마에 3-2에서 맞춘다.
+- 11차에서 다음으로 넘긴 것: Toast가 하단 고정 버튼을 가리는 문제 · 비밀번호 찾기 자리 · 못 누르는 이유 글 · 글자 크기 조정 · 안내 글자 기본 색. 정할 때까지 지금 규칙을 따른다.
 - 간격 가이드(관계 단계 4 · 8 · 12 · 16 · 24 · 32와 형태별 간격)를 `DESIGN.md` v0.9 "Layout"에 옮겼다. 가이드 값이 `DESIGN.md` · 코드와 다른 곳(제목 ~ 설명 6, 목록 앞 요소 10, 시트 목록 사이 4, 영역 사이 32, 화면 아래 56)은 `DESIGN.md` 값을 남겼다.
 - `/generate-screen` 화면 평가 의견을 `DESIGN.md` v0.10 · `docs/UX.md` v0.11 · `docs/WRITING.md` v0.5 · `docs/PATTERNS.md` v0.5와 컴포넌트에 반영했다. InfoRow를 List item `info`로 합쳐 MVP가 38개에서 37개가 됐고, 옛 InfoRow 코드는 이미 만든 적금 해지 화면에만 남긴다. 바뀐 컴포넌트는 피그마에 3-2에서 맞춘다.
-- 화면 평가 의견 중 테스트 뒤에 정할 것: 회색 바탕 위 카드 테두리 · 카드 안 줄 간격과 위아래 여백 · 말풍선이 가리킬 대상 · 달 고르기 모양. 정할 때까지 지금 규칙을 따른다.
+- 화면 평가 의견 중 테스트 뒤에 정할 것: 회색 바탕 위 카드 테두리 · 말풍선이 가리킬 대상 · 달 고르기 모양. 정할 때까지 지금 규칙을 따른다.
 - 9차 미팅 결정: 임시 컴포넌트 19개도 MVP에 넣음(38개) · Select는 글자만 있는 작은 선택에 한해 작은 드롭다운 허용 · 정보만 알리는 버튼 하나짜리 Modal은 "확인" 허용 · 16px 미만 연한 글자 굵기 기준 700 → 500 이상 · `body-sm` 사용처에 입력칸 도움말 · Switch `sm` 라벨 추가 · `DESIGN.md`와 `PATTERNS.md` Stepper 문장은 임시로 한나가 고침. 규칙 문서 반영은 1-2(`DESIGN.md` · `AGENTS.md` · `PATTERNS.md`, 한나) · 1-4(`WRITING.md`, 예은)에서 한다.
 - `DESIGN.md`에 남은 `[결정 필요]` 2개(글자가 아닌 요소의 대비 기준값 · neutral solid 배경)는 임시 값으로 쓰고, 팀이 정하면 1-2에서 지운다
 - Button 크기를 `xl` 56 · `lg` 48 · `md` 40 · `sm` 36 · `xs` 32로 바꿨다. 하단 고정 버튼 · 기본 크기는 `xl`이고, 토큰 이름 `button-*-lg`는 `button-*-xl`이 됐다(옛 52px `lg`). 44px보다 낮은 버튼은 누르는 영역만 44px로 넓힌다. 피그마 메인 컴포넌트는 3-2에서 맞춘다.
-- `/generate-screen` 평가(적금 해지)에서 나온 화면 규칙을 `DESIGN.md` v0.8 · `docs/WRITING.md` v0.4 · `docs/UX.md` v0.10 · `docs/PATTERNS.md` v0.4에 넣었다. 그때 만든 BodyTitle · 카드형 Select · TooltipBubble은 임시 컴포넌트이고, MVP에 넣을지 팀이 정한다. 14px · 600 글자 스타일은 `[결정 필요]`다.
+- `/generate-screen` 평가(적금 해지)에서 나온 화면 규칙을 `DESIGN.md` v0.8 · `docs/WRITING.md` v0.4 · `docs/UX.md` v0.10 · `docs/PATTERNS.md` v0.4에 넣었다. 그때 만든 BodyTitle · 카드형 Select · TooltipBubble은 11차 미팅에서 정식으로 넣었다.
 - 이 기간에는 담당자가 바빠 규칙 문서(`DESIGN.md` · `WRITING.md` · `UX.md` · `PATTERNS.md`)를 한나가 고치고, 리뷰는 지수가 한다
 - 4-3에서 프로토타입 공통 배치를 `src/app/prototypes/`에 더했다: 상태 장면 고르기(`ScreenFrame` `states`) · 하단 고정 영역(`BottomFixed`) · 이미지 자리(`ImageSlot`). 이미지 자리 모양(회색 면 `bg.neutral-muted` · `radius.lg` · 가운데 아이콘)은 임시이고, `DESIGN.md`에 정해지면 그 값으로 바꾼다.
 - 아이콘: lucide-react를 1.89로 올렸다. Lucide에 없는 채움(solid) 아이콘은 `DESIGN.md` 아이콘 채움 규칙대로 그려 `src/components/icons/fill/`에 모으고, 필요할 때 하나씩 그려 검토한 뒤 더한다. 라이브러리 Icons 페이지(`/docs/icons`)에서 보고, 피그마에는 `/sync` 3단계로 넣는다.

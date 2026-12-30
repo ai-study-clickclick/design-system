@@ -4,7 +4,7 @@
 
 /* 토큰 값은 src/styles/tokens.css(DESIGN.md에서 자동 생성)를 쓴다 */
 
-/* 갤러리 견본 폭: 기준 화면 폭에서 좌우 화면 여백을 뺀 내용 폭(375 − 16 × 2). 숫자 대신 토큰으로 계산한다 */
+/* 갤러리 견본 폭: 기준 화면 폭에서 좌우 화면 여백을 뺀 내용 폭(393 − 16 × 2). 숫자 대신 토큰으로 계산한다 */
 :root {
   --gallery-content-width: calc(var(--space-screen-width) - var(--space-screen-margin) * 2);
 }
@@ -112,7 +112,9 @@ html:root {
   /* Counter는 SegmentedControl md와 같은 라운드를 따른다 */
   --counter-rounded: var(--segmented-control-rounded);
   --counter-item-rounded: var(--segmented-control-md-item-rounded);
-  --badge-rounded: var(--radius-xs);
+  --badge-md-rounded: var(--radius-xs);
+  /* Badge sm 5: radius.xs(6)보다 한 단계 작게. radius.base를 따라 함께 바뀐다 */
+  --badge-sm-rounded: calc(var(--radius-base) * 0.3125 * var(--corner-comp));
   --checkbox-rounded: var(--radius-xs);
   /* Select plain 드롭다운 */
   --select-menu-rounded: var(--radius-md);
@@ -141,7 +143,8 @@ html[data-radius="large"] {
   --button-md-rounded: var(--radius-full);
   --button-sm-rounded: var(--radius-full);
   --button-xs-rounded: var(--radius-full);
-  --badge-rounded: var(--radius-full);
+  --badge-md-rounded: var(--radius-full);
+  --badge-sm-rounded: var(--radius-full);
   --checkbox-rounded: var(--radius-full);
   --segmented-control-rounded: var(--radius-full);
   --segmented-control-sm-rounded: var(--radius-full);
@@ -169,6 +172,13 @@ html:not([data-radius="small"]) :is([data-slot="chip"], [data-slot="calendar"] t
 /* Bottom sheet 안 ListItem은 시트 좌우 여백(20)에 맞춘다 */
 [data-slot="bottom-sheet"] {
   --list-item-padding-x: var(--bottom-sheet-padding);
+}
+
+/* 카드 안 정보 줄 묶음(CardRows): 줄의 여백을 빼고 줄 사이 간격만 쓴다 */
+[data-slot="card-rows"] {
+  --list-item-padding-x: 0px;
+  --list-item-info-padding-y: 0px;
+  --list-item-info-min-height: 0px;
 }
 
 /* 아이콘을 키워도 선 굵기는 그대로(2px) 두는 클래스. 크기를 보정한 아이콘(TopBar 뒤로가기 · 닫기)에 쓴다 */

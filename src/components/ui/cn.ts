@@ -6,7 +6,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 const typography = [
   "title-lg", "title-md", "title-sm",
   "body-lg", "body-md", "body-sm",
-  "emphasis-lg", "emphasis-md", "caption",
+  "emphasis-lg", "emphasis-md", "strong-md", "article-md", "caption",
   "label-lg", "label-base", "label-md", "label-sm",
 ];
 

@@ -206,6 +206,7 @@ colors:
   "bg.warning-tint": "{colors.palette.yellow-200}"
   "bg.critical-tint": "{colors.palette.red-200}"
   "bg.unselected": "{colors.palette.gray-400}"  # 미선택 표시 면(Carousel 점)
+  "bg.unselected-strong": "{colors.palette.gray-500}"  # 꺼진 채 누를 수 있는 면(Switch 꺼짐 트랙). 비활성보다 진하게
   "bg.disabled-strong": "{colors.palette.gray-400}"  # 비활성 안의 한 단계 진한 면(Radio 점 · Switch 꺼짐 트랙)
   "bg.brand-disabled": "{colors.palette.brand-300}"  # 켜진 채 비활성인 브랜드 면(Switch 켜짐 트랙)
   "bg.button-weak-pressed": "{colors.palette.gray-400}"
@@ -227,6 +228,8 @@ typography:
   body-sm: { fontFamily: Pretendard, fontSize: 13px, fontWeight: 400, lineHeight: 18px }
   emphasis-lg: { fontFamily: Pretendard, fontSize: 16px, fontWeight: 500, lineHeight: 22px }   # List item 제목 · Accordion 제목
   emphasis-md: { fontFamily: Pretendard, fontSize: 14px, fontWeight: 500, lineHeight: 19px }   # Banner 내용 · Toast 본문
+  strong-md: { fontFamily: Pretendard, fontSize: 14px, fontWeight: 600, lineHeight: 19px }   # 카드형 Select 주인 줄 · 시트 목록 제목 · 늘 보이는 말풍선 · 안내 글자 강조
+  article-md: { fontFamily: Pretendard, fontSize: 14px, fontWeight: 400, lineHeight: 24px }   # 약관 · 처리방침처럼 긴 글의 본문
   caption: { fontFamily: Pretendard, fontSize: 12px, fontWeight: 700, lineHeight: 16px }
   label-lg: { fontFamily: Pretendard, fontSize: 18px, fontWeight: 700, lineHeight: 24px }
   label-base: { fontFamily: Pretendard, fontSize: 16px, fontWeight: 700, lineHeight: 22px }
@@ -274,7 +277,7 @@ spacing:
   "space.screen-bottom": 56px
   "space.between-text": 6px
   # 화면 단위 값
-  "space.screen-width": 375px   # 기준 화면 폭
+  "space.screen-width": 393px   # 기준 화면 폭
   "space.screen-max": 540px     # 넓은 화면에서 콘텐츠 최대 폭(Surface Duo 540까지 꽉 차게)
   "space.screen-margin": 16px   # 화면 좌우 여백 (SEED global-gutter)
   "space.gutter": 16px          # SEED 모바일 gutter 16px
@@ -305,7 +308,7 @@ components:
   # padding은 가로 값이다. 가로·세로가 다르면 paddingX · paddingY를 함께 둔다
   # 크기는 docs/CONVENTIONS.md "코드·피그마"의 줄임말(xs · sm · md · lg · xl). 크기가 둘 이상이면 모든 크기와 상태 토큰 이름에 크기를 붙인다
   # 값은 SEED 컴포넌트 스펙 값. Button 높이는 xl 56 · lg 48 · md 40 · sm 36 · xs 32(토스 TDS 크기 단계 참고). 44보다 낮은 버튼은 누르는 영역만 44로 넓힌다
-  # MVP 37개 중 아래에 없는 값은 "Components"의 "MVP 컴포넌트 37개" 표를 따른다
+  # MVP 40개 중 아래에 없는 값은 "Components"의 "MVP 컴포넌트 40개" 표를 따른다
   button-primary-xl:
     backgroundColor: "{colors.bg.brand-solid}"
     textColor: "{colors.fg.on-brand-solid}"
@@ -411,7 +414,22 @@ components:
     rounded: "{rounded.radius.lg}"
     padding: "{spacing.space.16}"
     imageRounded: "{rounded.radius.sm}"
-  badge-brand:
+    rowGap: "{spacing.space.12}"
+  card-weak:
+    backgroundColor: "{colors.bg.neutral-muted}"
+    textColor: "{colors.fg.neutral}"
+    rounded: "{rounded.radius.md}"
+    padding: "{spacing.space.16}"
+  badge-brand-sm:
+    backgroundColor: "{colors.bg.brand-tint}"
+    textColor: "{colors.fg.brand-contrast}"
+    typography: "{typography.label-sm}"
+    rounded: 5px
+    minHeight: 20px
+    padding: "{spacing.space.6}"
+    paddingX: "{spacing.space.6}"
+    paddingY: "{spacing.space.2}"
+  badge-brand-md:
     backgroundColor: "{colors.bg.brand-tint}"
     textColor: "{colors.fg.brand-contrast}"
     typography: "{typography.label-sm}"
@@ -461,6 +479,10 @@ components:
     rounded: "{rounded.radius.2xl}"
     padding: "{spacing.space.20}"
     minHeight: 240px
+    iconTop: "{spacing.space.40}"
+    iconCircleSize: 64px
+    iconSize: 32px
+    iconGap: "{spacing.space.16}"
   modal:
     backgroundColor: "{colors.bg.layer-floating}"
     textColor: "{colors.fg.neutral}"
@@ -480,6 +502,7 @@ components:
   list-item-info:
     minHeight: 40px
     gap: "{spacing.space.16}"
+    paddingY: "{spacing.space.8}"
     suffixGap: "{spacing.space.2}"
     arrowSize: 16px
   list-item-detail:
@@ -611,7 +634,7 @@ components:
     xsHeight: 32px
   # 입력칸 지우기 버튼. 누르는 영역은 32로 넓힌다
   input-clear:
-    size: 24px
+    size: 20px
     iconSize: 12px
     backgroundColor: "{colors.bg.neutral-tint}"
     iconColor: "{colors.fg.neutral-subtle}"
@@ -669,6 +692,7 @@ components:
     weakCriticalBackgroundColor: "{colors.bg.critical-tint}"
   switch:
     labelFontWeight: 500
+    offTrackColor: "{colors.bg.unselected-strong}"
     disabledOffTrackColor: "{colors.bg.disabled-strong}"
     disabledOnTrackColor: "{colors.bg.brand-disabled}"
     disabledThumbColor: "{colors.bg.neutral-muted}"
@@ -723,6 +747,10 @@ components:
   progress-bar:
     smHeight: 4px
     mdHeight: 8px
+  # 안내 글자의 빨강은 흰 배경 · 회색 카드 모두 Lc 60을 넘는 red-800이다. 쓰임새 이름을 새로 만들지 않고 이 컴포넌트에서만 쓴다
+  bullet-info:
+    dotSize: 3px
+    criticalColor: "{colors.palette.red-800}"
   tooltip:
     maxWidth: 240px
     paddingY: "{spacing.space.8}"
@@ -736,7 +764,7 @@ components:
     countPaddingX: 5px
 ---
 
-> 상태: 초안 v0.11 · 태스크: 1-2
+> 상태: 초안 v0.12 · 태스크: 1-2
 > 이 문서는 **보이는 값**(색 · 글자 · 간격 · 모서리 · 그림자 · 움직임 · 컴포넌트 모양)을 정하는 원본이다
 > 다루는 범위: 기본 테마의 토큰과 MVP 컴포넌트 값. 다크모드와 PC↔MO 변환은 나중에 추가한다
 > 동작은 `docs/UX.md`, 문구는 `docs/WRITING.md`, 화면 유형별 구성은 `docs/PATTERNS.md`를 따른다
@@ -800,24 +828,27 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 - 흰 배경 위 글자색 점수: `fg.neutral` 104.0, `fg.neutral-muted` 82.7(본문 75 통과), `fg.neutral-subtle` 61.8, `fg.warning` 68.1, `fg.positive` 66.4, `fg.informative` 66.2, `fg.critical` 63.3, `fg.brand`(주황 600) 54.8
 - `fg.brand`는 기준 60에도 못 미친다. 글자에 브랜드 색을 쓰려면 `fg.brand-contrast`(주황 700, 흰 배경 Lc 66.0)를 쓴다. 66.0은 기준 60은 넘지만 본문 기준 75에는 못 미쳐서 본문 글자색으로는 쓰지 않는다.
 - 연한 배경(`bg.*-weak`) 위 `fg.*` 700단계 글자는 Lc 56~63(브랜드 48.5)이라 쓰기 어렵다. `fg.*-contrast`는 critical 81.6, informative 84.5, positive 85.2, warning 89.1로 본문 기준 75를 넘는다. 브랜드는 주황 700이 Lc 59.7로 60에 조금 못 미친다. 그래서 Banner · Badge 글자는 `-contrast`를 쓴다(Badge weak의 굵기 예외는 Components의 Badge 규칙을 따른다).
+- 꺼진 스위치 트랙(`bg.unselected-strong`, gray-500)은 비활성(gray-400)과 구분되게 한 단계 진하다. 흰 배경과 3:1은 되지 않으므로, 켜짐과 꺼짐은 색뿐 아니라 손잡이 위치 · 크기로도 구분한다.
 - `fg.disabled`는 gray-600이다. 흰 배경 위 Lc 41.2, 비활성 배경(`bg.disabled`, gray-300) 위 Lc 31.6으로 기준 30을 넘는다. `fg.placeholder`(gray-600)와 같은 색이다.
 - `[결정 필요]` 글자가 아닌 요소(입력칸 테두리 · 체크박스 · 라디오 · 스위치의 테두리 · 의미 있는 아이콘 · 포커스 표시)의 대비 기준값. 임시 값이 없으므로 이런 요소에 기존 토큰 외의 색을 정해야 하면 사람에게 묻는다.
 
 ## Typography
 
 - 글꼴은 Pretendard 하나만 쓴다. 앱 화면 전체에 웹폰트로 넣는다.
-- 위계: 화면 제목 `title-lg`, 섹션 제목 `title-md` · `title-sm`, 본문 `body-lg` · `body-md`, 목록 보조 글자 `body-sm`, 목록 · Accordion 제목 `emphasis-lg`, 회색 카드(유의사항) 제목 `label-base` · 점 목록 `body-md`, Banner 내용 · Toast 본문 `emphasis-md`, 보조 `caption`, 버튼 · 탭 · 라벨 `label-*`
+- 위계: 화면 제목 `title-lg`, 섹션 제목 `title-md` · `title-sm`, 본문 `body-lg` · `body-md`, 목록 보조 글자 `body-sm`, 목록 · Accordion 제목 `emphasis-lg`, 회색 카드(유의사항) 제목 `label-base` · 점 목록 `body-md`, 약관 · 처리방침처럼 긴 글의 본문 `article-md`, 작은 글자를 또렷하게 `strong-md`, Banner 내용 · Toast 본문 `emphasis-md`, 보조 `caption`, 버튼 · 탭 · 라벨 `label-*`
 - 제목과 본문의 계층을 분명히 나눈다. 한 화면에서 쓰는 글자 크기는 4단계 이내다.
 - 기기 글자 크기 설정을 따르는 규칙은 `docs/UX.md` "글자 크기와 콘텐츠 길이"와 "개인 설정 존중"을 따른다
 - 라벨 굵기: `label-lg` · `label-base` · `label-md`는 700(bold)이다. Button `xl` 라벨은 18px(`label-lg`), Button `lg` · Tabs `md` 라벨은 16px(`label-base`)다. Badge 라벨 굵기는 "컴포넌트별 사용 규칙"의 Badge를 따른다.
-- `[결정 필요]` 14px · 굵기 600 글자 스타일이 없다. 임시로 `label-md`에 굵기 600을 겹쳐 쓴다(카드형 Select 주인 줄 · 시트 목록 제목 · 늘 보이는 말풍선).
-- 안내 문구는 회색(`fg.neutral-subtle`)으로 쓴다. 안내 문구 · 말풍선 안에서 강조할 말은 글자를 키우지 않고 대표 색 계열(`fg.brand-contrast`)로 쓴다.
+- `strong-md`(14px 600)는 카드형 Select 주인 줄 · 시트 목록 제목 · 늘 보이는 말풍선에 쓴다. `label-md`에 굵기를 겹쳐 쓰지 않는다.
+- `article-md`(14px 400, 줄 높이 24px)는 약관 · 처리방침처럼 긴 글의 본문에만 쓴다. 항목(조) 사이는 `space.32` 32px다.
+- 안내 문구는 회색(`fg.neutral-subtle`)으로 쓴다. 예외: 블릿 인포(BulletInfo)의 글자는 배경과 상관없이 `fg.neutral-muted`다.
+- 강조는 글자를 키우지 않고 굵기와 색으로 한다. 안내 글자 안의 강조는 굵기 600에 검정(`fg.neutral`)이 기본이고, 돈을 잃는 것처럼 매우 위험한 일에만 빨강을 쓴다. 값은 Components의 BulletInfo를 따른다. 늘 보이는 말풍선과 정보 줄의 강조할 값은 대표 색(`fg.brand-contrast`)으로 쓴다.
 - 16px 미만 글자에 Lc 75 미만 글자색(`fg.neutral-subtle` · `fg.critical` 등)을 쓰면 굵기 500 이상으로 쓴다. 예외: List item 보조 글자(13px 400 `fg.neutral-subtle`)는 SEED List item을 그대로 따른다.
 - `body-sm`(13px 400)은 List item 보조 글자, 입력칸 도움말 · 글자 수(`fg.neutral-muted`), Switch `sm` 라벨에만 쓴다. 입력칸 오류 문구는 `body-sm` + `fg.critical` + 굵기 500이다. 그 밖의 16px 미만 보조 글자는 `caption`을 쓴다.
 
 ## Layout
 
-- **기준 화면 폭** `space.screen-width`: 375px. 좁은 화면 · 큰 글자에서의 동작은 `docs/UX.md` "글자 크기와 콘텐츠 길이"를 따른다.
+- **기준 화면 폭** `space.screen-width`: 393px. 좁은 화면 · 큰 글자에서의 동작은 `docs/UX.md` "글자 크기와 콘텐츠 길이"를 따른다.
 - **화면 여백** `space.screen-margin`: 16px. **간격** `space.gutter`: 16px.
 - **최대 폭** `space.screen-max`: 540px. 폭 540(Surface Duo)까지는 화면을 꽉 채우고, 더 넓은 화면에서는 콘텐츠를 늘리지 않고 가운데에 둔다.
 - **누르는 영역** `space.touch-min`: 44px. 44px로 넓히면 옆 요소의 누르는 영역과 겹치는 곳만 `space.touch-min-tight` 36px까지 줄인다. 체크박스 · 라디오 줄, 약관 줄의 화살표, 입력칸 지우기 버튼처럼 컴포넌트 값이 32px로 정해진 것은 그 값을 쓴다. 문장 속 링크처럼 더 작은 자리의 최소값은 `space.touch-min-sm` 24px다. 이 기준을 맞추려고 보이는 크기나 간격을 키우지 않는다. 언제 줄여도 되는지는 `docs/UX.md` "손가락으로 쓰기 쉽게"를 따른다.
@@ -837,7 +868,7 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 형태 | 간격 |
 | --- | --- |
 | 문단과 문단 사이 | `space.8` 8px |
-| 얇은 구분선(Divider line) 위아래 | `space.16` 16px. 높이가 있는 목록 줄 옆에서는 글자가 아니라 줄 끝에서 잰다 |
+| 얇은 구분선(Divider line) 위아래 | `space.16` 16px. 카드 안에서도 같다. 높이가 있는 목록 줄 옆에서는 글자가 아니라 줄 끝에서 잰다 |
 | 얇은 구분선 좌우 | 본문 여백 `space.screen-margin` 16px만큼 띄운다. 예외: 스크롤할 때 위에 고정되는 영역의 아래 선은 화면 끝까지 가도 된다 |
 | 두꺼운 구분선(Divider thick) | 위아래 `space.32` 32px, 좌우는 화면 끝까지 |
 | 같은 모양 카드가 세로로 반복될 때 | `space.12` 12px |
@@ -849,7 +880,10 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 | 늘 보이는 말풍선 ~ 가리키는 값 | `space.12` 12px(꼬리 포함) |
 | 늘 보이는 말풍선 ~ 아래 내용 | `space.24` 24px |
 | 시트 마지막 내용 ~ 시트 버튼 | `space.32` 32px |
-| 유의사항 점 목록의 줄 사이 | `space.8` 8px |
+| 카드 안 정보 줄(List item `info`) 사이 | `space.12` 12px |
+| 카드 ~ 카드 값의 조건을 알리는 블릿 인포 | `space.12` 12px. 카드 밖 바로 아래에 둔다 |
+| 유의사항 점 목록(블릿 인포)의 줄 사이 | `space.8` 8px |
+| 긴 글(약관 등)의 항목 사이 | `space.32` 32px |
 | 탭 줄 ~ 첫 내용 | `space.16` 16px |
 
 **하단 고정 영역**
@@ -873,15 +907,16 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 
 ## Elevation & Depth
 
-구분 방법은 세 가지다: **면 색(`bg.layer-*`), 테두리(`stroke.*`), 그림자**. 그림자는 정말 주목해야 하는 몇 개에만 쓴다. 카드 같은 평소 면은 그림자 대신 `stroke.neutral-weak`로 나누고, 한 번에 무겁게 떨어지는 그림자는 피한다.
+구분 방법은 세 가지다: **면 색(`bg.layer-*`), 테두리(`stroke.*`), 그림자**. 그림자는 정말 주목해야 하는 몇 개에만 쓴다. 목록 · 작은 카드 같은 평소 면은 그림자 대신 `stroke.neutral-weak`로 나누고, 한 번에 무겁게 떨어지는 그림자는 피한다.
 
 | 층 | 쓰는 곳 | 구분 방법 | 그림자 |
 | --- | --- | --- | --- |
 | 0 `layer-basement` | 스크롤 콘텐츠 뒤 바탕 | 면 색 | 없음 |
 | 1 `layer-default` | 카드 · 목록 · 입력창 · 상단 바 | 면 색 + 테두리 | 없음 |
+| 1 대표 카드 | 화면을 대표하는 큰 카드가 하나만 있을 때(Card `elevated`). 목록 · 작은 카드에는 쓰지 않는다 | 면 색 + 테두리 + 그림자 | `shadow.s1` |
 | 2 `layer-floating` | Bottom sheet, 메뉴 | 면 색 + 그림자 | `shadow.s2` |
 | 3 | Modal(확인 요청) | 면 색 + 그림자 + 뒤 배경 `bg.overlay` | `shadow.s3` |
-| 말풍선 | 늘 보이는 말풍선 TooltipBubble의 `floating` 톤일 때만(임시). 기본 `brandWeak` 톤은 그림자가 없다 | 면 색(`bg.layer-floating`) + 그림자 | `shadow.bubble` |
+| 말풍선 | 늘 보이는 말풍선 TooltipBubble의 `floating` 톤일 때만. 기본 `brandWeak` 톤은 그림자가 없다 | 면 색(`bg.layer-floating`) + 그림자 | `shadow.bubble` |
 | 일시 알림 | Toast | 면 색(`bg.neutral-solid`) | 없음 |
 
 - 면 색이 바로 뒤 바탕과 같으면 `stroke.neutral-weak` 1px 테두리로 구분한다. 예: `bg.neutral-weak`(보조 버튼) · `bg.disabled` 면을 `bg.layer-basement` 위에 둘 때(모두 gray-200).
@@ -899,7 +934,8 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 
 - 라운드는 컴포넌트마다 SEED 값을 쓴다. 단계 값 6 · 8 · 10 · 12 · 16 · 20 · 24px는 SEED 라운드 단계이고, `radius.base`(= `radius.lg`) 16px에서 나머지를 비율로 계산한다. 테마는 이 값만 바꾼다.
 - 기본 테마는 SEED 값을 기준으로 한다. 화면 작업에서 라운드가 작게 느껴지면 `radius.base`를 다시 정한다.
-- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` · SegmentedControl `md` · Counter `radius.control`(10), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않고, 좌우를 띄운 `inset`만 `radius.md`(12)다.
+- 카드 모서리는 카드 색이 아니라 화면에서 맡은 일로 정한다. 화면의 주인공 카드는 `radius.lg`(16), 유의사항처럼 보조 안내를 담는 카드는 `radius.md`(12)다.
+- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` · SegmentedControl `md` · Counter `radius.control`(10), Button `sm` · `xs` `radius.sm`(8), 배지 `md` · 체크박스 `radius.xs`(6), 배지 `sm` 5, 카드 `radius.lg`(16, 보조 안내 카드는 12), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않고, 좌우를 띄운 `inset`만 `radius.md`(12)다.
 - 면이 크고 위로 뜰수록 라운드가 커진다(Vercel Geist 참고): 배지 6 < Button `sm` 8 < Button `md` 10 < Button `lg` · 입력 · Toast 12 < Button `xl` · 카드 16 < Modal 20 < Bottom sheet 24. 같은 컴포넌트에서 크기가 작아지면 라운드도 작게 한다.
 - 웹에서는 corner smoothing 보정을 늘 적용한다: 곡선(superellipse) + 라운드 1.45배. 곡선 보정을 지원하는 브라우저에서만 1.45배로 그리고, 완전히 둥근 모서리(`radius.full`)는 보정하지 않는다. 토큰 값은 피그마와 같고 보정은 그릴 때만 한다(`src/app/globals.css`).
 - Skeleton은 글자 줄 `radius.sm`(8), 카드 · 썸네일 `radius.lg`(16), 아바타 `radius.full`이다
@@ -918,8 +954,8 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | --- | --- |
 | 기본 | 버튼 `bg.brand-solid` + `fg.on-brand-solid`. 입력 테두리 `stroke.neutral-weak` 1px. |
 | 눌림 | 배경을 `-pressed` 토큰으로 바꾸고 2px 줄어든다. 투명 배경은 `bg.transparent-pressed`. |
-| 선택 | 체크박스 · 라디오 `bg.brand-solid` + 체크 · 안쪽 점 `fg.on-brand-solid`, 테두리 없음. Ghost 체크박스는 상자 없이 체크만 `fg.brand`. 스위치 트랙 `bg.brand-solid` + 손잡이 `fg.on-brand-solid`, 손잡이 크기 1(꺼짐 0.8). 연한 배경(`bg.brand-weak`)은 선택 표시에 쓰지 않는다. |
-| 미선택 · 꺼짐 | 체크박스 · 라디오 상자 `bg.layer-default` + 테두리 `stroke.unselected` 1px. Ghost 체크박스와 목록 선택 체크(꺼짐)는 `fg.unselected`. 스위치 트랙 `bg.neutral-weak-pressed` + 손잡이 `bg.layer-default`(크기 0.8, 그림자 `shadow.s1`). |
+| 선택 | 체크박스 · 라디오 `bg.brand-solid` + 체크 · 안쪽 점 `fg.on-brand-solid`, 테두리 없음. Ghost 체크박스는 상자 없이 체크만 `fg.brand`. 스위치 트랙 `bg.brand-solid` + 손잡이 `fg.on-brand-solid`, 손잡이 크기 1(꺼짐 0.8). 연한 배경(`bg.brand-weak`)은 선택 표시에 쓰지 않는다. 예외: 로고 카드로 고르는 시트에서 고른 카드는 테두리 `fg.brand` 2px + 배경 `bg.brand-weak`다. |
+| 미선택 · 꺼짐 | 체크박스 · 라디오 상자 `bg.layer-default` + 테두리 `stroke.unselected` 1px. Ghost 체크박스와 목록 선택 체크(꺼짐)는 `fg.unselected`. 스위치 트랙 `bg.unselected-strong` + 손잡이 `bg.layer-default`(크기 0.8, 그림자 `shadow.s1`). |
 | 비활성 | 버튼 · 체크박스 · 라디오는 `bg.disabled` + `fg.disabled`(테두리 없음). 라디오 안쪽 점은 `bg.disabled-strong`. 윤곽 버튼은 배경 투명 + 테두리 `stroke.neutral-weak`. 스위치는 색으로 구분한다(꺼짐 트랙 `bg.disabled-strong` · 켜짐 트랙 `bg.brand-disabled` · 손잡이 `bg.neutral-muted`). 라벨도 비활성 색. 글자와 함께 있는 요소는 `fg.disabled`, 아이콘 · 탭처럼 혼자 있는 요소는 한 단계 연한 `fg.disabled-subtle`. |
 | 로딩 | 1초 안에는 모양을 그대로 두고 추가 입력만 막는다. 1초가 넘으면 버튼 배경이 `-pressed` 토큰으로 고정되고 버튼 이름 자리에 Spinner(`spinner-sm`, 24px)를 보인다. 너비를 유지하고 `aria-busy`를 둔다. 비활성과는 따로 다룬다. |
 | 포커스 | 입력은 테두리 `stroke.neutral-contrast` 2px. 버튼 · 체크박스 · 라디오 · 스위치는 `stroke.focus-ring` 2px 선 + 2px 띄움. |
@@ -983,25 +1019,25 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | 피드백 | 컴포넌트 | 토큰 |
 | --- | --- | --- |
 | 일시 알림 | Toast | `toast` |
-| 확인 요청 | Modal | `modal` |
+| 확인 요청 | 내용이 적으면(아이콘 + 제목 + 내용까지) Modal, 카드 · 목록 · 입력이 더 있으면 Bottom sheet | `modal` · `bottom-sheet` |
 | 선택 목록 | Bottom sheet(행동 · 옵션 목록, 선택지가 6개 이상이면 입력 버튼으로 연다) | `bottom-sheet` |
 | 제자리 메시지 | Input · Textarea · Select의 안내 · 오류 문구 | `fg.critical` 등 |
 | 지속 안내 | Banner | `banner-informative` · `banner-critical` · `banner-inset` |
 
-### MVP 컴포넌트 37개
+### MVP 컴포넌트 40개
 
 | 컴포넌트 | 토큰 연결 | 비고 |
 | --- | --- | --- |
 | Button | `button-*` | variant: primary / secondary / critical / outline, 크기 `xl` · `lg` · `md` · `sm` · `xs` |
 | Input | `input` · `input-disabled` · `input-clear` | 포커스 · 오류 상태는 "상태와 피드백" 표를 따른다 |
-| Card | `card` | |
-| Badge | `badge-brand` | 다른 톤은 "컴포넌트별 사용 규칙"의 Badge를 따른다 |
+| Card | `card` · `card-weak` | variant: default / weak(회색 카드), level: main(주인공) / sub(보조 안내) |
+| Badge | `badge-brand-md` · `badge-brand-sm` | 크기 `md` · `sm`. 다른 톤은 "컴포넌트별 사용 규칙"의 Badge를 따른다 |
 | Toast | `toast` | |
 | Banner | `banner-informative` · `banner-critical` · `banner-inset` | |
 | Bottom sheet | `bottom-sheet` | shadcn에 없다. 당근 · 토스를 따른다. |
 | Modal | `modal` | |
 | Checkbox, Radio, Switch | `checkbox-*` · `radio-*` · `switch-*` | 선택 상태는 `bg.brand-solid`. 나머지 상태는 "상태와 피드백" 표를 따른다. |
-| Select | `input` · `input-disabled` | 입력 버튼은 Input과 같은 크기 · 모양 · 상태를 쓴다. 목록은 Bottom sheet로 연다. |
+| Select | `input` · `input-disabled` | 입력 버튼은 Input과 같은 크기 · 모양 · 상태를 쓴다. 목록은 Bottom sheet로 연다. variant: box / plain / card(카드형) |
 | Textarea | 연결 없음 | 크기는 "컴포넌트별 사용 규칙"을 따른다 |
 | Tabs | `tabs-*` | 쓰는 법은 "컴포넌트별 사용 규칙"의 Tabs를 따른다 |
 | List item | `list-item` · `list-item-info` · `list-item-detail` · `list-item-pressed` | variant: default(왼쪽 글자가 주인공) / info(항목 이름 - 값 한 줄). 눌림은 `bg.transparent-pressed` |
@@ -1022,6 +1058,9 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Tooltip | `tooltip` | 눌러서 여는 짧은 설명 말풍선 |
 | NotificationBadge | `notification-badge` | 아이콘 위 빨간 점 · 숫자 |
 | Agreement | (Checkbox · Divider) | 약관 동의 묶음(전체 동의 + 필수 · 선택) |
+| BodyTitle | 연결 없음 | 본문 안 제목. variant: page(화면 큰 제목) / section(영역 제목) |
+| BulletInfo | `bullet-info` | 유의사항 · 조건 안내 점 목록 |
+| TooltipBubble | `tooltip` | 화면에 늘 보이는 말풍선 |
 
 ### 컴포넌트 값
 
@@ -1033,29 +1072,32 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Button `sm` · `xs` | 높이 36 · 32 · 라운드 8 · 라벨 14 bold. `xs`는 Toast처럼 좁은 자리 |
 | Button outline | 크기 `xl` · `lg` · `md`. 크기 값은 채움 버튼과 같다. 배경 투명 · 테두리 `stroke.neutral-weak` 1px · 글자 `fg.neutral`. 눌림 `bg.transparent-pressed`. |
 | Button `primaryWeak` · `neutral` · `staticWhiteWeak`(임시) | 크기 값은 채움 버튼과 같다. `primaryWeak`: `bg.brand-weak` + `fg.brand-contrast` · `neutral`: `bg.neutral-solid` + `fg.on-neutral-solid` · `staticWhiteWeak`: `bg.static-white-weak` + `fg.static-white`(Toast처럼 어두운 면 위). 눌림은 각 배경의 `-pressed`다. |
-| Input | 높이 52 · 라운드 12 · 좌우 16 · 글자 16 · 테두리 1px, 포커스 · 오류 2px. 라벨 굵기 600, placeholder 굵기 500, 오른쪽 아이콘 20. 지우기 버튼은 원 24 `bg.neutral-tint` · X 12 `fg.neutral-subtle` · 누르는 영역 32이고, 글자가 있을 때만 보인다 |
+| Input | 높이 52 · 라운드 12 · 좌우 16 · 글자 16 · 테두리 1px, 포커스 · 오류 2px. 라벨 굵기 600, placeholder 굵기 500, 오른쪽 아이콘 20. 지우기 버튼은 원 20 `bg.neutral-tint` · X 12 `fg.neutral-subtle` · 선 1.5 · 누르는 영역 32이고, 입력하는 중(포커스 + 글자 있음)에만 보인다 |
 | Toast | 라운드 12 · 왼쪽 여백 16 · 오른쪽 여백 10 · 위아래 여백 14 · 최소 높이 44 · 최대 폭 464 · 글자 14 굵기 500(`emphasis-md`) · 버튼 `xs` |
 | Banner | 좌우 여백 16 · 위아래 여백 10 · 간격 6 · 최소 높이 40 · 제목 14 bold · 내용 14 medium, 글자 · 아이콘색 `-contrast`, 모서리 없음. `inset`은 화면 좌우와 16 · Top bar와 8 띄움 · 라운드 12 · 여백 16 · 아이콘 20, 글자와 8 · 제목 14 bold ~ 내용 14(`body-md`) 4 |
 | Modal | 라운드 20 · 최대 폭 272 · 여백 20 · 제목 20 bold · 내용 16 |
-| Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 제목 20 bold(`title-md`) · 내용 ~ 버튼 32 · 버튼 2개는 5:5 |
-| Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12 · 600 |
+| Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 제목 20 bold(`title-md`) · 내용 ~ 버튼 32 · 버튼 2개는 5:5. 맨 위가 아이콘이면 시트 위 끝 ~ 아이콘 40 · 원 64 `bg.critical-tint` · 아이콘 32 `fg.critical` · 아이콘 ~ 제목 16이고, 제목 · 설명은 가운데 정렬한다. |
+| Badge | `md`(기본) 라운드 6 · 여백 8×4 · 최소 높이 24, `sm` 라운드 5 · 여백 6×2 · 최소 높이 20. 글자는 둘 다 12 · 600 |
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
-| List item `info` | 줄 높이 40 · 줄 사이 0 · 항목 이름 14(`body-md`, `fg.neutral-muted`) · 값 14(`body-md`, `fg.neutral`) 오른쪽 정렬 · 화살표 16, 글자와 2 · 합계 줄(`emphasis`)은 항목 이름 16 bold(`label-base`) · 값 18 bold(`title-sm`), 둘 다 `fg.neutral` |
+| List item `info` | 줄 높이 40 · 줄 사이 0 · 항목 이름 14(`body-md`, `fg.neutral-muted`) · 값 14(`body-md`, `fg.neutral`) 오른쪽 정렬 · 화살표 16, 글자와 2 · 합계 줄(`emphasis`)은 항목 이름 16 · 600 · 값 18 bold(`title-sm`), 둘 다 `fg.neutral` · 강조할 값(`highlight`)은 14 bold(`label-md`) `fg.brand-contrast`. 카드 안(`CardRows`)에서는 줄 높이와 좌우 여백을 빼고 줄 사이 12로 둔다. 누르는 줄은 카드 안에서도 높이 40을 지킨다. |
 | Top bar | 높이 44 · 좌우 여백 6(아이콘 버튼 40의 바깥. 왼쪽 제목은 화면 여백 16) · 제목은 가운데 18(`title-sm`). 뒤로가기 · 닫기가 없는 첫 화면은 왼쪽 24(`title-lg`)이고 줄 아래쪽에 맞춘다(`align=left`) · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
 | Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning은 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자, neutral은 `bg.neutral-tint` 면 + `fg.neutral-muted` 글자) 중 이름으로 정한 하나. 빨강(critical)은 오류 배지와 헷갈려 쓰지 않는다. 색은 이름(`name`)으로만 정하고, 이름 없이 글자만 있으면 기본 회색(`bg.neutral-weak`)이다. 같은 이름은 늘 같은 색이다. |
-| BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`(제목 ~ 설명 `space.6` 6px), 기본 왼쪽 정렬 · 상품 그림이 있는 상세 요약만 가운데(`align=center`), 오른쪽 작은 글자 버튼(`action`) |
-| Select 카드형(임시) | 앞 아이콘 + 글자 2줄(주인 줄 14 · 600, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이는 4다. |
-| 늘 보이는 말풍선 TooltipBubble(임시) | 기본 톤 `brandWeak`: 면 `bg.brand-weak` · 그림자 없음 · 라운드 8(`radius.sm`) · 안 여백 12 × 8 · 글자 14 · 600 `fg.brand-contrast` 한 문장 · 폭은 글자만큼 · 꼬리로 가리킨다. `floating` 톤은 흰 면 + 그림자("Elevation" 표의 말풍선)다. |
+| BodyTitle | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`(제목 ~ 설명 `space.6` 6px), 기본 왼쪽 정렬 · 상품 그림이 있는 상세 요약만 가운데(`align=center`), 오른쪽 작은 글자 버튼(`action`) |
+| Select 앞 작은 아이콘(`box`) | 높이 52 그대로 · 아이콘 24, 글자와 8 |
+| Select 로고 카드 시트(`sheetLayout=grid`) | 3열 · 카드 사이 12 · 라운드 12 · 안 여백 4 × 16 · 로고 40, 이름과 8 · 이름 `label-sm` · 테두리 `stroke.neutral-weak` 1px |
+| Select 카드형 | 앞 아이콘 + 글자 2줄(주인 줄 `strong-md`, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이는 4다. |
+| 늘 보이는 말풍선 TooltipBubble | 기본 톤 `brandWeak`: 면 `bg.brand-weak` · 그림자 없음 · 라운드 8(`radius.sm`) · 안 여백 12 × 8 · 글자 `strong-md` `fg.brand-contrast` 한 문장 · 폭은 글자만큼 · 꼬리로 가리킨다. `floating` 톤은 흰 면 + 그림자("Elevation" 표의 말풍선)다. |
+| BulletInfo | 점 3, 왼쪽 4, 글자와 6 · 줄 사이 8 · 글자 14(`body-md`, `fg.neutral-muted`). 하위 내용은 짧은 줄 4 × 1로 시작하고 줄 사이 4다. 강조는 굵기 600에 검정 `fg.neutral` 또는 빨강 `bullet-info` `criticalColor`다. |
 | Spinner | `md` 40 · 두께 5(전체 페이지 로딩용), `sm` 24 · 두께 3(요소 안) |
 | Checkbox | 상자 `md` 20 · `lg` 24, 라운드 6, 체크 아이콘 12 · 14(Ghost 14 · 18), 줄 높이 32 · 36, 라벨 간격 8 |
 | Radio | 마크 `md` 20 · `lg` 24, 안쪽 점 8 · 10(비활성 10 · 12), 줄 높이 32 · 36, 라벨 간격 8 |
 | Switch | 트랙 `sm` 26×16 · `md` 38×24 · `lg` 52×32, 손잡이 12 · 20 · 26, 트랙 안 여백 2 · 2 · 3, 줄 높이 24 · 24 · 32, 라벨 간격 6 · 8 · 10 |
 | Skeleton | 라운드 8 · 16 · full |
-| Result | 제목 24(`title-lg`) · 설명 14(`body-md`). 감싸는 영역 아래 여백 160으로 가운데보다 80 위에 둔다. 하단 고정 버튼이 없는 화면은 그 영역 높이만큼 여백을 더해 같은 높이에 놓는다. |
-| Card `weak` | 라운드 12(`radius.md`) · 여백 16 · 배경 `bg.neutral-weak` · 테두리 없음 · 제목 16(`label-base`) ~ 내용 8 |
-| Card | 제목 18(`title-sm`) · 라운드 16 · 여백 16 · 배경 `bg.layer-default` · 테두리 `stroke.neutral-weak` 1px · 그림자 없음 · 안 이미지 라운드 `radius.sm` |
+| Result | 제목 24(`title-lg`) · 설명 14(`body-md`). 감싸는 영역 아래 여백 160으로 가운데보다 80 위에 둔다. 하단 고정 버튼이 없는 화면은 그 영역 높이만큼 여백을 더해 같은 높이에 놓는다. 아래에 카드 등 내용이 길게 이어지면 가운데 대신 Top bar 아래 40에서 시작한다. |
+| Card `weak` | 라운드 12(`radius.md`), 화면의 주인공이면(`level=main`) 16 · 여백 16 · 배경 `bg.neutral-muted` · 테두리 없음 · 제목 16(`label-base`) ~ 내용 8 |
+| Card | 제목 18(`title-sm`) · 라운드 16 · 여백 16 · 배경 `bg.layer-default` · 테두리 `stroke.neutral-weak` 1px · 그림자 없음(화면을 대표하는 큰 카드 `elevated`만 `shadow.s1`) · 안 이미지 라운드 `radius.sm` |
 
-- 위 표에 없는 MVP 37개의 세부 값(크기 · 간격 · 색)은 YAML `components`의 "위에 없는 MVP 컴포넌트 값" 묶음이 기준이다
+- 위 표에 없는 MVP 40개의 세부 값(크기 · 간격 · 색)은 YAML `components`의 "위에 없는 MVP 컴포넌트 값" 묶음이 기준이다
 
 ### 컴포넌트별 사용 규칙
 
@@ -1080,7 +1122,33 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - 고를 조건이 2개 이상이면(기간 + 유형 + 순서 등) 드롭다운을 나란히 두지 않고 글자 버튼 하나로 묶어 시트로 연다. 시트 구성은 `docs/PATTERNS.md` "검색 조건 시트"를 따른다.
 - 예외: 고를 조건이 1개이고 글자만 있는 작은 선택(정렬 · 기간처럼 테두리 없는 `plain`)이면 버튼 아래 작은 드롭다운으로 연다. 버튼 글자는 보통 굵기(`body-md`) · 최소 폭 120 · 줄 높이 40 · 고른 항목 `fg.brand-contrast` + 체크.
 
-**Select 카드형 (임시)**
+- 고르는 칸은 고르기 전후 높이가 같다. 로고와 이름만 있는 값(은행)은 `box`에 작은 아이콘을 앞에 두고, 보조 줄까지 있는 값(계좌)만 카드형을 쓴다.
+- 은행처럼 로고로 알아보는 값은 시트에서 카드 3열(`sheetLayout=grid`)로 보여 준다. 그 밖의 값은 List item 목록이다.
+
+**Card**
+
+- 회색 카드(`weak`)는 완료 화면의 꼭 볼 값과 유의사항에 쓴다. 어디에 둘지는 `docs/PATTERNS.md`를 따른다.
+- 모서리는 `level`로 고른다: 화면의 주인공이면 `main`, 보조 안내면 `sub`
+- 그림자(`elevated`)는 화면을 대표하는 큰 카드가 하나만 있을 때 쓴다. 목록 · 작은 카드에는 쓰지 않는다.
+- 카드 안 정보 줄은 `CardRows`로 묶는다
+
+**Bottom sheet**
+
+- 위쪽은 아래에 버튼이 있는지로 정한다. 버튼이 없어 고르지 않고 나갈 수 있어야 하는 시트(은행 · 계좌 고르기 · 더보기 · 약관 전문 · 수수료 안내)는 닫기(X), 아래에 버튼이 있는 시트는 핸들을 둔다. 둘을 함께 쓰지 않는다.
+- 위험을 알리는 시트는 맨 위에 경고 아이콘을 두고, 안전한 쪽을 채움 버튼, 위험한 쪽을 그 아래 글자 버튼으로 둔다. 언제 쓰는지는 `docs/UX.md` "위험한 행동"을 따른다.
+
+**Top bar**
+
+- 뒤로가기(화살표)는 늘 왼쪽, 닫기(X)는 늘 오른쪽에 둔다
+- 제목은 본문이 왼쪽 정렬이어도 가운데에 둔다. 예외: 뒤로가기 · 닫기가 없는 첫 화면(`align=left`).
+
+**BulletInfo**
+
+- 강조는 문장 일부와 한 줄 전체 둘 다 할 수 있고, 한 줄에는 한 가지만 쓴다
+- 빨강은 돈을 잃는 것처럼 매우 위험한 일에만 쓴다. 주황은 쓰지 않는다.
+- 점은 글자와 같은 색이다. 한 줄 전체를 강조하면 점도 같은 색이다.
+
+**Select 카드형**
 
 - 계좌 고르기는 자리에 따라 모양을 고른다
 
@@ -1093,7 +1161,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - 기본값이 있고 바꿀 수 있는 값 중 로고 · 보조 정보가 있는 것(계좌 · 카드)에 쓴다. 고른 값을 다 보여 주고, 누르면 같은 아이콘의 List item `md` 목록이 Bottom sheet로 열린다. 따로 "바꾸기" 버튼을 두지 않는다.
 - 시트 맨 아래 보조 행동("다른 계좌 추가하기")은 꽉 찬 폭 secondary `md`로 CTA보다 약하게 둔다
 
-**Tooltip · 늘 보이는 말풍선 (임시)**
+**Tooltip · 늘 보이는 말풍선**
 
 - Tooltip은 눌러서 여는 짧은 설명이다. 늘 보이는 말풍선(TooltipBubble)은 꼭 알아야 할 손해 · 조건이나 도움 되는 정보 · 혜택을 강조할 때 한 화면에 1개만 쓴다.
 - 가리키는 값 바로 아래 12px, 그 값 쪽 끝에 붙이고 꼬리로 가리킨다. 강조는 글자 크기가 아니라 색으로 한다.
@@ -1106,10 +1174,11 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 **List item**
 
 - 누르면 시트가 열리는 줄도 다른 화면으로 가는 줄과 같은 화살표(`ChevronRight`)를 쓴다
-- `info`는 확인 · 결과 · 상세처럼 항목 이름과 값을 나란히 보여 주는 줄에 쓴다. 합계 줄은 강조(`emphasis`)로 한다.
+- `info`는 확인 · 결과 · 상세처럼 항목 이름과 값을 나란히 보여 주는 줄에 쓴다. 합계 줄은 강조(`emphasis`)로 한다. 강조할 값(`highlight`, 예: 금리)은 카드 하나에 하나만 둔다.
 
 **Badge**
 
+- 크기는 `md`가 기본이고, 목록 줄처럼 좁은 자리에는 `sm`을 쓴다
 - 톤 6가지: neutral · brand · informative · positive · warning · critical. 스타일 3가지: solid(배경이 복잡하거나 이미지 위, 강하게 강조), outline(중간 강조), weak(반복되는 화면, 카테고리 태그 · 보조 정보).
 - 톤별 색: solid = `bg.<톤>-solid` + `fg.on-<톤>-solid`, weak = `bg.<톤>-tint` + `fg.<톤>-contrast`, outline = 테두리 `stroke.<톤>-weak` + 글자 `fg.<톤>`. 예외: brand outline 글자는 `fg.brand-contrast`(`fg.brand`는 글자색으로 쓰지 않음), neutral weak는 `bg.neutral-tint` + `fg.neutral-muted`, neutral outline은 `stroke.neutral-weak` + `fg.neutral-muted`.
 - `[결정 필요]` neutral solid 배경. 쓰임새 토큰이 없어서 임시로 `bg.neutral-solid` + `fg.on-neutral-solid`를 쓴다.
@@ -1166,7 +1235,10 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] `body-sm`(13px)은 List item 보조 글자 · 입력칸 도움말 · 글자 수 · 오류 문구 · Switch `sm` 라벨에만 쓴다
 - [ ] 입력용 Select는 Bottom sheet로 연다. 아래로 펼치는 드롭다운은 고를 조건이 1개인 글자만 있는 작은 선택(`plain`)에만 쓴다
 - [ ] 한 화면에서 쓰는 글자 크기는 4단계 이내다
-- [ ] 안내 문구는 `fg.neutral-subtle`이고, 안내 문구 · 말풍선 안의 강조는 글자를 키우지 않고 `fg.brand-contrast`로 한다
+- [ ] 안내 문구는 `fg.neutral-subtle`, 블릿 인포 글자는 `fg.neutral-muted`다
+- [ ] 안내 글자 안의 강조는 굵기 600에 검정이나 빨강이고, 주황을 쓰지 않는다. 한 줄에 한 가지만 쓴다.
+- [ ] 늘 보이는 말풍선과 정보 줄의 강조할 값은 글자를 키우지 않고 `fg.brand-contrast`로 한다. 강조할 값은 카드 하나에 하나다.
+- [ ] 약관처럼 긴 글의 본문은 `article-md`이고, 항목 사이가 32다
 - [ ] 아이콘은 Lucide만 쓴다. Lucide에 없는 것은 `src/components/icons/`에 있는 아이콘(채움 모음 · 채운 삼각형)만 쓴다
 
 ### 컴포넌트 · 상태
@@ -1190,5 +1262,14 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 - [ ] Banner는 한 화면에 하나만 둔다
 - [ ] 늘 보이는 말풍선(TooltipBubble)은 한 화면에 하나만 둔다
 - [ ] 계좌 고르기는 자리에 맞는 모양이고(주요 할 일은 카드형 Select, 정보 목록 안은 List item `info`, 화면 맨 위 요약은 글자 + 선 화살표), 따로 "바꾸기" 버튼이 없다
-- [ ] Bottom sheet 안 고르기 목록은 List item `md`이고, 맨 아래 보조 행동은 secondary `md`다
+- [ ] 고르는 칸은 고르기 전후 높이가 같다
+- [ ] 로고로 알아보는 값(은행)의 시트는 카드 3열이고, 고른 카드는 대표 색 테두리 + `bg.brand-weak`다
+- [ ] 아래에 버튼이 없는 Bottom sheet는 닫기(X), 버튼이 있으면 핸들이고, 둘을 함께 쓰지 않는다
+- [ ] 맨 위가 아이콘인 Bottom sheet는 시트 위 끝과 아이콘 사이가 40이다
+- [ ] Top bar의 뒤로가기는 왼쪽, 닫기는 오른쪽에 있다
+- [ ] 화면의 주인공 카드는 모서리 16, 보조 안내 카드는 12다
+- [ ] 카드 안 정보 줄 사이는 12, 구분선 위아래는 16이다
+- [ ] 카드 그림자는 화면을 대표하는 큰 카드 하나에만 있다
+- [ ] 입력칸 지우기 버튼은 입력하는 중에만 보인다
+- [ ] 계좌를 고르는 Bottom sheet 안 목록은 List item `md`이고, 맨 아래 보조 행동은 secondary `md`다
 - [ ] 닫을 수 있는 Banner에 경고 · 오류를 담지 않는다
