@@ -18,32 +18,28 @@ export default function TestLinksPage() {
       toc={[]}
       wide
     >
-      <table className="w-full text-left text-body-md">
-        <thead className="hidden lg:table-header-group">
-          <tr className="border-b border-neutral-weak text-neutral-muted">
-            <Head className="w-[168px]">시나리오</Head>
-            <Head>화면</Head>
-            <Head className="w-[88px]">만든 사람</Head>
-            <Head className="w-[72px]">피드백</Head>
-            <Head className="w-[88px]">시간</Head>
-            <Head className="w-[80px]">승인 버전</Head>
-            <Head className="w-[56px]">
-              <span className="sr-only">기록</span>
-            </Head>
-          </tr>
-        </thead>
-        <tbody>
-          {links.map((link) => (
-            <Row key={link.name} {...link} />
-          ))}
-        </tbody>
-      </table>
+      <div className={`hidden h-40 border-b border-neutral-weak px-8 text-label-sm text-neutral-muted ${COLUMNS}`}>
+        <span>시나리오</span>
+        <span>화면</span>
+        <span>만든 사람</span>
+        <span>피드백</span>
+        <span>시간</span>
+        <span>승인 버전</span>
+      </div>
+      <ul>
+        {links.map((link) => (
+          <Row key={link.name} {...link} />
+        ))}
+      </ul>
     </DocPage>
   );
 }
 
 // 표(임시): 표가 디자인 시스템에 없어 사이트에서만 그린다. shadcn/ui Table처럼 바깥 테두리 · 머리 배경 없이 가로줄로만 나눈다
 // 휴대폰은 화면 이름 아래 한 줄에 시나리오 · 만든 사람 · 회차 · 승인 버전만 모은다
+// table 태그 대신 목록 + grid로 그린다. Safari는 tr에 relative가 안 먹어 줄 전체 링크가 마지막 줄로 열릴 수 있다
+const COLUMNS = "lg:grid lg:grid-cols-[152px_minmax(0,1fr)_72px_56px_72px_64px_40px] lg:items-center lg:gap-16";
+
 function Row({ scenario, round, kind, name, link, owner, feedback, minutes, approved, record }: TestLink) {
   const times = feedback && `${feedback}번`;
   const spent = minutes && `${minutes}분`;
@@ -51,12 +47,12 @@ function Row({ scenario, round, kind, name, link, owner, feedback, minutes, appr
   const props = { className: "break-words after:absolute after:inset-0" };
 
   return (
-    <tr className="relative border-b border-neutral-weak hover:bg-transparent-pressed">
+    <li className={`relative flex items-center gap-16 border-b border-neutral-weak px-8 hover:bg-transparent-pressed ${COLUMNS}`}>
       <Cell>
         <span className="inline-block w-24 text-neutral">{scenario}</span>
         {kind}
       </Cell>
-      <td className="px-8 py-12 text-neutral">
+      <div className="min-w-0 flex-1 py-12 text-neutral">
         <span className="text-emphasis-md">
           {!link ? (
             name
@@ -70,26 +66,20 @@ function Row({ scenario, round, kind, name, link, owner, feedback, minutes, appr
         <p className="mt-4 text-body-sm text-neutral-muted lg:hidden">
           {[`시나리오 ${scenario} ${kind ?? ""}`.trim(), owner, round, approved].filter(Boolean).join(" · ")}
         </p>
-      </td>
+      </div>
       <Cell>{owner}</Cell>
       <Cell>{times}</Cell>
       <Cell>{spent}</Cell>
       <Cell>{approved}</Cell>
-      <td className="w-[56px] px-8 text-right">
-        <TextButton asChild size="sm" className="relative z-10 -mx-12">
-          <Link href={`/prototypes/records/${record}`} aria-label={`${name} 테스트 기록`}>
-            기록
-          </Link>
-        </TextButton>
-      </td>
-    </tr>
+      <TextButton asChild size="sm" className="relative z-10 -mx-12 lg:justify-self-end">
+        <Link href={`/prototypes/records/${record}`} aria-label={`${name} 테스트 기록`}>
+          기록
+        </Link>
+      </TextButton>
+    </li>
   );
 }
 
-function Head({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <th scope="col" className={`h-40 px-8 text-label-sm whitespace-nowrap ${className ?? ""}`}>{children}</th>;
-}
-
 function Cell({ children }: { children?: React.ReactNode }) {
-  return <td className="hidden px-8 whitespace-nowrap text-neutral-muted lg:table-cell">{children}</td>;
+  return <span className="hidden text-body-md whitespace-nowrap text-neutral-muted lg:block">{children}</span>;
 }
