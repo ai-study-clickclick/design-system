@@ -63,7 +63,7 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
 
 - 화면 하나 = 폴더 하나: `src/app/prototypes/YYMMDD-topic/page.tsx`. 이름은 브리프와 같다(`docs/CONVENTIONS.md` "코드·피그마").
 - 맨 위에 `"use client"`, 그 아래 주석으로 브리프 경로 · 화면 성격 · 상태 장면을 적는다
-- 새로 만든 임시 컴포넌트는 같은 폴더 안 파일로 둔다. `src/components/`에 넣지 않는다.
+- 새로 만든 임시 컴포넌트는 같은 폴더 안 파일로 둔다. `src/components/`에 넣지 않는다. 컴포넌트 바로 위 주석에 `// 이름(임시): 이유`를 적는다. 이 표시가 없으면 값 검사가 막는다.
 
 **틀과 공통 배치**
 
@@ -101,7 +101,7 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
 
 ## 4. 점검
 
-1. `npx tsc --noEmit`와 `npx eslint src/app/prototypes/YYMMDD-topic`로 오류가 없는지 확인한다. 오류가 나면 고치고 다시 한다. 개발 서버가 켜져 있을 때 `npm run build`를 하면 서버 화면이 깨지므로, build가 꼭 필요하면 서버를 끄고 한 뒤 다시 켠다.
+1. `npx tsc --noEmit` · `npx eslint src/app/prototypes/YYMMDD-topic` · `npm run check:values -- src/app/prototypes/YYMMDD-topic`(직접 쓴 값 · 없는 토큰 · 새로 만든 부품)로 오류가 없는지 확인한다. 오류가 나면 고치고 다시 한다. 개발 서버가 켜져 있을 때 `npm run build`를 하면 서버 화면이 깨지므로, build가 꼭 필요하면 서버를 끄고 한 뒤 다시 켠다.
 2. 개발 서버에서 `/prototypes/YYMMDD-topic`을 열어 상태 장면을 하나씩 바꿔 본다. 하단 고정 버튼이 마지막 내용을 가리지 않는지, 기준 크기(375 × 812)와 가장 좁은 기기(320)에서 글자가 넘치지 않는지 본다.
 3. 구성 계획 표와 화면을 한 줄씩 맞춰 본다. 다르면 화면을 고친다.
 4. `/ui-review`가 있으면 이어서 실행하라고 알린다. 없으면 `docs/PATTERNS.md` "Do's and Don'ts"의 화면 성격과 구성 · 상태 항목만 스스로 점검한다.

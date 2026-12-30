@@ -1,0 +1,29 @@
+# 자동 검사. PR과 화면 브랜치에 올릴 때마다 돈다
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: ["screen/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 린트
+        run: npm run lint
+      - name: 타입
+        run: npx tsc --noEmit
+      - name: 값 검사
+        run: npm run check:values
+      - name: DESIGN.md와 tokens.css가 맞는지
+        run: npm run tokens && git diff --exit-code src/styles/tokens.css

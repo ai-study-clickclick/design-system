@@ -30,7 +30,7 @@ export function CardDemo() {
     <Grid>
       <Phone label='variant="weak" · 유의사항(꼭 확인할 짧은 안내)'>
         <Card variant="weak">
-          <h3 className="text-label-base">유의사항</h3>
+          <CardTitle>유의사항</CardTitle>
           <ul className="flex list-disc flex-col gap-8 pl-16 text-body-md text-neutral-muted">
             <li>중간에 해지하면 약속한 금리보다 낮은 금리가 적용돼요</li>
             <li>우대 금리는 만기까지 유지해야 받을 수 있어요</li>
@@ -141,7 +141,7 @@ export function ListItemDemo() {
         </Example>
         <Example label="prefix Avatar + suffix Badge" grow>
           <div className="w-(--gallery-content-width) rounded-md border border-neutral-weak">
-            <ListItem title="김딸깍" description="오늘 오후 2:30" prefix={<Avatar size="sm" src={fakeLogos.person} fallback="김" />} suffix={<Badge tone="positive">완료</Badge>} />
+            <ListItem title="김딸깍" description="오늘 오후 2:30" prefix={<Avatar size="sm" src={fakeLogos.person} name="김딸깍" />} suffix={<Badge tone="positive">완료</Badge>} />
           </div>
         </Example>
         <Example label="disabled" grow>
@@ -154,9 +154,9 @@ export function ListItemDemo() {
         <Phone label="거래 내역" bare>
           <div className="py-8">
             <p className="px-16 pt-8 pb-4 text-label-md text-neutral-subtle">11월 20일</p>
-            <ListItem size="md" title="스타벅스" description="오전 8:42 · 체크카드" prefix={<Avatar size="sm" src={fakeLogos.coffee} fallback="스" />} suffix={<span className="text-label-base">-5,600원</span>} onClick={() => {}} />
-            <ListItem size="md" title="김딸깍" description="오전 11:05 · 이체" prefix={<Avatar size="sm" src={fakeLogos.person} fallback="김" />} suffix={<span className="text-label-base text-informative">+30,000원</span>} onClick={() => {}} />
-            <ListItem size="md" title="딸깍 적금" description="오후 1:00 · 자동이체" prefix={<Avatar size="sm" src={fakeLogos.saving} fallback="적" />} suffix={<span className="text-label-base">-200,000원</span>} onClick={() => {}} />
+            <ListItem size="md" title="스타벅스" description="오전 8:42 · 체크카드" prefix={<Avatar size="sm" src={fakeLogos.coffee} name="스타벅스" />} suffix={<span className="text-label-base">-5,600원</span>} onClick={() => {}} />
+            <ListItem size="md" title="김딸깍" description="오전 11:05 · 이체" prefix={<Avatar size="sm" src={fakeLogos.person} name="김딸깍" />} suffix={<span className="text-label-base text-informative">+30,000원</span>} onClick={() => {}} />
+            <ListItem size="md" title="딸깍 적금" description="오후 1:00 · 자동이체" prefix={<Avatar size="sm" src={fakeLogos.saving} name="딸깍 적금" />} suffix={<span className="text-label-base">-200,000원</span>} onClick={() => {}} />
           </div>
         </Phone>
         <Phone label='variant="info" · 거래 상세(보기만 하는 줄)' bare>
@@ -209,14 +209,18 @@ export function BadgeDemo() {
 export function AvatarDemo() {
   return (
     <Board>
-      <Example label="사진 없음 · 글자">
-        <Avatar fallback="김" />
+      <Example label="사진 없음 · 이름 첫 글자 + 이름으로 정한 색 5종">
+        <Avatar name="김딸깍" />
+        <Avatar name="나무은행" />
+        <Avatar name="모아은행" />
+        <Avatar name="새싹은행" />
+        <Avatar name="하늘은행" />
       </Example>
-      <Example label="사진 없음 · 기본 아이콘">
+      <Example label="이름도 없음 · 기본 아이콘">
         <Avatar />
       </Example>
-      <Example label="size=sm · 40(목록 줄 앞, 임시)">
-        <Avatar size="sm" fallback="김" />
+      <Example label="size=sm · 40(목록 줄 앞)">
+        <Avatar size="sm" name="김딸깍" />
       </Example>
     </Board>
   );

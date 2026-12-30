@@ -22,7 +22,7 @@ const OUTPUT = path.join(ROOT, "src/styles/tokens.css");
 const BRAND_STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
 const BRAND_REFERENCE = "orange"; // 브랜드 단계를 계산할 때 명도·채도 흐름을 빌려 오는 색표
 const DARKEST_L = 0.2; // 어두운 단계가 검정에 가까워지지 않게 막는 최저 명도(OKLCH L)
-const RADIUS_RATIOS = { xs: 0.375, sm: 0.5, md: 0.75, lg: 1, xl: 1.25, "2xl": 1.5 };
+const RADIUS_RATIOS = { xs: 0.375, sm: 0.5, control: 0.625, md: 0.75, lg: 1, xl: 1.25, "2xl": 1.5 };
 const FONT_FALLBACK = '-apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
 
 // ── DESIGN.md 읽기 ──

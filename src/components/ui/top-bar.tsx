@@ -28,7 +28,7 @@ export function TopBar({ title, left, right, tone = "default", align = "center",
       data-tone={tone}
       className={cn(
         "sticky top-0 z-20 flex h-(--top-bar-height) w-full shrink-0 items-center",
-        start ? "pr-6 pl-screen-margin" : "px-6",
+        start ? "pr-(--top-bar-padding) pl-screen-margin" : "px-(--top-bar-padding)",
         tone === "default" ? "bg-layer-default text-neutral" : tone === "basement" ? "bg-layer-basement text-neutral" : "bg-transparent",
         className,
       )}

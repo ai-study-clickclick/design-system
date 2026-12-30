@@ -235,11 +235,12 @@ typography:
 
 rounded:
   # 컴포넌트마다 SEED 라운드 값을 쓴다
-  # 테마는 radius.base 하나만 정하고 나머지는 /sync가 비율로 계산한다. 비율 = 0.375 / 0.5 / 0.75 / 1 / 1.25 / 1.5 (기본값 16px일 때 6/8/12/16/20/24)
+  # 테마는 radius.base 하나만 정하고 나머지는 /sync가 비율로 계산한다. 비율 = 0.375 / 0.5 / 0.625 / 0.75 / 1 / 1.25 / 1.5 (기본값 16px일 때 6/8/10/12/16/20/24)
   "radius.base": 16px
   "radius.xs": 6px      # 배지
-  "radius.sm": 8px      # Button sm · xs, Toast, Skeleton 글자 줄
-  "radius.md": 12px     # Button lg, 입력창
+  "radius.sm": 8px      # Button sm · xs, Skeleton 글자 줄
+  "radius.control": 10px  # Button md, SegmentedControl md, Counter
+  "radius.md": 12px     # Button lg, 입력창, Toast
   "radius.lg": 16px     # 카드
   "radius.xl": 20px     # Modal
   "radius.2xl": 24px    # Bottom sheet
@@ -319,14 +320,14 @@ components:
     backgroundColor: "{colors.bg.disabled}"
     textColor: "{colors.fg.disabled}"
   button-secondary-xl:
-    backgroundColor: "{colors.bg.neutral-weak}"
+    backgroundColor: "{colors.bg.button-weak}"
     textColor: "{colors.fg.neutral}"
     typography: "{typography.label-lg}"
     rounded: "{rounded.radius.lg}"
     height: 56px
     padding: "{spacing.space.24}"
   button-secondary-xl-pressed:
-    backgroundColor: "{colors.bg.neutral-weak-pressed}"
+    backgroundColor: "{colors.bg.button-weak-pressed}"
     textColor: "{colors.fg.neutral}"
   button-secondary-xl-disabled:
     backgroundColor: "{colors.bg.disabled}"
@@ -348,7 +349,7 @@ components:
     backgroundColor: "{colors.bg.brand-solid}"
     textColor: "{colors.fg.on-brand-solid}"
     typography: "{typography.label-md}"
-    rounded: "{rounded.radius.sm}"
+    rounded: "{rounded.radius.control}"
     height: 40px
     padding: "{spacing.space.16}"
   button-primary-md-pressed:
@@ -357,11 +358,11 @@ components:
   button-primary-md-disabled:
     backgroundColor: "{colors.bg.disabled}"
     textColor: "{colors.fg.disabled}"
-  # 윤곽 버튼은 SEED neutralOutline 값. 테두리는 비활성일 때도 같다
+  # 윤곽 버튼은 SEED neutralOutline 값에서 테두리만 한 단계 진하게 쓴다. 테두리는 비활성일 때도 같다
   button-outline-xl:
     backgroundColor: "{colors.bg.transparent}"
     textColor: "{colors.fg.neutral}"
-    borderColor: "{colors.stroke.neutral-muted}"
+    borderColor: "{colors.stroke.neutral-weak}"
     borderWidth: 1px
     typography: "{typography.label-lg}"
     rounded: "{rounded.radius.lg}"
@@ -377,10 +378,10 @@ components:
   button-outline-md:
     backgroundColor: "{colors.bg.transparent}"
     textColor: "{colors.fg.neutral}"
-    borderColor: "{colors.stroke.neutral-muted}"
+    borderColor: "{colors.stroke.neutral-weak}"
     borderWidth: 1px
     typography: "{typography.label-md}"
-    rounded: "{rounded.radius.sm}"
+    rounded: "{rounded.radius.control}"
     height: 40px
     padding: "{spacing.space.16}"
   button-outline-md-pressed:
@@ -411,7 +412,7 @@ components:
     padding: "{spacing.space.16}"
     imageRounded: "{rounded.radius.sm}"
   badge-brand:
-    backgroundColor: "{colors.bg.brand-weak}"
+    backgroundColor: "{colors.bg.brand-tint}"
     textColor: "{colors.fg.brand-contrast}"
     typography: "{typography.label-sm}"
     rounded: "{rounded.radius.xs}"
@@ -426,7 +427,8 @@ components:
     rounded: "{rounded.radius.md}"
     minHeight: 44px
     maxWidth: 464px
-    padding: "{spacing.space.10}"
+    paddingLeft: "{spacing.space.16}"
+    paddingRight: "{spacing.space.10}"   # 오른쪽 끝 버튼 자리
     paddingY: "{spacing.space.14}"
   # Banner는 SEED Page Banner 값. 전체 폭(full)은 모서리를 두지 않고, 둥근 배너(inset)만 banner-inset 값을 쓴다
   banner-informative:
@@ -491,7 +493,7 @@ components:
     textColor: "{colors.fg.neutral}"
     typography: "{typography.title-sm}"
     height: 44px
-    padding: "{spacing.space.16}"
+    padding: "{spacing.space.6}"   # 아이콘 버튼(40) 바깥 여백. 아이콘은 화면 끝에서 14
     iconSize: 24px
     iconOpticalSize: 26px
   avatar:
@@ -734,7 +736,7 @@ components:
     countPaddingX: 5px
 ---
 
-> 상태: 초안 v0.10 · 태스크: 1-2
+> 상태: 초안 v0.11 · 태스크: 1-2
 > 이 문서는 **보이는 값**(색 · 글자 · 간격 · 모서리 · 그림자 · 움직임 · 컴포넌트 모양)을 정하는 원본이다
 > 다루는 범위: 기본 테마의 토큰과 MVP 컴포넌트 값. 다크모드와 PC↔MO 변환은 나중에 추가한다
 > 동작은 `docs/UX.md`, 문구는 `docs/WRITING.md`, 화면 유형별 구성은 `docs/PATTERNS.md`를 따른다
@@ -895,9 +897,9 @@ APCA는 W3C 공식 표준이 아니므로 법 · 인증 근거로는 쓰지 않�
 
 ## Shapes
 
-- 라운드는 컴포넌트마다 SEED 값을 쓴다. 단계 값 6 · 8 · 12 · 16 · 20 · 24px는 SEED 라운드 단계이고, `radius.base`(= `radius.lg`) 16px에서 나머지를 비율로 계산한다. 테마는 이 값만 바꾼다.
+- 라운드는 컴포넌트마다 SEED 값을 쓴다. 단계 값 6 · 8 · 10 · 12 · 16 · 20 · 24px는 SEED 라운드 단계이고, `radius.base`(= `radius.lg`) 16px에서 나머지를 비율로 계산한다. 테마는 이 값만 바꾼다.
 - 기본 테마는 SEED 값을 기준으로 한다. 화면 작업에서 라운드가 작게 느껴지면 `radius.base`를 다시 정한다.
-- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` 10(`radius.base` × 0.625), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않고, 좌우를 띄운 `inset`만 `radius.md`(12)다.
+- Button `xl` `radius.lg`(16), Button `lg` · 입력 · Toast `radius.md`(12), Button `md` · SegmentedControl `md` · Counter `radius.control`(10), Button `sm` · `xs` `radius.sm`(8), 배지 · 체크박스 `radius.xs`(6), 카드 `radius.lg`(16), Modal `radius.xl`(20), Bottom sheet `radius.2xl`(24), 동그란 요소 `radius.full`. Banner는 화면 전체 폭이라 모서리를 두지 않고, 좌우를 띄운 `inset`만 `radius.md`(12)다.
 - 면이 크고 위로 뜰수록 라운드가 커진다(Vercel Geist 참고): 배지 6 < Button `sm` 8 < Button `md` 10 < Button `lg` · 입력 · Toast 12 < Button `xl` · 카드 16 < Modal 20 < Bottom sheet 24. 같은 컴포넌트에서 크기가 작아지면 라운드도 작게 한다.
 - 웹에서는 corner smoothing 보정을 늘 적용한다: 곡선(superellipse) + 라운드 1.45배. 곡선 보정을 지원하는 브라우저에서만 1.45배로 그리고, 완전히 둥근 모서리(`radius.full`)는 보정하지 않는다. 토큰 값은 피그마와 같고 보정은 그릴 때만 한다(`src/app/globals.css`).
 - Skeleton은 글자 줄 `radius.sm`(8), 카드 · 썸네일 `radius.lg`(16), 아바타 `radius.full`이다
@@ -918,7 +920,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | 눌림 | 배경을 `-pressed` 토큰으로 바꾸고 2px 줄어든다. 투명 배경은 `bg.transparent-pressed`. |
 | 선택 | 체크박스 · 라디오 `bg.brand-solid` + 체크 · 안쪽 점 `fg.on-brand-solid`, 테두리 없음. Ghost 체크박스는 상자 없이 체크만 `fg.brand`. 스위치 트랙 `bg.brand-solid` + 손잡이 `fg.on-brand-solid`, 손잡이 크기 1(꺼짐 0.8). 연한 배경(`bg.brand-weak`)은 선택 표시에 쓰지 않는다. |
 | 미선택 · 꺼짐 | 체크박스 · 라디오 상자 `bg.layer-default` + 테두리 `stroke.unselected` 1px. Ghost 체크박스와 목록 선택 체크(꺼짐)는 `fg.unselected`. 스위치 트랙 `bg.neutral-weak-pressed` + 손잡이 `bg.layer-default`(크기 0.8, 그림자 `shadow.s1`). |
-| 비활성 | 버튼 · 체크박스 · 라디오는 `bg.disabled` + `fg.disabled`(테두리 없음). 라디오 안쪽 점은 `bg.disabled-strong`. 윤곽 버튼은 배경 투명 + 테두리 `stroke.neutral-muted`. 스위치는 색으로 구분한다(꺼짐 트랙 `bg.disabled-strong` · 켜짐 트랙 `bg.brand-disabled` · 손잡이 `bg.neutral-muted`). 라벨도 비활성 색. 글자와 함께 있는 요소는 `fg.disabled`, 아이콘 · 탭처럼 혼자 있는 요소는 한 단계 연한 `fg.disabled-subtle`. |
+| 비활성 | 버튼 · 체크박스 · 라디오는 `bg.disabled` + `fg.disabled`(테두리 없음). 라디오 안쪽 점은 `bg.disabled-strong`. 윤곽 버튼은 배경 투명 + 테두리 `stroke.neutral-weak`. 스위치는 색으로 구분한다(꺼짐 트랙 `bg.disabled-strong` · 켜짐 트랙 `bg.brand-disabled` · 손잡이 `bg.neutral-muted`). 라벨도 비활성 색. 글자와 함께 있는 요소는 `fg.disabled`, 아이콘 · 탭처럼 혼자 있는 요소는 한 단계 연한 `fg.disabled-subtle`. |
 | 로딩 | 1초 안에는 모양을 그대로 두고 추가 입력만 막는다. 1초가 넘으면 버튼 배경이 `-pressed` 토큰으로 고정되고 버튼 이름 자리에 Spinner(`spinner-sm`, 24px)를 보인다. 너비를 유지하고 `aria-busy`를 둔다. 비활성과는 따로 다룬다. |
 | 포커스 | 입력은 테두리 `stroke.neutral-contrast` 2px. 버튼 · 체크박스 · 라디오 · 스위치는 `stroke.focus-ring` 2px 선 + 2px 띄움. |
 | 오류 | 입력은 `stroke.critical-solid` 2px(포커스 중에도 유지) |
@@ -956,7 +958,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 
 | 컴포넌트 | 나타남 | 사라짐 |
 | --- | --- | --- |
-| Toast | 투명 0 + 크기 0.8에서 시작, `d3` 150ms, `enter` | `d2` 100ms, `exit`(같은 크기 · 투명으로) |
+| Toast | 투명 0 + 크기 0.8에서 시작, `d3` 150ms, `enter` | `d2` 100ms, `exit`(나타날 때와 같은 크기 0.8 · 투명 0으로) |
 | Modal | 뒤 배경 `d2` `enter`. 내용은 크기 1.3에서 시작, `d4` 200ms, `enter-expressive`. | 뒤 배경 · 내용 모두 `d2` 100ms, `exit` |
 | Bottom sheet | 뒤 배경 `enter` `d6` 300ms. 내용 `d6` 300ms, `enter-expressive`. | 뒤 배경 · 내용 `d4` 200ms, `exit` |
 
@@ -1029,17 +1031,18 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 | Button `lg` | 높이 48 · 라운드 12 · 좌우 20 · 라벨 16 bold |
 | Button `md` | 높이 40 · 라운드 10 · 좌우 16 · 라벨 14 bold |
 | Button `sm` · `xs` | 높이 36 · 32 · 라운드 8 · 라벨 14 bold. `xs`는 Toast처럼 좁은 자리 |
-| Button outline | 크기 `xl` · `lg` · `md`. 크기 값은 채움 버튼과 같다. 배경 투명 · 테두리 `stroke.neutral-muted` 1px · 글자 `fg.neutral`. 눌림 `bg.transparent-pressed`. |
+| Button outline | 크기 `xl` · `lg` · `md`. 크기 값은 채움 버튼과 같다. 배경 투명 · 테두리 `stroke.neutral-weak` 1px · 글자 `fg.neutral`. 눌림 `bg.transparent-pressed`. |
+| Button `primaryWeak` · `neutral` · `staticWhiteWeak`(임시) | 크기 값은 채움 버튼과 같다. `primaryWeak`: `bg.brand-weak` + `fg.brand-contrast` · `neutral`: `bg.neutral-solid` + `fg.on-neutral-solid` · `staticWhiteWeak`: `bg.static-white-weak` + `fg.static-white`(Toast처럼 어두운 면 위). 눌림은 각 배경의 `-pressed`다. |
 | Input | 높이 52 · 라운드 12 · 좌우 16 · 글자 16 · 테두리 1px, 포커스 · 오류 2px. 라벨 굵기 600, placeholder 굵기 500, 오른쪽 아이콘 20. 지우기 버튼은 원 24 `bg.neutral-tint` · X 12 `fg.neutral-subtle` · 누르는 영역 32이고, 글자가 있을 때만 보인다 |
-| Toast | 라운드 12 · 위아래 여백 14 · 최소 높이 44 · 최대 폭 464 · 글자 14 굵기 500(`emphasis-md`) · 버튼 `xs` |
+| Toast | 라운드 12 · 왼쪽 여백 16 · 오른쪽 여백 10 · 위아래 여백 14 · 최소 높이 44 · 최대 폭 464 · 글자 14 굵기 500(`emphasis-md`) · 버튼 `xs` |
 | Banner | 좌우 여백 16 · 위아래 여백 10 · 간격 6 · 최소 높이 40 · 제목 14 bold · 내용 14 medium, 글자 · 아이콘색 `-contrast`, 모서리 없음. `inset`은 화면 좌우와 16 · Top bar와 8 띄움 · 라운드 12 · 여백 16 · 아이콘 20, 글자와 8 · 제목 14 bold ~ 내용 14(`body-md`) 4 |
 | Modal | 라운드 20 · 최대 폭 272 · 여백 20 · 제목 20 bold · 내용 16 |
 | Bottom sheet | 라운드 24 · 좌우 여백 20 · 최소 높이 240 · 손잡이 아래 ~ 제목 20 · 제목 20 bold(`title-md`) · 내용 ~ 버튼 32 · 버튼 2개는 5:5 |
 | Badge | 라운드 6 · 여백 8×4 · 최소 높이 24 · 글자 12 · 600 |
 | List item | 위아래 12 · 좌우 16 · 제목 16(`emphasis-lg`, 500) · 보조 13(`body-sm`, `fg.neutral-subtle`) · 앞 요소 간격 10 · 이동 화살표 20 |
 | List item `info` | 줄 높이 40 · 줄 사이 0 · 항목 이름 14(`body-md`, `fg.neutral-muted`) · 값 14(`body-md`, `fg.neutral`) 오른쪽 정렬 · 화살표 16, 글자와 2 · 합계 줄(`emphasis`)은 항목 이름 16 bold(`label-base`) · 값 18 bold(`title-sm`), 둘 다 `fg.neutral` |
-| Top bar | 높이 44 · 제목은 가운데 18(`title-sm`). 뒤로가기 · 닫기가 없는 첫 화면은 왼쪽 24(`title-lg`)이고 줄 아래쪽에 맞춘다(`align=left`) · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
-| Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning · critical의 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자) 중 이름으로 정한 하나. 같은 이름은 늘 같은 색이다. |
+| Top bar | 높이 44 · 좌우 여백 6(아이콘 버튼 40의 바깥. 왼쪽 제목은 화면 여백 16) · 제목은 가운데 18(`title-sm`). 뒤로가기 · 닫기가 없는 첫 화면은 왼쪽 24(`title-lg`)이고 줄 아래쪽에 맞춘다(`align=left`) · 아이콘 24, 선 하나짜리(뒤로가기 · 닫기)는 26으로 시각 보정. 스크롤해도 화면 위에 붙어 있다. |
+| Avatar | 크기 48 · `sm` 40(목록 줄 앞). 로고 · 사진이 없으면 이름 첫 글자 + 색 5종(brand · informative · positive · warning은 `bg.<톤>-tint` 면 + `fg.<톤>-contrast` 글자, neutral은 `bg.neutral-tint` 면 + `fg.neutral-muted` 글자) 중 이름으로 정한 하나. 빨강(critical)은 오류 배지와 헷갈려 쓰지 않는다. 색은 이름(`name`)으로만 정하고, 이름 없이 글자만 있으면 기본 회색(`bg.neutral-weak`)이다. 같은 이름은 늘 같은 색이다. |
 | BodyTitle(임시) | 본문 제목. `page` `title-lg` 24(한 화면에 1개) · `section` `title-sm` 18, 설명 `body-md` `fg.neutral-muted`(제목 ~ 설명 `space.6` 6px), 기본 왼쪽 정렬 · 상품 그림이 있는 상세 요약만 가운데(`align=center`), 오른쪽 작은 글자 버튼(`action`) |
 | Select 카드형(임시) | 앞 아이콘 + 글자 2줄(주인 줄 14 · 600, 보조 줄 `body-sm` `fg.neutral-subtle`) + 오른쪽 화살표 · 라운드 16(`radius.lg`) · 테두리 · 포커스 · 오류는 Input과 같다. 시트 목록 사이는 4다. |
 | 늘 보이는 말풍선 TooltipBubble(임시) | 기본 톤 `brandWeak`: 면 `bg.brand-weak` · 그림자 없음 · 라운드 8(`radius.sm`) · 안 여백 12 × 8 · 글자 14 · 600 `fg.brand-contrast` 한 문장 · 폭은 글자만큼 · 꼬리로 가리킨다. `floating` 톤은 흰 면 + 그림자("Elevation" 표의 말풍선)다. |
@@ -1108,11 +1111,11 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 **Badge**
 
 - 톤 6가지: neutral · brand · informative · positive · warning · critical. 스타일 3가지: solid(배경이 복잡하거나 이미지 위, 강하게 강조), outline(중간 강조), weak(반복되는 화면, 카테고리 태그 · 보조 정보).
-- 톤별 색: solid = `bg.<톤>-solid` + `fg.on-<톤>-solid`, weak = `bg.<톤>-tint` + `fg.<톤>-contrast`, outline = 테두리 `stroke.<톤>-weak` + 글자 `fg.<톤>`. 예외: brand outline 글자는 `fg.brand-contrast`(`fg.brand`는 글자색으로 쓰지 않음), neutral weak는 `bg.neutral-tint` + `fg.neutral-muted`, neutral outline은 `stroke.neutral-muted` + `fg.neutral-muted`.
+- 톤별 색: solid = `bg.<톤>-solid` + `fg.on-<톤>-solid`, weak = `bg.<톤>-tint` + `fg.<톤>-contrast`, outline = 테두리 `stroke.<톤>-weak` + 글자 `fg.<톤>`. 예외: brand outline 글자는 `fg.brand-contrast`(`fg.brand`는 글자색으로 쓰지 않음), neutral weak는 `bg.neutral-tint` + `fg.neutral-muted`, neutral outline은 `stroke.neutral-weak` + `fg.neutral-muted`.
 - `[결정 필요]` neutral solid 배경. 쓰임새 토큰이 없어서 임시로 `bg.neutral-solid` + `fg.on-neutral-solid`를 쓴다.
 - weak는 색이 있는 배경 위에 쓰지 않는다. 브랜드 톤은 브랜드를 드러내는 곳에만 아껴 쓴다.
 - 한 대상에 1~2개까지, 라벨은 2~3단어이고 10자를 넘으면 말줄임이다. 눌러지는 요소가 아니다. 실행은 Button, 켜고 끄기는 Switch · Checkbox, 고르기는 Tabs · Radio를 쓴다. 고르는 필터는 Chip을 쓴다.
-- 글자 굵기는 weak · solid · outline 모두 600(semibold)이다. 흰 글자 700은 너무 진하고, 12px에서 500은 너무 얇다. 대비는 SEED Badge를 그대로 따르는 예외다. weak 배경은 톤마다 한 단계 진한 `bg.<톤>-tint`를 쓴다. 브랜드 weak(`fg.brand-contrast` 글자, `bg.brand-weak` 배경)는 Lc 59.7로 60에 조금 못 미친다.
+- 글자 굵기는 weak · solid · outline 모두 600(semibold)이다. 흰 글자 700은 너무 진하고, 12px에서 500은 너무 얇다. 대비는 SEED Badge를 그대로 따르는 예외다. weak 배경은 톤마다 한 단계 진한 `bg.<톤>-tint`를 쓴다. 브랜드 weak(`fg.brand-contrast` 글자, `bg.brand-tint` 배경)는 Lc 54.9로 60에 못 미친다.
 
 **Checkbox · Radio · Switch**
 
@@ -1135,7 +1138,7 @@ shadcn 구성을 뼈대로 하고, 모양은 당근 · 토스를 참고해 우�
 
 **Tabs**
 
-- 크기 `md` · `sm`. 높이 44(`md`) · 40(`sm`), 좌우 · 상하 여백 10px, 글자 `label-base` 16px(`md`) · `label-md` 14px(`sm`) 굵게. 색은 선택 `fg.neutral`, 미선택 `fg.neutral-subtle`, 비활성 `fg.disabled`.
+- 크기 `md` · `sm`. 높이 44(`md`) · 40(`sm`), 좌우 · 상하 여백 10px, 글자 `label-base` 16px(`md`) · `label-md` 14px(`sm`) 굵게. 색은 선택 `fg.neutral`, 미선택 `fg.neutral-subtle`, 비활성 `fg.disabled-subtle`.
 - 탭이 5개 이하면 칸을 꽉 채우는 Fill, 6개 이상이거나 라벨이 길면 라벨 길이에 맞추는 Hug를 쓴다. 알림 배지는 여러 탭에 동시에 달지 않고, 내용을 확인하면 사라진다.
 
 ## Do's and Don'ts

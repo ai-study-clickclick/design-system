@@ -30,6 +30,7 @@ repo/
 │  ├─ set-review-mode.sh  # 리뷰 모드(승인 1명 · 2명) GitHub 설정 바꾸기. 저장소 관리자가 실행
 │  ├─ build-figma-variables.mjs  # /sync 2단계: tokens.css → 피그마 Variables 코드
 │  ├─ build-figma-icons.mjs  # /sync 3단계: 채움 아이콘 모음 → 피그마 Icons 페이지 코드
+│  ├─ check-values.mjs  # 값 검사(`npm run check:values`): 직접 쓴 값 · 없는 토큰 · 새로 만든 부품. PR과 `screen/` 브랜치에서 자동으로 돈다
 │  ├─ build-lucide-meta.mjs  # Lucide 원본 저장소의 카테고리 · 태그 → 사이트 Icons 페이지용 `src/app/docs/icons/lucide-meta.json`. lucide-react 판을 올릴 때 다시 실행
 │  └─ figma-text-styles/  # 글자 스타일 피그마 플러그인. 피그마 앱에서 사람이 실행
 ├─ src/
@@ -50,6 +51,7 @@ repo/
 │        └─ scroll-header.tsx  # Top bar + Tabs 헤더 묶음(`ScrollHeader`): 내리면 Top bar만 숨음. 화면 작업자는 고치지 않는다 (시스템 관리자)
 ├─ .github/
 │  ├─ pull_request_template.md
+│  ├─ workflows/check.yml  # 자동 검사: 린트 · 타입 · 값 검사 · `DESIGN.md`와 `tokens.css`가 맞는지
 │  └─ assets/            # README 등 문서에 쓰는 이미지
 └─ .claude/
    ├─ settings.json      # 팀 공유 차단 설정(main 직접 commit·push, force push 막기)

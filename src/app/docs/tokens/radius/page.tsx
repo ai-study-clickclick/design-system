@@ -6,8 +6,9 @@ export const metadata = { title: "Radius · 딸깍 디자인 시스템" };
 // 단계별 쓰는 곳. DESIGN.md "Shapes" 기준
 const usage: Record<string, string> = {
   "radius.xs": "배지",
-  "radius.sm": "보통 버튼 · Toast · Skeleton 글자 줄",
-  "radius.md": "큰 버튼 · 입력창",
+  "radius.sm": "작은 버튼 · Skeleton 글자 줄",
+  "radius.control": "보통 버튼 · SegmentedControl · Counter",
+  "radius.md": "큰 버튼 · 입력창 · Toast",
   "radius.lg": "카드",
   "radius.xl": "Modal",
   "radius.2xl": "Bottom sheet",
@@ -33,7 +34,7 @@ export default function RadiusPage() {
       <Section
         id="base"
         title="Base"
-        description="radius.base = radius.lg다. 다른 단계는 이 값에 0.375 · 0.5 · 0.75 · 1 · 1.25 · 1.5를 곱한다."
+        description="radius.base = radius.lg다. 다른 단계는 이 값에 0.375 · 0.5 · 0.625 · 0.75 · 1 · 1.25 · 1.5를 곱한다."
       >
         <p className="rounded-md bg-neutral-muted p-20 text-body-md">기본 테마 radius.base: {radiusBase}</p>
       </Section>

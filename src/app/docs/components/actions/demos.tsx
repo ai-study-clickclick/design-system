@@ -177,9 +177,9 @@ export function TextButtonDemo() {
             <p className="text-title-sm">최근 거래</p>
             <TextButton withArrow>전체 보기</TextButton>
           </div>
-          <ListItem size="md" title="스타벅스" description="오늘 오전 8:42" prefix={<Avatar size="sm" src={fakeLogos.coffee} fallback="스" />} suffix={<span className="text-label-base">-5,600원</span>} />
-          <ListItem size="md" title="김딸깍" description="어제 오전 11:05" prefix={<Avatar size="sm" src={fakeLogos.person} fallback="김" />} suffix={<span className="text-label-base text-informative">+30,000원</span>} />
-          <ListItem size="md" title="딸깍 적금" description="11월 20일" prefix={<Avatar size="sm" src={fakeLogos.saving} fallback="적" />} suffix={<span className="text-label-base">-200,000원</span>} />
+          <ListItem size="md" title="스타벅스" description="오늘 오전 8:42" prefix={<Avatar size="sm" src={fakeLogos.coffee} name="스타벅스" />} suffix={<span className="text-label-base">-5,600원</span>} />
+          <ListItem size="md" title="김딸깍" description="어제 오전 11:05" prefix={<Avatar size="sm" src={fakeLogos.person} name="김딸깍" />} suffix={<span className="text-label-base text-informative">+30,000원</span>} />
+          <ListItem size="md" title="딸깍 적금" description="11월 20일" prefix={<Avatar size="sm" src={fakeLogos.saving} name="딸깍 적금" />} suffix={<span className="text-label-base">-200,000원</span>} />
         </Phone>
         <Phone label="입력칸 아래 · 안내 문구와 양끝 정렬 · 다시 받기(brand)">
           <div className="flex flex-col gap-8">
