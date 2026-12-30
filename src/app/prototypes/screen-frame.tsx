@@ -5,6 +5,7 @@ import { cn } from "@/components/ui/cn";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { createContext, useContext, useRef, useState } from "react";
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Ellipsis,
@@ -12,7 +13,6 @@ import {
   Plus,
   RotateCcw,
 } from "lucide-react";
-import { Select, type SelectProps } from "@/components/ui/select";
 import { PortalContainerProvider } from "@/components/ui/portal-container";
 import { AppViewExit, enterAppView, useAppView } from "./app-view";
 
@@ -345,19 +345,19 @@ function Toolbar({
     <div data-toolbar className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak px-16 py-8 md:rounded-lg md:border md:p-12">
       <div className="flex min-w-0 flex-1 items-center gap-8 md:flex-initial md:flex-wrap">
         {versions && (
-          <ToolSelect
+          <SelectBox
             label="버전"
             value={version}
-            onValueChange={onVersion}
+            onChange={onVersion}
             options={[...versions].reverse().map((name) => ({ value: name, label: name }))}
           />
         )}
         {states && states.length > 1 && (
-          <ToolSelect
+          <SelectBox
             label="상태 장면"
             className="md:hidden"
             value={state}
-            onValueChange={onState}
+            onChange={onState}
             options={states.map((name) => ({ value: name, label: STATE_LABELS[name] ?? name }))}
           />
         )}
@@ -380,17 +380,17 @@ function Toolbar({
           options={(Object.keys(CHROMES) as Chrome[]).map((k) => ({ value: k, label: CHROMES[k].label }))}
         />
         {meta && <span className="hidden px-4 md:inline text-label-sm text-neutral-subtle">{meta}</span>}
-        <Button size="sm" variant="secondary" onClick={enterAppView} className="ml-auto md:hidden">
+        <Button size="xs" variant="secondary" onClick={enterAppView} className="ml-auto md:hidden">
           전체보기
         </Button>
       </div>
       {meta && <p className="w-full truncate text-label-sm text-neutral-subtle md:hidden">{meta}</p>}
 
       <div className="hidden items-center gap-8 md:flex">
-        <ToolSelect
+        <SelectBox
           label="기기 크기"
           value={device}
-          onValueChange={(name) => {
+          onChange={(name) => {
             const found = DEVICES.find((d) => d.name === name);
             if (found) onSize(found.size);
           }}
@@ -418,16 +418,43 @@ function Toolbar({
   );
 }
 
-// 고르기 칸은 디자인 시스템의 Select plain(작은 드롭다운)을 그대로 쓴다
-function ToolSelect({
+// 고르기 칸(임시): 위 막대에서만 쓰는 테두리 있는 드롭다운. 디자인 시스템 Select에 이 모양이 없어 사이트에서만 쓴다
+// 보이는 칸(높이 32 · 글자 14) 위에 투명한 select를 덮는다. select 글자를 16으로 두어 iPhone Safari가 눌렀을 때 화면을 확대하지 않고, 누르는 영역은 위아래로 44까지 넓힌다
+function SelectBox({
   label,
+  value,
+  onChange,
+  options,
   className,
-  ...props
-}: { label: string; className?: string } & Pick<SelectProps, "value" | "onValueChange" | "options">) {
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string }[];
+  className?: string;
+}) {
   return (
-    <div role="group" aria-label={label} className={cn("shrink-0", className)}>
-      <Select variant="plain" {...props} />
-    </div>
+    <label
+      className={cn(
+        "relative flex h-32 min-w-0 items-center rounded-sm border border-neutral-weak bg-layer-default pr-32 pl-12 text-label-md text-neutral hover:bg-layer-default-pressed has-focus-visible:outline-2",
+        className,
+      )}
+    >
+      <span className="sr-only">{label}</span>
+      <span aria-hidden className="truncate">{options.find((o) => o.value === value)?.label ?? value}</span>
+      <ChevronDown size={16} aria-hidden className="pointer-events-none absolute right-10 text-neutral-muted" />
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="absolute inset-x-0 -inset-y-6 w-full cursor-pointer appearance-none text-body-lg opacity-0"
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
