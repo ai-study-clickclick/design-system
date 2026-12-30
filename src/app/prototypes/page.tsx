@@ -104,7 +104,7 @@ function Cell({ children }: { children?: React.ReactNode }) {
   return <span className="hidden text-body-sm text-neutral-muted lg:block">{children || "—"}</span>;
 }
 
-// 미리보기 그림: 실제 화면을 기준 폭 375로 띄워 줄여 보인다. 그림 파일을 따로 만들지 않아 화면을 고치면 함께 바뀐다
+// 미리보기 그림: 실제 화면을 기준 폭 393으로 띄워 줄여 보인다. 그림 파일을 따로 만들지 않아 화면을 고치면 함께 바뀐다
 // 휴대폰에서는 화면을 여러 개 띄우면 느려져서 숨긴다(숨긴 iframe은 불러오지 않는다)
 function Thumbnail({ name, small }: { name: string; small?: boolean }) {
   return (
@@ -118,8 +118,8 @@ function Thumbnail({ name, small }: { name: string; small?: boolean }) {
         loading="lazy"
         tabIndex={-1}
         inert
-        className="pointer-events-none absolute top-0 left-0 h-[500px] w-[375px] origin-top-left border-0"
-        style={{ transform: `scale(${small ? 54 / 375 : 90 / 375})` }}
+        className="pointer-events-none absolute top-0 left-0 h-[524px] w-[393px] origin-top-left border-0"
+        style={{ transform: `scale(${small ? 54 / 393 : 90 / 393})` }}
       />
     </div>
   );
