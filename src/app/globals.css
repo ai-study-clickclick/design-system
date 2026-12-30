@@ -100,13 +100,14 @@ html:root {
   --corner-comp: 1;
   --radius-xs: calc(var(--radius-base) * 0.375 * var(--corner-comp));
   --radius-sm: calc(var(--radius-base) * 0.5 * var(--corner-comp));
+  --radius-control: calc(var(--radius-base) * 0.625 * var(--corner-comp));
   --radius-md: calc(var(--radius-base) * 0.75 * var(--corner-comp));
   --radius-lg: calc(var(--radius-base) * var(--corner-comp));
   --radius-xl: calc(var(--radius-base) * 1.25 * var(--corner-comp));
   --radius-2xl: calc(var(--radius-base) * 1.5 * var(--corner-comp));
-  /* Button md · SegmentedControl md 10(임시, radius.base의 0.625배) · SegmentedControl sm 8(radius.sm) */
-  --button-md-rounded: calc(var(--radius-base) * 0.625 * var(--corner-comp));
-  --segmented-control-rounded: calc(var(--radius-base) * 0.625 * var(--corner-comp));
+  /* Button md · SegmentedControl md 10(radius.control) · SegmentedControl sm 8(radius.sm) */
+  --button-md-rounded: var(--radius-control);
+  --segmented-control-rounded: var(--radius-control);
   --segmented-control-sm-rounded: var(--radius-sm);
   /* Counter는 SegmentedControl md와 같은 라운드를 따른다 */
   --counter-rounded: var(--segmented-control-rounded);

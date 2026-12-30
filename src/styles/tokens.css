@@ -282,7 +282,7 @@
   --button-primary-xl-pressed-text-color: var(--fg-on-brand-solid);
   --button-primary-xl-disabled-background-color: var(--bg-disabled);
   --button-primary-xl-disabled-text-color: var(--fg-disabled);
-  --button-secondary-xl-background-color: var(--bg-neutral-weak);
+  --button-secondary-xl-background-color: var(--bg-button-weak);
   --button-secondary-xl-text-color: var(--fg-neutral);
   --button-secondary-xl-typography-font-size: var(--typography-label-lg-font-size);
   --button-secondary-xl-typography-font-weight: var(--typography-label-lg-font-weight);
@@ -290,7 +290,7 @@
   --button-secondary-xl-rounded: var(--radius-lg);
   --button-secondary-xl-height: 56px;
   --button-secondary-xl-padding: var(--space-24);
-  --button-secondary-xl-pressed-background-color: var(--bg-neutral-weak-pressed);
+  --button-secondary-xl-pressed-background-color: var(--bg-button-weak-pressed);
   --button-secondary-xl-pressed-text-color: var(--fg-neutral);
   --button-secondary-xl-disabled-background-color: var(--bg-disabled);
   --button-secondary-xl-disabled-text-color: var(--fg-disabled);
@@ -311,7 +311,7 @@
   --button-primary-md-typography-font-size: var(--typography-label-md-font-size);
   --button-primary-md-typography-font-weight: var(--typography-label-md-font-weight);
   --button-primary-md-typography-line-height: var(--typography-label-md-line-height);
-  --button-primary-md-rounded: var(--radius-sm);
+  --button-primary-md-rounded: var(--radius-control);
   --button-primary-md-height: 40px;
   --button-primary-md-padding: var(--space-16);
   --button-primary-md-pressed-background-color: var(--bg-brand-solid-pressed);
@@ -320,7 +320,7 @@
   --button-primary-md-disabled-text-color: var(--fg-disabled);
   --button-outline-xl-background-color: var(--bg-transparent);
   --button-outline-xl-text-color: var(--fg-neutral);
-  --button-outline-xl-border-color: var(--stroke-neutral-muted);
+  --button-outline-xl-border-color: var(--stroke-neutral-weak);
   --button-outline-xl-border-width: 1px;
   --button-outline-xl-typography-font-size: var(--typography-label-lg-font-size);
   --button-outline-xl-typography-font-weight: var(--typography-label-lg-font-weight);
@@ -334,12 +334,12 @@
   --button-outline-xl-disabled-text-color: var(--fg-disabled);
   --button-outline-md-background-color: var(--bg-transparent);
   --button-outline-md-text-color: var(--fg-neutral);
-  --button-outline-md-border-color: var(--stroke-neutral-muted);
+  --button-outline-md-border-color: var(--stroke-neutral-weak);
   --button-outline-md-border-width: 1px;
   --button-outline-md-typography-font-size: var(--typography-label-md-font-size);
   --button-outline-md-typography-font-weight: var(--typography-label-md-font-weight);
   --button-outline-md-typography-line-height: var(--typography-label-md-line-height);
-  --button-outline-md-rounded: var(--radius-sm);
+  --button-outline-md-rounded: var(--radius-control);
   --button-outline-md-height: 40px;
   --button-outline-md-padding: var(--space-16);
   --button-outline-md-pressed-background-color: var(--bg-transparent-pressed);
@@ -366,7 +366,7 @@
   --card-rounded: var(--radius-lg);
   --card-padding: var(--space-16);
   --card-image-rounded: var(--radius-sm);
-  --badge-brand-background-color: var(--bg-brand-weak);
+  --badge-brand-background-color: var(--bg-brand-tint);
   --badge-brand-text-color: var(--fg-brand-contrast);
   --badge-brand-typography-font-size: var(--typography-label-sm-font-size);
   --badge-brand-typography-font-weight: var(--typography-label-sm-font-weight);
@@ -384,7 +384,8 @@
   --toast-rounded: var(--radius-md);
   --toast-min-height: 44px;
   --toast-max-width: 464px;
-  --toast-padding: var(--space-10);
+  --toast-padding-left: var(--space-16);
+  --toast-padding-right: var(--space-10);
   --toast-padding-y: var(--space-14);
   --banner-informative-background-color: var(--bg-informative-weak);
   --banner-informative-text-color: var(--fg-informative-contrast);
@@ -448,7 +449,7 @@
   --top-bar-typography-font-weight: var(--typography-title-sm-font-weight);
   --top-bar-typography-line-height: var(--typography-title-sm-line-height);
   --top-bar-height: 44px;
-  --top-bar-padding: var(--space-16);
+  --top-bar-padding: var(--space-6);
   --top-bar-icon-size: 24px;
   --top-bar-icon-optical-size: 26px;
   --avatar-rounded: var(--radius-full);
@@ -642,6 +643,7 @@
   --radius-*: initial;
   --radius-xs: 6px;
   --radius-sm: 8px;
+  --radius-control: 10px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 20px;

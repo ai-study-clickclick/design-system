@@ -152,8 +152,8 @@ export function SelectDemo() {
 
 // 예시 값은 모두 지어낸 값이다
 const accounts = [
-  { value: "a", icon: <Avatar size="sm" fallback="딸" />, label: "딸깍은행 1002-381-554821", description: "입출금통장" },
-  { value: "b", icon: <Avatar size="sm" fallback="모" />, label: "모아은행 352-0187-6630-13", description: "월급통장" },
+  { value: "a", icon: <Avatar size="sm" name="딸깍은행" />, label: "딸깍은행 1002-381-554821", description: "입출금통장" },
+  { value: "b", icon: <Avatar size="sm" name="모아은행" />, label: "모아은행 352-0187-6630-13", description: "월급통장" },
 ];
 
 export function CheckboxDemo() {

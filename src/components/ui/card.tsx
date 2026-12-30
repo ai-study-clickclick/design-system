@@ -9,8 +9,9 @@ export function Card({ variant = "default", className, ...props }: CardProps) {
   return (
     <div
       data-slot="card"
+      data-variant={variant}
       className={cn(
-        "flex flex-col p-16 text-neutral",
+        "group/card flex flex-col p-16 text-neutral",
         variant === "weak" ? "gap-8 rounded-md bg-neutral-weak" : "gap-16 rounded-lg border border-neutral-weak bg-layer-default",
         className,
       )}
@@ -30,8 +31,9 @@ export function CardHeading({ className, ...props }: React.ComponentProps<"div">
   return <div data-slot="card-heading" className={cn("flex min-w-0 flex-1 flex-col gap-4", className)} {...props} />;
 }
 
+/** 제목 18(title-sm). 회색 카드(weak) 안에서는 16(label-base) */
 export function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return <h3 data-slot="card-title" className={cn("text-title-sm", className)} {...props} />;
+  return <h3 data-slot="card-title" className={cn("text-title-sm group-data-[variant=weak]/card:text-label-base", className)} {...props} />;
 }
 
 export function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
