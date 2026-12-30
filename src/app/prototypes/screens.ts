@@ -152,6 +152,10 @@ export function getTestLinks(): TestLink[] {
     .sort((a, b) => a.scenario - b.scenario || (a.record + a.name < b.record + b.name ? 1 : -1));
 }
 
+/** 기록에 적힌 화면 이름의 주소. 사이트에도 기록에도 주소가 없으면 undefined */
+export const getScreenLink = (name: string) =>
+  fs.existsSync(path.join(DIR, name)) ? `/prototypes/${name}` : readResults().get(name)?.link;
+
 /** 평가 기록 파일. 최근 것이 위 */
 export function getRecords() {
   if (!fs.existsSync(EVALS)) return [];

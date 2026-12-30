@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { Card } from "@/components/ui/card";
+import { getScreenLink } from "../screens";
 
 // 평가 기록(evals/*.md)을 보이는 데 필요한 만큼만 그린다: 제목 · 문단 · 목록(한 단계 들여쓰기) · 표 · 코드 블록 · 굵게 · 코드 · 링크
 // 표(임시): 표가 디자인 시스템에 없어 사이트에서만 Card 안에 그린다
@@ -15,11 +16,10 @@ function inline(text: string): React.ReactNode {
     if (part.startsWith("`")) {
       const code = part.slice(1, -1);
       const box = "rounded-xs bg-neutral-weak px-4 text-neutral";
-      return /^\/prototypes\/\d{6}-[a-z0-9-]+$/.test(code) ? (
-        <Link key={i} href={code} className={`${box} underline underline-offset-2`}>{code}</Link>
-      ) : (
-        <code key={i} className={`${box} break-words`}>{code}</code>
-      );
+      // 화면 이름은 링크로 보인다. 다른 브랜치에 있는 화면은 그 미리보기 주소를 새 탭으로 연다
+      const link = /^\/prototypes\/\d{6}-[a-z0-9-]+$/.test(code) ? getScreenLink(code.slice("/prototypes/".length)) : undefined;
+      if (link) return <Link key={i} href={link} target={link.startsWith("/") ? undefined : "_blank"} className={`${box} underline underline-offset-2`}>{code}</Link>;
+      return <code key={i} className={`${box} break-words`}>{code}</code>;
     }
     const named = part.match(/^\[([^\]]+)\]\((.+)\)$/);
     return (
