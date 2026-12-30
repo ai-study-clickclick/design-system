@@ -1,39 +1,31 @@
 import Link from "next/link";
-import { CornerDownRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { TextButton } from "@/components/ui/text-button";
-import DocPage, { Section } from "../doc-page";
+import BranchLine from "../branch-line";
+import DocPage from "../doc-page";
 import { getScreenTrees, type ScreenInfo, type ScreenTree } from "./screens";
 
 export const metadata = { title: "Prototypes · 딸깍 디자인 시스템" };
 
 export default function PrototypesPage() {
-  const { tests, screens } = getScreenTrees();
+  const trees = getScreenTrees();
 
   return (
     <DocPage
       href="/prototypes"
       category="Prototypes"
       title="All screens"
-      description="최근에 만든 화면이 위에 있다. 연관 화면(비교 · 지난 화면)은 원래 화면 아래에 붙는다."
+      description="최근에 만든 화면이 위에 있다. 연관 화면(비교 · 지난 화면)은 원래 화면 아래에 붙는다. 팀원의 테스트 화면은 Test links에 링크로 모은다."
       toc={[]}
       wide
     >
-      {tests.length + screens.length === 0 && (
+      {trees.length > 0 ? (
+        <ScreenTable trees={trees} />
+      ) : (
         <p className="rounded-md bg-neutral-muted p-20 text-body-md text-neutral-muted">
           아직 만든 화면이 없다. 화면을 만들면 여기와 왼쪽 메뉴에 나온다.
         </p>
-      )}
-      {tests.length > 0 && (
-        <Section id="tests" title="Tests" description="화면 만들기 스킬을 시험하며 만든 화면이다.">
-          <ScreenTable trees={tests} />
-        </Section>
-      )}
-      {screens.length > 0 && (
-        <Section id="screens" title="Screens">
-          <ScreenTable trees={screens} />
-        </Section>
       )}
     </DocPage>
   );
@@ -76,7 +68,7 @@ function Row({ screen, branch }: { screen: ScreenInfo; branch?: boolean }) {
   return (
     <div className={`relative px-16 py-8 hover:bg-transparent-pressed ${COLUMNS}`}>
       <div className="flex min-w-0 items-center gap-12">
-        {branch && <CornerDownRight size={18} aria-hidden className="ml-8 shrink-0 text-neutral-subtle" />}
+        {branch && <BranchLine className="mt-2 -mr-6 self-start md:-mt-6 md:self-center" />}
         <Thumbnail name={name} small={branch} />
         <div className="min-w-0 flex-1 pr-32 lg:pr-0">
           {/* 줄 전체가 링크다. 기록 링크만 그 위에 따로 둔다 */}

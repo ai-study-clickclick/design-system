@@ -18,7 +18,7 @@ export default async function RecordPage({ params }: Props) {
   if (!record) notFound();
 
   return (
-    <DocPage href={`/prototypes/records/${id}`} category="Test records" title={record.title} description={[record.owner, `evals/${id}.md`].filter(Boolean).join(" · ")} toc={[]} wide>
+    <DocPage href={`/prototypes/records/${id}`} category="Test links" title={record.title} description={[record.owner, `evals/${id}.md`].filter(Boolean).join(" · ")} toc={[]} wide>
       <Markdown source={record.source.replace(/^# .+\n/, "")} />
     </DocPage>
   );

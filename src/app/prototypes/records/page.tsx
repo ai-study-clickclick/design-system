@@ -1,74 +1,81 @@
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { ListItem } from "@/components/ui/list-item";
 import { TextButton } from "@/components/ui/text-button";
-import DocPage, { Section } from "../../doc-page";
-import { getRecords, getScreenTrees } from "../screens";
+import DocPage from "../../doc-page";
+import { getTestLinks, type TestLink } from "../screens";
 
-export const metadata = { title: "Test records · 딸깍 디자인 시스템" };
+export const metadata = { title: "Test links · 딸깍 디자인 시스템" };
 
-// 표(임시): 표가 디자인 시스템에 없어 사이트에서만 Card 안에 그린다
-export default function RecordsPage() {
-  const records = getRecords();
-  const rows = getScreenTrees()
-    .tests.flatMap((t) => [t.screen, ...t.related])
-    .flatMap((s) => (s.result ? [{ ...s, result: s.result }] : []))
-    .sort((a, b) => a.result.scenario - b.result.scenario || (a.name < b.name ? 1 : -1));
+// 테스트 화면은 이 사이트에 옮겨 오지 않고 링크만 모은다. 평가 기록(evals/)이 합쳐지면 여기에 자동으로 나온다
+export default function TestLinksPage() {
+  const links = getTestLinks();
 
   return (
     <DocPage
       href="/prototypes/records"
       category="Prototypes"
-      title="Test records"
-      description="팀원이 돌린 화면 테스트를 한곳에 모았다. 시나리오 번호 순서다."
+      title="Test links"
+      description="화면 만들기 스킬을 시험하며 만든 화면의 링크다. 같은 시나리오끼리 모여 있고, 평가 기록(evals/)을 올리면 자동으로 더해진다."
       toc={[]}
       wide
     >
-      <Section id="summary" title="한눈에 보기">
-        <Card className="block overflow-x-auto p-0">
-          <table className="w-full min-w-[880px] text-left text-body-sm">
-            <thead className="bg-neutral-muted text-label-sm text-neutral-muted">
-              <tr>
-                {["번호", "화면", "만든 사람", "첫 시안에서 걸린 것", "피드백", "걸린 시간", "승인 버전"].map((h) => (
-                  <th key={h} className="px-12 py-10 whitespace-nowrap">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-weak">
-              {rows.map(({ name, title, owner, result }) => (
-                <tr key={name} className="align-top">
-                  <td className="px-12 py-12 text-neutral">{result.scenario}</td>
-                  <td className="px-12 py-12">
-                    <TextButton asChild className="whitespace-nowrap text-neutral"><Link href={`/prototypes/${name}`}>{name}</Link></TextButton>
-                    <span className="mt-4 block text-neutral-muted">{title}</span>
-                  </td>
-                  <td className="px-12 py-12 whitespace-nowrap text-neutral">{owner ?? "—"}</td>
-                  <td className="min-w-[240px] px-12 py-12 text-neutral-muted">
-                    <span className="line-clamp-3">{result.issue ?? "—"}</span>
-                    <TextButton asChild size="sm" className="mt-4"><Link href={`/prototypes/records/${result.record}`}>기록 보기</Link></TextButton>
-                  </td>
-                  <td className="px-12 py-12 whitespace-nowrap text-neutral">{result.feedback ? `${result.feedback}번` : "—"}</td>
-                  <td className="px-12 py-12 whitespace-nowrap text-neutral">{result.minutes ? `${result.minutes}분` : "—"}</td>
-                  <td className="px-12 py-12 whitespace-nowrap text-neutral">{result.approved ?? "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Card>
-      </Section>
-      <Section id="files" title="기록 전체 보기">
-        <Card className="gap-0 overflow-hidden p-0">
+      <Card className="gap-0 overflow-hidden p-0">
+        <div className={`hidden border-b border-neutral-weak bg-neutral-muted px-16 py-10 text-label-sm text-neutral-muted ${COLUMNS}`}>
+          <span>시나리오</span>
+          <span>화면</span>
+          <span>만든 사람</span>
+          <span>피드백 · 시간</span>
+          <span>승인 버전</span>
+          <span>기록</span>
+        </div>
         <ul className="divide-y divide-neutral-weak">
-          {records.map(({ id, title, owner }) => (
-            <li key={id}>
-              <Link href={`/prototypes/records/${id}`} className="block">
-                <ListItem title={id} description={[owner, title].filter(Boolean).join(" · ")} withArrow />
-              </Link>
-            </li>
+          {links.map((link) => (
+            <Row key={link.name} {...link} />
           ))}
         </ul>
-        </Card>
-      </Section>
+      </Card>
     </DocPage>
   );
+}
+
+// 표(임시): 표가 디자인 시스템에 없어 사이트에서만 Card 안에 그린다. 휴대폰은 같은 정보를 화면 이름 위아래에 보인다
+const COLUMNS = "lg:grid lg:grid-cols-[168px_minmax(0,1fr)_56px_112px_64px_32px] lg:items-center lg:gap-16";
+
+function Row({ scenario, round, kind, name, link, owner, feedback, minutes, approved, record }: TestLink) {
+  const effort = [feedback && `${feedback}번`, minutes && `${minutes}분`].filter(Boolean).join(" · ");
+  // 다른 브랜치의 화면은 새 탭으로 연다. 줄 전체가 링크다
+  const props = { className: "block break-words text-label-base text-neutral after:absolute after:inset-0" };
+
+  return (
+    <li className={`relative px-16 py-12 hover:bg-transparent-pressed ${COLUMNS}`}>
+      <span className="flex items-center gap-6 whitespace-nowrap text-body-sm text-neutral-muted">
+        <Badge>{`시나리오 ${scenario}`}</Badge>
+        {kind}
+      </span>
+      <div className="mt-6 min-w-0 pr-40 lg:mt-0 lg:pr-0">
+        {!link ? (
+          <span className="block break-words text-label-base text-neutral">{name}</span>
+        ) : link.startsWith("/") ? (
+          <Link href={link} {...props}>{name}</Link>
+        ) : (
+          <a href={link} target="_blank" rel="noreferrer" {...props}>{name}</a>
+        )}
+        {round && <p className="mt-4 hidden text-body-sm text-neutral-muted lg:block">{round}</p>}
+        <p className="mt-4 text-body-sm text-neutral-muted lg:hidden">{[owner, round, effort, approved].filter(Boolean).join(" · ")}</p>
+      </div>
+      <Cell>{owner}</Cell>
+      <Cell>{effort}</Cell>
+      <Cell>{approved}</Cell>
+      <TextButton asChild size="sm" className="absolute top-12 right-16 z-10 mx-0 -mr-12 lg:relative lg:inset-auto lg:-mx-12">
+        <Link href={`/prototypes/records/${record}`} aria-label={`${name} 테스트 기록`}>
+          기록
+        </Link>
+      </TextButton>
+    </li>
+  );
+}
+
+function Cell({ children }: { children?: React.ReactNode }) {
+  return <span className="hidden text-body-sm text-neutral-muted lg:block">{children || "—"}</span>;
 }

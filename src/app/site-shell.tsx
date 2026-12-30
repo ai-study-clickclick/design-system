@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, CornerDownRight, Menu, X } from "lucide-react";
+import { Check, ChevronDown, Menu, X } from "lucide-react";
+import BranchLine from "./branch-line";
 import { IconButton } from "@/components/ui/icon-button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { libraryGroups, sectionOf, sections, type NavGroup } from "./site-nav";
@@ -114,12 +115,12 @@ function Lnb({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
               const active = pathname === item.href || (item.href === "/prototypes/records" && pathname.startsWith("/prototypes/records/"));
               return (
                 <li key={item.href} className={item.branch ? "flex items-center" : undefined}>
-                  {item.branch && <CornerDownRight size={14} aria-hidden className="ml-8 shrink-0 text-neutral-subtle" />}
+                  {item.branch && <BranchLine className="-mt-6" />}
                   {item.ready ? (
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex h-touch-min min-w-0 flex-1 items-center rounded-sm px-8 md:h-40 text-body-md ${
+                      className={`flex h-touch-min min-w-0 flex-1 items-center rounded-sm pr-8 md:h-40 text-body-md ${item.branch ? "pl-4" : "pl-8"} ${
                         active ? "bg-transparent-selected text-neutral" : "text-neutral-muted hover:bg-transparent-pressed"
                       }`}
                     >

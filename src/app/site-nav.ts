@@ -43,16 +43,21 @@ export const libraryGroups: NavGroup[] = [
 
 type NavTree = { screen: { name: string }; related: { name: string }[] };
 
-// 원래 화면 아래에 연관 화면을 가지(ㄴ)로 붙인다. 테스트 화면과 기록은 Tests에 모은다
+// 원래 화면 아래에 연관 화면을 가지(ㄴ)로 붙인다. 테스트 화면은 메뉴에 늘어놓지 않고 Test links 한 페이지에 링크로 모은다
 const screenItems = (trees: NavTree[]): NavItem[] =>
   trees.flatMap(({ screen, related }) =>
     [screen, ...related].map(({ name }, i) => ({ href: `/prototypes/${name}`, title: name, ready: true, branch: i > 0 })),
   );
 
-export function prototypeGroups({ tests, screens }: { tests: NavTree[]; screens: NavTree[] }): NavGroup[] {
+export function prototypeGroups(screens: NavTree[]): NavGroup[] {
   return [
-    { title: "Prototypes", items: [{ href: "/prototypes", title: "All screens", ready: true }] },
-    { title: "Tests", items: [{ href: "/prototypes/records", title: "Test records", ready: true }, ...screenItems(tests)] },
+    {
+      title: "Prototypes",
+      items: [
+        { href: "/prototypes", title: "All screens", ready: true },
+        { href: "/prototypes/records", title: "Test links", ready: true },
+      ],
+    },
     { title: "Screens", items: screenItems(screens) },
   ].filter((g) => g.items.length > 0);
 }
