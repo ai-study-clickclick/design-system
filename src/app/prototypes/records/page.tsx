@@ -18,7 +18,7 @@ export default function TestLinksPage() {
       toc={[]}
       wide
     >
-      <div className={`hidden h-40 rounded-md bg-neutral-weak px-8 text-label-sm text-neutral-muted ${COLUMNS}`}>
+      <div className={`hidden h-40 rounded-sm bg-neutral-weak px-16 text-label-sm text-neutral-muted ${COLUMNS}`}>
         <span>시나리오</span>
         <span>화면</span>
         <span>만든 사람</span>
@@ -47,7 +47,7 @@ function Row({ scenario, round, kind, name, link, owner, feedback, minutes, appr
   const props = { className: "break-words after:absolute after:inset-0" };
 
   return (
-    <li className={`relative flex items-center gap-16 border-b border-neutral-weak px-8 hover:bg-neutral-muted ${COLUMNS}`}>
+    <li className={`relative flex items-center gap-16 border-b border-neutral-weak px-8 hover:bg-neutral-muted lg:px-16 ${COLUMNS}`}>
       <Cell>
         <span className="inline-block w-24 text-neutral">{scenario}</span>
         {kind}
