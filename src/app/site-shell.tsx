@@ -95,7 +95,7 @@ export default function SiteShell({ screens, children }: { screens: string[]; ch
         // 앱 화면의 Top bar · 하단 고정 버튼(z-10 · z-20)보다 위에 뜬다
         <div className="fixed inset-0 top-56 z-30 md:hidden">
           <button type="button" aria-label="메뉴 닫기" className="absolute inset-0 bg-overlay" onClick={() => setOpen(false)} />
-          <aside className="relative h-full w-[280px] overflow-y-auto overscroll-contain border-r border-neutral-weak bg-layer-floating px-16 py-24">
+          <aside className="relative h-full w-[312px] max-w-[calc(100vw-40px)] overflow-y-auto overscroll-contain border-r border-neutral-weak bg-layer-floating px-16 py-24">
             <Lnb groups={groups} pathname={pathname} />
           </aside>
         </div>

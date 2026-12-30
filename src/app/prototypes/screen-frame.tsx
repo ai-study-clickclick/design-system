@@ -161,7 +161,7 @@ export default function ScreenFrame(props: ScreenFrameProps) {
           style={{ "--frame-w": `${size.w}px` } as React.CSSProperties}
         >
           <div
-            className={`flex ${appView ? "min-h-dvh" : "min-h-[calc(100dvh-114px)]"} flex-col bg-layer-default has-[[data-slot=top-bar][data-tone=basement]]:bg-layer-basement md:h-[var(--frame-h)] md:min-h-0 md:overflow-hidden md:rounded-lg md:border md:border-neutral-weak`}
+            className={`flex ${appView ? "min-h-dvh" : "min-h-[calc(100dvh-138px)]"} flex-col bg-layer-default has-[[data-slot=top-bar][data-tone=basement]]:bg-layer-basement md:h-[var(--frame-h)] md:min-h-0 md:overflow-hidden md:rounded-lg md:border md:border-neutral-weak`}
             style={{ "--frame-h": `${size.h}px` } as React.CSSProperties}
           >
             {chrome !== "none" && <StatusBar />}
@@ -388,6 +388,7 @@ function Toolbar({
           앱으로 보기
         </button>
       </div>
+      {meta && <p className="w-full truncate text-label-sm text-neutral-subtle md:hidden">{meta}</p>}
 
       <div className="hidden items-center gap-8 md:flex">
         <SelectBox

@@ -22,18 +22,16 @@ export default function PrototypesPage() {
         </p>
       ) : (
         <ul className="divide-y divide-neutral-weak border-y border-neutral-weak">
-          {screens.map(({ name, title, version }) => (
+          {screens.map(({ name, version }) => (
             <li key={name}>
               <Link
                 href={`/prototypes/${name}`}
                 className="flex min-h-touch-min-tight items-center justify-between gap-12 py-12 text-body-md hover:bg-transparent-pressed md:px-12 md:py-0"
               >
-                {/* 휴대폰: 화면 이름 + 폴더 이름 · 버전 두 줄. PC: 폴더 이름 한 줄 */}
+                {/* 휴대폰: 폴더 이름 + 마지막 버전 두 줄. PC: 폴더 이름 한 줄 */}
                 <span className="min-w-0 md:hidden">
-                  <span className="block truncate text-label-base text-neutral">{title ?? name}</span>
-                  <span className="mt-4 block truncate text-body-sm text-neutral-muted">
-                    {[title && name, version].filter(Boolean).join(" · ")}
-                  </span>
+                  <span className="block truncate text-label-base text-neutral">{name}</span>
+                  {version && <span className="mt-4 block text-body-sm text-neutral-muted">{version}</span>}
                 </span>
                 <span className="hidden md:inline">{name}</span>
                 <ChevronRight size={20} aria-hidden className="shrink-0 text-neutral-subtle md:hidden" />
