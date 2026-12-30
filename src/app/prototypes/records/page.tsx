@@ -47,7 +47,7 @@ function Row({ scenario, round, kind, name, link, owner, feedback, minutes, appr
   const props = { className: "break-words after:absolute after:inset-0" };
 
   return (
-    <li className={`relative flex items-center gap-16 border-b border-neutral-weak px-8 hover:bg-neutral-muted lg:px-16 ${COLUMNS}`}>
+    <li className={`relative flex items-center gap-16 border-b border-neutral-muted px-8 hover:bg-neutral-muted lg:px-16 ${COLUMNS}`}>
       <Cell>
         <span className="inline-block w-24 text-neutral">{scenario}</span>
         {kind}
