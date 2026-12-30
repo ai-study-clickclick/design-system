@@ -115,7 +115,7 @@ function Lnb({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
               const active = pathname === item.href || (item.href === "/prototypes/records" && pathname.startsWith("/prototypes/records/"));
               return (
                 <li key={item.href} className={item.branch ? "flex items-center" : undefined}>
-                  {item.branch && <BranchLine className="-mt-6" />}
+                  {item.branch && <BranchLine className="-mt-6 ml-8" />}
                   {item.ready ? (
                     <Link
                       href={item.href}
