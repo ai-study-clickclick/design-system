@@ -27,7 +27,8 @@ const fail = (msg) => {
   process.exit(1);
 };
 const norm = (s) => s.toLowerCase().replace(/[\s-]/g, "");
-const split = (s) => s.split(",").map((v) => v.trim()).filter(Boolean);
+// 문서에서는 이름을 " · "로 늘어놓으므로 둘 다 받는다
+const split = (s) => s.split(/,| · /).map((v) => v.trim()).filter(Boolean);
 const TAG = /\s*<!-- 읽는 때: (.*?) -->/;
 
 function parseTag(text) {
@@ -235,7 +236,7 @@ if (problems.length) fail(`규칙 문서의 표시를 고쳐야 한다\n${proble
 if (command === "lint") {
   console.log(`표시 확인: 어긋난 곳이 없다 (장 ${sections.length}개)`);
 } else if (command === "show") {
-  const hits = sections.filter((s) => target && s.title.replace(/^[\d-]+\. /, "").includes(target));
+  const hits = sections.filter((s) => target && s.title.includes(target));
   if (!hits.length) fail(`"${target}"이 들어간 장이 없다`);
   console.log(hits.map((s) => `# ${s.file} "${s.title}"\n${s.lines.map((l) => l.replace(TAG, "")).join("\n")}`).join("\n"));
 } else if (command === "types") {
