@@ -15,9 +15,10 @@ import * as v011 from "./v0-11";
 import * as v012 from "./v0-12";
 import * as v013 from "./v0-13";
 import * as v014 from "./v0-14";
+import * as v015 from "./v0-15";
 
 // 브리프: briefs/261223-youth-savings-done.md · 화면 성격: 완료 안내
-// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx · v0-4.tsx · v0-5.tsx · v0-6.tsx · v0-7.tsx · v0-8.tsx · v0-9.tsx · v0-10.tsx · v0-11.tsx · v0-12.tsx · v0-13.tsx · v0-14.tsx). 위 막대의 "버전"으로 바꿔 비교한다. 버전별 피드백은 evals/261223-1nah.md
+// 버전마다 파일 하나(v0-1.tsx · v0-2.tsx · v0-3.tsx · v0-4.tsx · v0-5.tsx · v0-6.tsx · v0-7.tsx · v0-8.tsx · v0-9.tsx · v0-10.tsx · v0-11.tsx · v0-12.tsx · v0-13.tsx · v0-14.tsx · v0-15.tsx). 위 막대의 "버전"으로 바꿔 비교한다. 버전별 피드백은 evals/261223-1nah.md
 const BY = { author: "Claude · 요청 1nah" };
 
 export default function YouthSavingsDoneScreen() {
@@ -40,6 +41,7 @@ export default function YouthSavingsDoneScreen() {
         { name: "v0.12", render: v012.render, ...BY, createdAt: "26.12.29 21:04" },
         { name: "v0.13", render: v013.render, ...BY, createdAt: "26.12.30 13:06" },
         { name: "v0.14", render: v014.render, ...BY, createdAt: "26.12.30 13:26" },
+        { name: "v0.15", render: v015.render, ...BY, createdAt: "26.12.30 15:13" },
       ]}
     />
   );
