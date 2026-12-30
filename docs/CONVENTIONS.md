@@ -43,10 +43,12 @@ repo/
 │  ├─ styles/temp-theme.css  # 메인 컬러 · 다크모드 임시 미리보기(사이트 위 메뉴에서 고름). 정식으로 정하면 DESIGN.md로 옮기고 지운다
 │  └─ app/
 │     ├─ layout.tsx · globals.css · page.tsx  # 사이트 공통 틀 · 공통 스타일(웹에서만 쓰는 계산 값 · corner smoothing 보정 · 라운드 미리보기 · 움직임 포함, 토큰 아님) · 첫 화면 (시스템 관리자)
-│     ├─ site-shell.tsx · site-nav.ts · doc-page.tsx · toc-nav.tsx  # 사이트 틀(위 메뉴 · 왼쪽 메뉴 · 문서 · 목차) (시스템 관리자)
+│     ├─ site-shell.tsx · site-nav.ts · branch-line.tsx · doc-page.tsx · toc-nav.tsx  # 사이트 틀(위 메뉴 · 왼쪽 메뉴 · 연관 화면 꺾은선 · 문서 · 목차) (시스템 관리자)
 │     ├─ docs/           # 라이브러리: 기본 테마 토큰·아이콘·컴포넌트 갤러리 (시스템 관리자)
 │     └─ prototypes/     # 화면별 프로토타입. 폴더 하나 = 화면 하나 = 링크 하나 (화면 작업자)
-│        ├─ page.tsx · screens.ts  # 프로토타입 목록 · 화면 폴더 찾기 (시스템 관리자)
+│        ├─ page.tsx · screens.ts · screen-preview.tsx · layout.tsx  # 프로토타입 목록 · 화면과 평가 기록 읽기 · 목록의 화면 미리보기 · 휴대폰 설정 (시스템 관리자)
+│        ├─ records/  # Test links: 평가 기록(`evals/`)에서 화면 테스트 링크와 기록을 모아 자동으로 보여 준다 (시스템 관리자)
+│        ├─ app-view.tsx  # 전체보기: 휴대폰에서 앱 화면만 꽉 차게 보기. ScreenFrame이 쓴다 (시스템 관리자)
 │        ├─ screen-frame.tsx  # 앱 화면 틀(`ScreenFrame`): 상태 장면 · 버전 · 기기 화면(상태 바 · Chrome) · 기기 크기 고르기. 화면 작업자는 고치지 않는다 (시스템 관리자)
 │        ├─ bottom-fixed.tsx  # 하단 고정 영역(`BottomFixed` · `BottomFixedSpacer`). 화면 작업자는 고치지 않는다 (시스템 관리자)
 │        ├─ image-slot.tsx  # 이미지 자리(`ImageSlot`, 임시): 지도 · 동영상 · 사진 대신. 화면 작업자는 고치지 않는다 (시스템 관리자)
@@ -91,7 +93,7 @@ repo/
 | 피그마 Variables 묶음 | `primitive`(기본 색표) · `theme`(테마가 바꾸는 값) · `semantic`(쓰임새 색) · `space` · `typography` 5개. `primitive`는 고르는 목록에서 숨긴다. | `semantic`의 `bg/brand-solid` |
 | 피그마 글자 값 | `typography/<글자 스타일>/<속성>`. 속성은 `tokens.css`와 같은 kebab-case `font-size` · `font-weight` · `line-height`다. 글꼴은 `font-family/base`다. | `typography/title-lg/font-size` |
 | 피그마 글자 스타일 | 위 글자 스타일 이름과 같다 | `title-lg` |
-| 코드에서 쓰기 | CSS 변수는 `.`을 `-`로 바꾼다. Tailwind 클래스는 쓰임새 이름 앞 그룹을 빼고 클래스 앞말로 쓴다(`bg.*` → `bg-*`, `fg.*` → `text-*`, `stroke.*` → `border-*`, `space.*` → `p-*`·`gap-*` 등, `radius.*` → `rounded-*`, 글자 스타일 → `text-*`). Tailwind 기본 색 · 간격 · 글자 크기는 쓸 수 없다(간격 0만 예외로 `p-0` · `top-0`을 쓴다). 토큰에 없는 숫자(`p-3` 등)는 오류 없이 스타일만 빠진다. 앱 화면(프로토타입) · 컴포넌트에는 대괄호 값(`p-[13px]` · `bg-[#ff0000]` 등)도 쓰지 않는다. 사이트 틀(라이브러리 사이트 · 프로토타입 화면 틀 `screen-frame.tsx`)은 PC 가이드가 없어 예외로 둔다. | `var(--bg-brand-solid)` · `bg-brand-solid` · `text-neutral` · `p-16` · `text-title-lg` |
+| 코드에서 쓰기 | CSS 변수는 `.`을 `-`로 바꾼다. Tailwind 클래스는 쓰임새 이름 앞 그룹을 빼고 클래스 앞말로 쓴다(`bg.*` → `bg-*`, `fg.*` → `text-*`, `stroke.*` → `border-*`, `space.*` → `p-*`·`gap-*` 등, `radius.*` → `rounded-*`, 글자 스타일 → `text-*`). Tailwind 기본 색 · 간격 · 글자 크기는 쓸 수 없다(간격 0만 예외로 `p-0` · `top-0`을 쓴다). 토큰에 없는 숫자(`p-3` 등)는 오류 없이 스타일만 빠진다. 앱 화면(프로토타입) · 컴포넌트에는 대괄호 값(`p-[13px]` · `bg-[#ff0000]` 등)도 쓰지 않는다. 사이트 틀(라이브러리 사이트 · 프로토타입 화면 틀 `screen-frame.tsx`)은 PC 가이드가 없어 예외로 둔다. 값만 예외이고, 부품은 사이트에서도 `src/components/ui/`의 것을 쓴다. | `var(--bg-brand-solid)` · `bg-brand-solid` · `text-neutral` · `p-16` · `text-title-lg` |
 | 테마 프리셋 | `theme.<name>`. 대표 컬러 1개(`brand.primary`)와 라운드 기준값(`radius.base`)만 정한다. 기본 토큰은 바꾸지 않는다. | `theme.ocean` |
 | 브랜드 색 단계 | `brand.primary`에서 `palette.brand-100` ~ `palette.brand-900` 단계를 자동 생성한다(OKLCH 명도 단계). 쓰임새 이름(`bg.brand-solid` 등)은 이 단계를 가리키므로 대표 컬러만 바꿔도 함께 바뀐다. 예외: 기본 테마(`theme.default`)는 다시 계산하지 않고 `palette.orange-100` ~ `palette.orange-900`을 그대로 가리킨다. | `{palette.brand-600}` |
 | 라운드 단계 | `radius.base`에서 나머지 단계를 비율로 계산한다. 단계 이름 · 비율은 `DESIGN.md` `rounded`를 따른다. | `radius.md` |

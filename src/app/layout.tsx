@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SiteShell from "./site-shell";
-import { getScreens } from "./prototypes/screens";
+import { prototypeGroups } from "./site-nav";
+import { getScreenTrees } from "./prototypes/screens";
 import { Toaster } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <SiteShell screens={getScreens()}>{children}</SiteShell>
+        <SiteShell prototypes={prototypeGroups(getScreenTrees())}>{children}</SiteShell>
         <Toaster />
       </body>
     </html>

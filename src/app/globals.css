@@ -18,6 +18,16 @@ body {
   overflow-wrap: break-word;
 }
 
+/* 영역 안에서 스크롤할 때 PC 스크롤바를 숨긴다(왼쪽 메뉴 · 기기 화면 · 시트 · 표 등). 스크롤은 그대로 된다. 페이지 전체 스크롤바는 남긴다 */
+@media (hover: hover) and (pointer: fine) {
+  body * {
+    scrollbar-width: none;
+  }
+  body *::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* 키보드로 고른 요소 표시. stroke.focus-ring 2px 선 + 2px 띄움(DESIGN.md "상태와 피드백") */
 /* 누르거나 터치할 때는 보이지 않고, Tab 키로 움직일 때만 보인다(html.keyboard-nav, site-shell.tsx) */
 :focus-visible {
