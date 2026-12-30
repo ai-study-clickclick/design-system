@@ -18,7 +18,7 @@ export default function TestLinksPage() {
       toc={[]}
       wide
     >
-      <div className={`hidden h-40 border-b border-neutral-weak px-8 text-label-sm text-neutral-muted ${COLUMNS}`}>
+      <div className={`hidden h-40 rounded-md bg-neutral-weak px-8 text-label-sm text-neutral-muted ${COLUMNS}`}>
         <span>시나리오</span>
         <span>화면</span>
         <span>만든 사람</span>
@@ -35,7 +35,7 @@ export default function TestLinksPage() {
   );
 }
 
-// 표(임시): 표가 디자인 시스템에 없어 사이트에서만 그린다. shadcn/ui Table처럼 바깥 테두리 · 머리 배경 없이 가로줄로만 나눈다
+// 표(임시): 표가 디자인 시스템에 없어 사이트에서만 그린다. shadcn/ui Table처럼 바깥 테두리 없이 가로줄로 나누고, 머리줄만 둥근 연한 회색 면으로 깐다
 // 휴대폰은 화면 이름 아래 한 줄에 시나리오 · 만든 사람 · 회차 · 승인 버전만 모은다
 // table 태그 대신 목록 + grid로 그린다. Safari는 tr에 relative가 안 먹어 줄 전체 링크가 마지막 줄로 열릴 수 있다
 const COLUMNS = "lg:grid lg:grid-cols-[152px_minmax(0,1fr)_72px_56px_72px_64px_40px] lg:items-center lg:gap-16";
@@ -47,7 +47,7 @@ function Row({ scenario, round, kind, name, link, owner, feedback, minutes, appr
   const props = { className: "break-words after:absolute after:inset-0" };
 
   return (
-    <li className={`relative flex items-center gap-16 border-b border-neutral-weak px-8 hover:bg-transparent-pressed ${COLUMNS}`}>
+    <li className={`relative flex items-center gap-16 border-b border-neutral-weak px-8 hover:bg-neutral-muted ${COLUMNS}`}>
       <Cell>
         <span className="inline-block w-24 text-neutral">{scenario}</span>
         {kind}

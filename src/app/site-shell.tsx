@@ -102,7 +102,7 @@ export default function SiteShell({ prototypes, children }: { prototypes: NavGro
 }
 
 // 왼쪽 메뉴. SEED 문서 사이트 크기: 한 줄 높이 40px · 줄 사이 2px · 글자 14px 보통 굵기
-// 지금 보는 페이지는 글자색과 함께 면(bg.transparent-selected)으로 표시해 색만으로 구분하지 않는다
+// 지금 보는 페이지는 글자색과 함께 면(bg.neutral-weak)으로 표시해 색만으로 구분하지 않는다. 검정 투명도는 누렇게 보여 회색을 쓴다
 // 누르는 영역은 40px로 44px보다 작지만 24px 이상이고 줄마다 떨어져 있다(UX.md "손가락으로 쓰기 쉽게")
 function Lnb({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
   return (
@@ -121,7 +121,7 @@ function Lnb({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={`flex h-touch-min min-w-0 flex-1 items-center rounded-sm md:h-40 text-body-md ${item.branch ? "px-4" : "px-8"} ${
-                        active ? "bg-transparent-selected text-neutral" : "text-neutral-muted hover:bg-transparent-pressed"
+                        active ? "bg-neutral-weak text-neutral" : "text-neutral-muted hover:bg-neutral-muted"
                       }`}
                     >
                       <span title={item.title} className="truncate">{item.title}</span>
