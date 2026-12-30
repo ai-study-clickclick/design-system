@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Button } from "./button";
 
 // Toast: 일시 알림. 한 번에 하나, 기본 4초, 손을 대면 멈춘다(docs/UX.md "일시 알림")
@@ -40,14 +41,22 @@ function dismiss(id: number) {
   window.dispatchEvent(new CustomEvent<number>(DISMISS, { detail: id }));
 }
 
+// 프로토타입 틀(ScreenFrame)이 있으면 그 앱 화면 영역 안에, 없으면 문서(body)에 붙인다. 알림이 브라우저 창이 아니라 기기 화면 안에 뜨게 한다
+// 틀이 여러 개(비교 페이지)면 방금 누른 버튼이 있는 틀을 고른다
+const VIEWPORT = "[data-app-viewport]";
+const findContainer = () =>
+  document.activeElement?.closest<HTMLElement>(VIEWPORT) ?? document.querySelector<HTMLElement>(VIEWPORT) ?? document.body;
+
 /** 앱 맨 바깥(레이아웃)에 한 번만 둔다 */
 export function Toaster() {
   const [item, setItem] = useState<ToastItem | null>(null);
+  const [container, setContainer] = useState<HTMLElement | null>(null);
   // 닫히는 알림 id. 사라지는 움직임(d2 100ms)이 끝난 뒤 지운다
   const [closing, setClosing] = useState<number | null>(null);
   useEffect(() => {
     const show = (e: Event) => {
       setClosing(null);
+      setContainer(findContainer());
       setItem((e as CustomEvent<ToastItem>).detail);
     };
     const hide = (e: Event) => {
@@ -62,10 +71,12 @@ export function Toaster() {
       window.removeEventListener(DISMISS, hide);
     };
   }, []);
-  return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-16 pb-24">
+  if (!container) return null;
+  return createPortal(
+    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-16 pb-(--toast-bottom)">
       {item && <ToastView key={item.id} item={item} closing={closing === item.id} />}
-    </div>
+    </div>,
+    container,
   );
 }
 
