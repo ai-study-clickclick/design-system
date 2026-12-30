@@ -22,11 +22,18 @@ export type CompareItem = {
 
 export default function CompareFrame({ title, items }: { title: string; items: CompareItem[] }) {
   const [round, setRound] = useState(items[0].round);
+  const current = items.find((i) => i.round === round) ?? items[0];
 
   return (
     <div>
-      <div className="py-12 md:hidden">
+      <div className="flex h-56 items-center gap-12 in-data-app-view:hidden md:hidden">
         <SegmentedControl size="sm" aria-label="회차" value={round} onValueChange={setRound} options={items.map((i) => ({ value: i.round, label: i.round }))} />
+        <p className="min-w-0 flex-1 truncate text-body-sm text-neutral-muted">{current.by}</p>
+        {current.path && (
+          <Link href={`/prototypes/${current.path}`} className="flex min-h-touch-min-tight shrink-0 items-center text-label-md text-neutral-muted underline">
+            따로 열기
+          </Link>
+        )}
       </div>
 
       <div className="md:overflow-x-auto md:pt-32">
@@ -41,7 +48,7 @@ export default function CompareFrame({ title, items }: { title: string; items: C
                 itemRound === round ? "" : "hidden md:block"
               }`}
             >
-              <header className="flex items-end justify-between gap-8">
+              <header className="hidden items-end justify-between gap-8 md:flex">
                 <div>
                   <h2 className="text-title-sm">{`${title} · ${itemRound}`}</h2>
                   <p className="mt-4 text-body-sm text-neutral-muted">{by}</p>

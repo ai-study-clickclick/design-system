@@ -25,6 +25,14 @@ export default function SiteShell({ screens, children }: { screens: string[]; ch
   // 다른 페이지로 가면 열려 있던 메뉴를 닫는다
   useEffect(() => setOpen(false), [pathname]);
 
+  // 메뉴가 열려 있는 동안 뒤 화면이 함께 움직이지 않게 한다
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   // 포커스 표시는 Tab 키로 움직일 때만 보인다. 누르거나 터치하면 숨긴다(globals.css)
   useEffect(() => {
     const root = document.documentElement;
@@ -41,7 +49,7 @@ export default function SiteShell({ screens, children }: { screens: string[]; ch
   return (
     <ScreensContext.Provider value={screens}>
     <div className="min-h-screen bg-layer-default">
-      <header className={`${isScreen ? "md:sticky" : "sticky"} top-0 z-20 border-b border-neutral-weak bg-layer-default`}>
+      <header className={`${isScreen && !open ? "md:sticky" : "sticky"} top-0 z-20 border-b border-neutral-weak bg-layer-default in-data-app-view:hidden`}>
         <div className="mx-auto flex h-56 max-w-[1280px] items-center gap-16 px-16 md:gap-32 md:px-24">
           <button
             type="button"
@@ -84,9 +92,10 @@ export default function SiteShell({ screens, children }: { screens: string[]; ch
       </div>
 
       {open && (
-        <div className="fixed inset-0 top-56 z-10 md:hidden">
+        // 앱 화면의 Top bar · 하단 고정 버튼(z-10 · z-20)보다 위에 뜬다
+        <div className="fixed inset-0 top-56 z-30 md:hidden">
           <button type="button" aria-label="메뉴 닫기" className="absolute inset-0 bg-overlay" onClick={() => setOpen(false)} />
-          <aside className="relative h-full w-[280px] overflow-y-auto border-r border-neutral-weak bg-layer-floating px-16 py-24">
+          <aside className="relative h-full w-[280px] overflow-y-auto overscroll-contain border-r border-neutral-weak bg-layer-floating px-16 py-24">
             <Lnb groups={groups} pathname={pathname} />
           </aside>
         </div>
@@ -114,7 +123,7 @@ function Lnb({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex h-40 items-center rounded-sm px-8 text-body-md ${
+                      className={`flex h-touch-min items-center rounded-sm px-8 md:h-40 text-body-md ${
                         active ? "bg-transparent-selected text-neutral" : "text-neutral-muted hover:bg-transparent-pressed"
                       }`}
                     >

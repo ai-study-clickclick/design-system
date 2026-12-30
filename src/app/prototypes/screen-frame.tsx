@@ -8,17 +8,19 @@ import {
   ChevronRight,
   Ellipsis,
   Lock,
+  Maximize,
   Plus,
   RotateCcw,
 } from "lucide-react";
 import { PortalContainerProvider } from "@/components/ui/portal-container";
+import { AppViewExit, enterAppView, useAppView } from "./app-view";
 
 // 프로토타입 화면 틀. 모든 프로토타입 화면은 이 틀로 감싼다
 // 위 막대: 상태 장면 · 버전 · 기기 화면(없음 · 상태 바 · Chrome) · 기기 크기(Chrome 개발자 도구처럼 기기 고르기 · 폭 × 높이 · 기준 크기로)
 // 화면 이동은 사이트 왼쪽 메뉴에서 한다
 // 앱 콘텐츠 폭은 기준 375px, 최대 540px(`DESIGN.md` "Layout")라서, 540px보다 넓은 기기에서는 콘텐츠가 가운데에 놓인다
 // 기기 크기는 CSS 픽셀(브라우저가 쓰는 크기) 기준이다
-// 휴대폰(768px 미만)에서는 기기 크기 조절 · 기기 화면 없이 화면 폭을 다 쓴다
+// 휴대폰(768px 미만)에서는 기기 크기 조절 · 기기 화면 없이 화면 폭을 다 쓴다. 위 막대는 한 줄(버전 · 상태 장면 · 앱으로 보기)이고, "앱으로 보기"를 누르면 앱 화면만 꽉 찬다(app-view.tsx)
 // PC에서는 앱 화면 영역에 transform을 걸어, 화면에 고정되는 요소(하단 고정 버튼 · Toast의 fixed)가 브라우저 창이 아니라 앱 화면 기준으로 붙게 한다
 // Modal · BottomSheet는 PortalContainerProvider로 앱 화면 영역 안에 붙여 기기 화면 안에 뜨게 한다
 // 상태 장면(docs/PATTERNS.md "화면 성격별 상태 장면")은 한 화면 안에서 위 막대의 "상태 장면"으로 바꿔 본다
@@ -78,6 +80,7 @@ export const FirstVersionOnlyContext = createContext(false);
 
 export default function ScreenFrame(props: ScreenFrameProps) {
   const firstOnly = useContext(FirstVersionOnlyContext);
+  const appView = useAppView();
   const versions: readonly ScreenVersion[] =
     (firstOnly ? props.versions?.slice(0, 1) : props.versions) ??
     [
@@ -136,7 +139,7 @@ export default function ScreenFrame(props: ScreenFrameProps) {
 
   return (
     <div className="-mx-16 md:mx-0 md:py-24">
-      <Toolbar
+      {!appView && <Toolbar
         size={size}
         device={device}
         onSize={(s) => setSize(clamp(s))}
@@ -149,7 +152,8 @@ export default function ScreenFrame(props: ScreenFrameProps) {
         chrome={chrome}
         onChrome={setChrome}
         meta={[version.author, version.createdAt].filter(Boolean).join(" · ") || undefined}
-      />
+      />}
+      {appView && <AppViewExit />}
 
       <div className="md:mt-16 md:overflow-x-auto md:pb-32">
         <div
@@ -157,7 +161,7 @@ export default function ScreenFrame(props: ScreenFrameProps) {
           style={{ "--frame-w": `${size.w}px` } as React.CSSProperties}
         >
           <div
-            className="flex min-h-[calc(100vh-56px)] flex-col bg-layer-default has-[[data-slot=top-bar][data-tone=basement]]:bg-layer-basement md:h-[var(--frame-h)] md:min-h-0 md:overflow-hidden md:rounded-lg md:border md:border-neutral-weak"
+            className={`flex ${appView ? "min-h-dvh" : "min-h-[calc(100dvh-114px)]"} flex-col bg-layer-default has-[[data-slot=top-bar][data-tone=basement]]:bg-layer-basement md:h-[var(--frame-h)] md:min-h-0 md:overflow-hidden md:rounded-lg md:border md:border-neutral-weak`}
             style={{ "--frame-h": `${size.h}px` } as React.CSSProperties}
           >
             {chrome !== "none" && <StatusBar />}
@@ -167,11 +171,12 @@ export default function ScreenFrame(props: ScreenFrameProps) {
             <div
               ref={setPortal}
               data-app-viewport
-              className="relative flex flex-1 flex-col md:min-h-0 md:transform-gpu"
+              // 휴대폰에서는 실제 기기의 안전 영역 · 화면 높이(globals.css)를 그대로 쓴다
+              className="relative flex flex-1 flex-col md:min-h-0 md:transform-gpu md:[--app-viewport-height:var(--frame-viewport-height)] md:[--safe-area-bottom:var(--frame-safe-bottom)]"
               style={
                 {
-                  "--safe-area-bottom": `${c.safeBottom}px`,
-                  "--app-viewport-height": `${size.h - c.top - c.bottom}px`,
+                  "--frame-safe-bottom": `${c.safeBottom}px`,
+                  "--frame-viewport-height": `${size.h - c.top - c.bottom}px`,
                 } as React.CSSProperties
               }
             >
@@ -336,8 +341,8 @@ function Toolbar({
   meta?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak p-12 md:rounded-lg md:border">
-      <div className="flex min-w-0 flex-wrap items-center gap-8">
+    <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak px-16 py-8 md:rounded-lg md:border md:p-12">
+      <div className="flex min-w-0 flex-1 items-center gap-8 md:flex-initial md:flex-wrap">
         {versions && (
           <SelectBox
             label="버전"
@@ -347,9 +352,19 @@ function Toolbar({
           />
         )}
         {states && states.length > 1 && (
+          <SelectBox
+            label="상태 장면"
+            className="md:hidden"
+            value={state}
+            onChange={onState}
+            options={states.map((name) => ({ value: name, label: STATE_LABELS[name] ?? name }))}
+          />
+        )}
+        {states && states.length > 1 && (
           <SegmentedControl
             size="sm"
             aria-label="상태 장면"
+            className="hidden md:inline-flex"
             value={state}
             onValueChange={onState}
             options={states.map((name) => ({ value: name, label: STATE_LABELS[name] ?? name }))}
@@ -363,7 +378,15 @@ function Toolbar({
           onValueChange={(v) => onChrome(v as Chrome)}
           options={(Object.keys(CHROMES) as Chrome[]).map((k) => ({ value: k, label: CHROMES[k].label }))}
         />
-        {meta && <span className="px-4 text-label-sm text-neutral-subtle">{meta}</span>}
+        {meta && <span className="hidden px-4 md:inline text-label-sm text-neutral-subtle">{meta}</span>}
+        <button
+          type="button"
+          onClick={enterAppView}
+          className="ml-auto flex h-40 shrink-0 items-center gap-6 rounded-sm bg-neutral-weak px-12 text-label-md whitespace-nowrap text-neutral active:bg-neutral-weak-pressed md:hidden"
+        >
+          <Maximize size={16} aria-hidden className="max-[359px]:hidden" />
+          앱으로 보기
+        </button>
       </div>
 
       <div className="hidden items-center gap-8 md:flex">
@@ -403,19 +426,22 @@ function SelectBox({
   value,
   onChange,
   options,
+  className = "",
 }: {
   label: string;
+  className?: string;
   value: string;
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
 }) {
   return (
-    <label className="relative flex min-w-0 items-center">
+    <label className={`relative flex min-w-0 items-center ${className}`}>
       <span className="sr-only">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-32 min-w-0 cursor-pointer appearance-none truncate rounded-sm border border-neutral-weak bg-layer-default pr-32 pl-12 text-label-md text-neutral hover:bg-transparent-pressed"
+        // 휴대폰은 글자 16. iPhone Safari가 16보다 작은 선택 칸을 누르면 화면을 확대한다
+        className="h-40 w-full min-w-0 cursor-pointer appearance-none truncate rounded-sm border border-neutral-weak bg-layer-default pr-24 pl-8 text-label-base text-neutral hover:bg-transparent-pressed md:h-32 md:w-auto md:pr-32 md:pl-12 md:text-label-md"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -423,7 +449,7 @@ function SelectBox({
           </option>
         ))}
       </select>
-      <ChevronDown size={16} aria-hidden className="pointer-events-none absolute right-10 text-neutral-muted" />
+      <ChevronDown size={16} aria-hidden className="pointer-events-none absolute right-6 text-neutral-muted md:right-10" />
     </label>
   );
 }

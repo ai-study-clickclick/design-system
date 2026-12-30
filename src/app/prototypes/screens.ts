@@ -17,6 +17,18 @@ function createdKey(dir: string, name: string): string {
   return `${time} ${name}`;
 }
 
+export type ScreenInfo = { name: string; title?: string; version?: string };
+
+// 목록에 함께 보일 화면 이름(브리프 제목)과 마지막 버전. 없으면 비워 둔다
+export function getScreenInfo(name: string): ScreenInfo {
+  const base = name.endsWith(COMPARE) ? name.slice(0, -COMPARE.length) : name;
+  const read = (file: string) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "");
+  const title = read(path.join(process.cwd(), "briefs", `${base}.md`)).match(/^# (.+)$/m)?.[1].trim();
+  if (base !== name) return { name, title: title && `${title} · 비교` };
+  const versions = [...read(path.join(process.cwd(), "src/app/prototypes", name, "page.tsx")).matchAll(/name: "(v[^"]+)"/g)];
+  return { name, title, version: versions.at(-1)?.[1] };
+}
+
 export function getScreens() {
   const dir = path.join(process.cwd(), "src/app/prototypes");
   return fs
