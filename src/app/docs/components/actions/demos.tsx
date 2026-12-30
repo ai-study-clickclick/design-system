@@ -84,8 +84,8 @@ export function ButtonLayouts() {
       </Phone>
       <Phone label="하단 고정 · 반반 5:5">
         <div className="flex gap-8 *:flex-1">
-          <Button variant="secondary">나중에 하기</Button>
-          <Button>연결하기</Button>
+          <Button variant="secondary">공유</Button>
+          <Button>내역 보기</Button>
         </div>
       </Phone>
       <Phone label="하단 고정 · 닫기 + 채움 3:7">
