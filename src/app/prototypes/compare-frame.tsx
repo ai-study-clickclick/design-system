@@ -45,7 +45,7 @@ export default function CompareFrame({ title, items }: { title: string; items: C
               data-compare={itemRound}
               aria-label={`${title} · ${itemRound}`}
               // 비교 페이지에서는 기기 화면 · 기기 크기 조절을 숨기고 상태 장면 · 만든 사람 · 일시만 남긴다
-              className={`md:w-[375px] md:shrink-0 [&_.touch-none]:hidden! [&_[aria-label='기기_화면']]:hidden! [&>div:last-child]:md:pt-12! [&>div:last-child>div:first-child>div:first-child]:md:flex-col [&>div:last-child>div:first-child>div:first-child]:md:items-start! [&>div:last-child>div:first-child>div:last-child]:hidden! ${
+              className={`md:w-[375px] md:shrink-0 [&_.touch-none]:hidden! [&_[aria-label='기기_화면']]:hidden! [&>div:last-child]:md:pt-12! [&_[data-toolbar]>div:first-child]:md:flex-col [&_[data-toolbar]>div:first-child]:md:items-start! [&_[data-toolbar]>div:last-child]:hidden! ${
                 itemRound === round ? "" : "hidden md:block"
               }`}
             >

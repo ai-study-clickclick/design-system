@@ -342,7 +342,7 @@ function Toolbar({
   meta?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak px-16 py-8 md:rounded-lg md:border md:p-12">
+    <div data-toolbar className="flex flex-wrap items-center justify-between gap-8 border-b border-neutral-weak px-16 py-8 md:rounded-lg md:border md:p-12">
       <div className="flex min-w-0 flex-1 items-center gap-8 md:flex-initial md:flex-wrap">
         {versions && (
           <ToolSelect
