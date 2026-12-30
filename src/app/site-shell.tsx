@@ -2,28 +2,35 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Menu, X } from "lucide-react";
+import BranchLine from "./branch-line";
+import { IconButton } from "@/components/ui/icon-button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { libraryGroups, prototypeGroups, sectionOf, sections, type NavGroup } from "./site-nav";
+import { libraryGroups, sectionOf, sections, type NavGroup } from "./site-nav";
 
 // 사이트 전체 틀: 위 메뉴 + 왼쪽 메뉴(LNB) + 본문. 어느 페이지로 가도 같은 틀 안에서 본문만 바뀐다
 // 위 메뉴의 지금 영역은 굵기와 글자색으로 구분한다(밑줄 없음)
 // PC · 태블릿(768px 이상)은 LNB가 늘 보이고, 그보다 좁으면 위 메뉴 버튼으로 LNB를 연다
-// 프로토타입 화면 목록. 화면 틀(ScreenFrame)의 화면 이동 드롭다운이 쓴다
-const ScreensContext = createContext<string[]>([]);
-export const useScreens = () => useContext(ScreensContext);
 
-export default function SiteShell({ screens, children }: { screens: string[]; children: React.ReactNode }) {
+export default function SiteShell({ prototypes, children }: { prototypes: NavGroup[]; children: React.ReactNode }) {
   const pathname = usePathname();
   const section = sectionOf(pathname);
-  const groups = section === "prototypes" ? prototypeGroups(screens) : libraryGroups;
+  const groups = section === "prototypes" ? prototypes : libraryGroups;
   // 휴대폰에서 프로토타입 화면을 볼 때는 위 메뉴를 고정하지 않는다. 스크롤하면 올라가서 앱의 Top bar가 맨 위에 붙는다
-  const isScreen = /^\/prototypes\/[^/]+/.test(pathname);
+  const isScreen = /^\/prototypes\/\d{6}-/.test(pathname);
   const [open, setOpen] = useState(false);
 
   // 다른 페이지로 가면 열려 있던 메뉴를 닫는다
   useEffect(() => setOpen(false), [pathname]);
+
+  // 메뉴가 열려 있는 동안 뒤 화면이 함께 움직이지 않게 한다
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   // 포커스 표시는 Tab 키로 움직일 때만 보인다. 누르거나 터치하면 숨긴다(globals.css)
   useEffect(() => {
@@ -39,19 +46,17 @@ export default function SiteShell({ screens, children }: { screens: string[]; ch
   }, []);
 
   return (
-    <ScreensContext.Provider value={screens}>
     <div className="min-h-screen bg-layer-default">
-      <header className={`${isScreen ? "md:sticky" : "sticky"} top-0 z-20 border-b border-neutral-weak bg-layer-default`}>
+      <header className={`${isScreen && !open ? "md:sticky" : "sticky"} top-0 z-20 border-b border-neutral-weak bg-layer-default in-data-app-view:hidden`}>
         <div className="mx-auto flex h-56 max-w-[1280px] items-center gap-16 px-16 md:gap-32 md:px-24">
-          <button
-            type="button"
+          <IconButton
             aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="-ml-8 flex size-touch-min-tight items-center justify-center rounded-sm hover:bg-transparent-pressed md:hidden"
+            className="-ml-8 md:hidden"
           >
-            {open ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          </IconButton>
           <Link href="/" className="whitespace-nowrap text-title-sm">
             딸깍<span className="hidden sm:inline"> 디자인 시스템</span>
           </Link>
@@ -84,20 +89,20 @@ export default function SiteShell({ screens, children }: { screens: string[]; ch
       </div>
 
       {open && (
-        <div className="fixed inset-0 top-56 z-10 md:hidden">
-          <button type="button" aria-label="메뉴 닫기" className="absolute inset-0 bg-overlay" onClick={() => setOpen(false)} />
-          <aside className="relative h-full w-[280px] overflow-y-auto border-r border-neutral-weak bg-layer-floating px-16 py-24">
+        // 앱 화면의 Top bar · 하단 고정 버튼(z-10 · z-20)보다 위에 뜬다
+        <div className="fixed inset-0 top-56 z-30 md:hidden">
+          <div aria-hidden className="absolute inset-0 bg-overlay" onClick={() => setOpen(false)} />
+          <aside className="relative h-full w-[332px] max-w-[calc(100vw-40px)] overflow-y-auto overscroll-contain border-r border-neutral-weak bg-layer-floating px-16 py-24">
             <Lnb groups={groups} pathname={pathname} />
           </aside>
         </div>
       )}
     </div>
-    </ScreensContext.Provider>
   );
 }
 
 // 왼쪽 메뉴. SEED 문서 사이트 크기: 한 줄 높이 40px · 줄 사이 2px · 글자 14px 보통 굵기
-// 지금 보는 페이지는 글자색과 함께 면(bg.transparent-selected)으로 표시해 색만으로 구분하지 않는다
+// 지금 보는 페이지는 글자색과 함께 면(bg.neutral-weak)으로 표시해 색만으로 구분하지 않는다. 검정 투명도는 누렇게 보여 회색을 쓴다
 // 누르는 영역은 40px로 44px보다 작지만 24px 이상이고 줄마다 떨어져 있다(UX.md "손가락으로 쓰기 쉽게")
 function Lnb({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
   return (
@@ -107,18 +112,19 @@ function Lnb({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
           <p className="px-8 pb-8 text-caption text-brand-contrast">{group.title}</p>
           <ul className="space-y-2">
             {group.items.map((item) => {
-              const active = pathname === item.href;
+              const active = pathname === item.href || (item.href === "/prototypes/records" && pathname.startsWith("/prototypes/records/"));
               return (
-                <li key={item.href}>
+                <li key={item.href} className={item.branch ? "flex items-center" : undefined}>
+                  {item.branch && <BranchLine className="-mt-6 ml-8" />}
                   {item.ready ? (
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex h-40 items-center rounded-sm px-8 text-body-md ${
-                        active ? "bg-transparent-selected text-neutral" : "text-neutral-muted hover:bg-transparent-pressed"
+                      className={`flex h-touch-min min-w-0 flex-1 items-center rounded-sm md:h-40 text-body-md ${item.branch ? "px-4" : "px-8"} ${
+                        active ? "bg-neutral-weak text-neutral" : "text-neutral-muted hover:bg-neutral-muted"
                       }`}
                     >
-                      <span className="truncate">{item.title}</span>
+                      <span title={item.title} className="truncate">{item.title}</span>
                     </Link>
                   ) : (
                     <span className="flex h-40 items-center gap-8 px-8 text-body-md text-disabled">
@@ -201,7 +207,7 @@ function ThemeControls() {
   );
 }
 
-// 메인 컬러 고르기 메뉴. 누르면 버튼 바로 아래에 같은 폭으로 목록이 펼쳐지고, 색 원 · 이름 · 고른 표시를 보여 준다. 원(12) · 글자(label-sm)는 버튼과 목록이 같다
+// 메인 컬러 고르기 메뉴(임시): 색 원이 있는 작은 드롭다운이 디자인 시스템에 없어 사이트에서만 쓴다. 누르면 버튼 바로 아래에 같은 폭으로 목록이 펼쳐지고, 색 원 · 이름 · 고른 표시를 보여 준다. 원(12) · 글자(label-sm)는 버튼과 목록이 같다
 // 바깥을 누르거나 Esc를 누르면 닫힌다. 위아래 화살표로 항목을 옮겨 다닐 수 있다
 function BrandMenu({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const [open, setOpen] = useState(false);

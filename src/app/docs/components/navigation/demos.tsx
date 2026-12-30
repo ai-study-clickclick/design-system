@@ -162,7 +162,7 @@ export function StepperDemo() {
   const value = values[step - 1];
   return (
     <Grid>
-      <Phone label="실제 화면(375 × 812) · TopBar 바로 아래 · 입력하고 다음을 누르면 늘어남" screen>
+      <Phone label="실제 화면(393 × 852) · TopBar 바로 아래 · 입력하고 다음을 누르면 늘어남" screen>
         <TopBar title="계좌 개설" left={<TopBarBackButton onClick={() => setStep((v) => Math.max(1, v - 1))} />} />
         <Stepper value={step} total={4} />
         {/* 큰 제목 화면(임시 기준, DESIGN.md 반영 전): 제목은 의미 단위로 2줄, 위 40 · 아래 24. 본문 맨 위에 "1/4"(docs/PATTERNS.md 여러 단계 흐름) */}
@@ -212,11 +212,11 @@ export function BottomNavigationDemo() {
   const [three, setThree] = useState("home");
   return (
     <Grid>
-      <Phone label="실제 화면(375 × 812) · 항목 4개" screen>
+      <Phone label="실제 화면(393 × 852) · 항목 4개" screen>
         <HomeScreen tab={navItems.find((i) => i.value === four)?.label ?? ""} />
         <BottomNavigation items={navItems} value={four} onValueChange={setFour} />
       </Phone>
-      <Phone label="실제 화면(375 × 812) · 항목 3개" screen>
+      <Phone label="실제 화면(393 × 852) · 항목 3개" screen>
         <HomeScreen tab={navItems.find((i) => i.value === three)?.label ?? ""} />
         <BottomNavigation items={navItems.filter((i) => i.value !== "asset")} value={three} onValueChange={setThree} />
       </Phone>

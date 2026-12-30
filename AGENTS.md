@@ -16,10 +16,11 @@ AI 코딩 에이전트용 지시 파일이다. 사람용 설명은 `README.md`�
 
 팀이 확정한 기준이다. 해당 규칙 문서(`DESIGN.md` · `docs/UX.md` · `docs/WRITING.md` · `docs/PATTERNS.md` · `docs/BRIEF.md`)에 같은 내용이 있으면 그 문서가 기준이다.
 
-- **MVP 범위**: 라이트 모드 + 컴포넌트 37개. 다크모드는 나중에(사이트 위 메뉴의 미리보기만 둔다).
+- **MVP 범위**: 라이트 모드 + 컴포넌트 40개. 다크모드는 나중에(사이트 위 메뉴의 미리보기만 둔다).
   - Button · Input · Select · Checkbox · Switch · Card · Modal · Toast · Textarea · Radio · Badge · Avatar · Tabs · List item · Top bar · Bottom sheet · Spinner · Skeleton · Banner
   - 9차 미팅에서 더함: Calendar · DateInput · SegmentedControl · Stepper · BottomNavigation · Chip · Counter · Carousel · IconButton · TextButton · Divider · Accordion · Result · NumberKeypad · ProgressBar · Tooltip · NotificationBadge · Agreement
-- **없는 UI는 묻고 임시로 만든다**: 37개(및 `DESIGN.md`에 정의된 것)에 없는 컴포넌트·패턴이 필요하면 혼자 정하지 않고 "있는 컴포넌트로 대신 / 새로 만들기"를 사용자에게 묻는다. 새로 만들면 임시로 만든 것이라고 기록하고, 디자인이 확정되면 시스템 관리자에게 추가를 요청해 그 컴포넌트로 바꾼다. 절차는 `docs/BRIEF.md` "없는 컴포넌트가 필요할 때"를 따른다.
+  - 11차 미팅에서 더함: BodyTitle · BulletInfo · TooltipBubble. 카드형 Select도 정식으로 넣었고, Select의 한 종류라 개수에는 세지 않는다.
+- **없는 UI는 묻고 임시로 만든다**: 40개(및 `DESIGN.md`에 정의된 것)에 없는 컴포넌트·패턴이 필요하면 혼자 정하지 않고 "있는 컴포넌트로 대신 / 새로 만들기"를 사용자에게 묻는다. 새로 만들면 임시로 만든 것이라고 기록하고, 디자인이 확정되면 시스템 관리자에게 추가를 요청해 그 컴포넌트로 바꾼다. 절차는 `docs/BRIEF.md` "없는 컴포넌트가 필요할 때"를 따른다. 앱 화면만이 아니라 디자인 시스템 사이트 · 프로토타입 사이트의 메뉴 · 버튼 · 드롭다운도 똑같이 지킨다.
 - **참고 라이브러리**: 한 라이브러리를 그대로 쓰지 않는다. 부품 뼈대(코드)는 shadcn/ui, 색·글자 규칙은 당근 SEED + 토스 TDS, 문구·화면 규칙은 토스 TDS(규칙만 참고하고 문장은 새로 씀. 토스 자료는 복사 금지), AI 활용 방식은 당근 SEED, 색 단계별 용도·모서리·그림자는 Vercel Geist를 참고한다. shadcn/ui에 없는 앱 부품(Top bar · Bottom sheet)은 당근·토스를 참고해 새로 만든다. 하단 고정 버튼은 새 부품이 아니라 Button을 화면 아래에 고정하는 배치이고, 구성은 `docs/PATTERNS.md`를 따른다.
 - **작은 결정은 담당자가**: 이름 · 표기처럼 작은 결정은 그 내용을 적는 문서의 담당자가 정하고 팀에 알린다
 - **만드는 화면**: 앱 화면(모바일). 기준 화면 폭은 `DESIGN.md`(1-2)에서 정한다.
@@ -94,14 +95,13 @@ AI 코딩 에이전트용 지시 파일이다. 사람용 설명은 `README.md`�
 | `/brief` | 작업자 | 자연어 요청 → 브리프(`owner` 기록). 빠진 필수 항목은 화면마다 최대 3개 질문(세는 법은 `docs/BRIEF.md` "몇 개 묻나"). 보통 `/generate-screen`이 자동 호출. | 4-1 머지 후 |
 | `/ui-review` | 작업자 | 생성물을 `docs/UX.md`·`docs/WRITING.md` 기준으로 점검 | 4-2 머지 후 |
 | `/generate-screen` | 작업자 | 브리프 → 구성 계획 → 사용자 확인 → 기본 테마로 프로토타입 생성(피그마는 확정 후 필요하면 `/sync`). 끝나면 그 화면의 프로토타입 링크를 알림. | 4-3 머지 후 |
-| `/theme` | 작업자 | 생성한 화면에 테마 프리셋을 적용·비교. 본인 프로토타입에만 적용하고 피그마는 `/sync`로 맞춤. `DESIGN.md`는 바꾸지 않음. | 4-4 머지 후 |
 
-- `.claude/skills/`에 없는 스킬은 실행하지 않고 사용자에게 알린다. 스킬은 로컬 Claude Code에서만 실행한다.
+- `.claude/skills/`에 없는 스킬은 실행하지 않고 사용자에게 알린다. 피그마를 다루는 스킬(`/sync` 2 · 3단계, `/pull`)은 PC의 Claude Code에서만 실행한다.
 - 작업자 스킬을 쓰는 중에는 "역할과 작업 범위"의 화면 작업 제한을 지킨다
-- 화면 요청은 `/generate-screen`(시작 시 `/brief`를 자동으로 거침) → `/theme`(선택) → `/ui-review` 순서로 처리한다. 사용자가 "화면 만들어줘"라고만 해도 `/generate-screen`으로 시작한다. 다듬기는 피그마나 말(코드)로 하고, 끝나면 `/pull`(피그마에서 고침) 또는 `/sync`(말·코드로 고침)로 맞춘다. 브리프 필수 항목: 목적·시나리오, 플랫폼, 범위, 핵심 콘텐츠, 주요 액션, 출력 형태.
+- 화면 요청은 `/generate-screen`(시작 시 `/brief`를 자동으로 거침) → `/ui-review` 순서로 처리한다. 사용자가 "화면 만들어줘"라고만 해도 `/generate-screen`으로 시작한다. 다듬기는 피그마나 말(코드)로 하고, 끝나면 `/pull`(피그마에서 고침) 또는 `/sync`(말·코드로 고침)로 맞춘다. 브리프 필수 항목: 목적·시나리오, 플랫폼, 범위, 핵심 콘텐츠, 주요 액션, 출력 형태.
 
 ## 툴
 
-- 저장소 작업은 각자 PC의 Claude Code에서만 한다. 클라우드 세션은 쓰지 않는다(피그마 연결·로컬 파일·프리뷰 불가).
+- 저장소 작업은 각자 PC의 Claude Code나 클라우드 세션에서 한다. 피그마 작업과 내 PC 파일이 필요한 작업은 PC에서 한다.
 - Chat 결과는 초안이다. 저장소 반영은 Claude Code가 브랜치 → PR로 한다.
 - 카드의 `Hours`·`Tool`·`AI 설정`은 추천값이다. 기본으로 참고하되 작업에 맞게 바꿔도 된다. 강제하거나 사유 기록을 요구하지 않는다.

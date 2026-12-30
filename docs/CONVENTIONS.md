@@ -30,21 +30,25 @@ repo/
 │  ├─ set-review-mode.sh  # 리뷰 모드(승인 1명 · 2명) GitHub 설정 바꾸기. 저장소 관리자가 실행
 │  ├─ build-figma-variables.mjs  # /sync 2단계: tokens.css → 피그마 Variables 코드
 │  ├─ build-figma-icons.mjs  # /sync 3단계: 채움 아이콘 모음 → 피그마 Icons 페이지 코드
+│  ├─ rules.mjs  # 규칙 뽑기(`npm run rules`): 규칙 문서 4개에서 지금 만드는 화면에 필요한 규칙만 보여 준다
 │  ├─ check-values.mjs  # 값 검사(`npm run check:values`): 직접 쓴 값 · 없는 토큰 · 새로 만든 부품. PR과 `screen/` 브랜치에서 자동으로 돈다
 │  ├─ build-lucide-meta.mjs  # Lucide 원본 저장소의 카테고리 · 태그 → 사이트 Icons 페이지용 `src/app/docs/icons/lucide-meta.json`. lucide-react 판을 올릴 때 다시 실행
 │  └─ figma-text-styles/  # 글자 스타일 피그마 플러그인. 피그마 앱에서 사람이 실행
 ├─ src/
 │  ├─ components/icons/caret-down.tsx  # 화면에서 쓰는 채운 삼각형(좌우 이동 화살표가 있는 고르기 표시)
+│  ├─ components/icons/triangle-alert-fill.tsx  # 화면에서 쓰는 채움 경고 삼각형(위험을 알리는 시트)
 │  ├─ components/icons/fill/  # 직접 그린 Lucide 채움 아이콘 모음(`DESIGN.md` 아이콘 채움 규칙). README 표가 목록이고, 사이트 Icons 페이지와 /sync 3단계가 이 표를 읽는다
 │  ├─ components/ui/     # 컴포넌트 코드(컴포넌트 하나 = 파일 하나, cn.ts · field.tsx · press.ts · active-indicator.ts · css-var.ts · portal-container.tsx는 공통 도우미)
 │  ├─ styles/tokens.css  # DESIGN.md에서 자동 생성
 │  ├─ styles/temp-theme.css  # 메인 컬러 · 다크모드 임시 미리보기(사이트 위 메뉴에서 고름). 정식으로 정하면 DESIGN.md로 옮기고 지운다
 │  └─ app/
 │     ├─ layout.tsx · globals.css · page.tsx  # 사이트 공통 틀 · 공통 스타일(웹에서만 쓰는 계산 값 · corner smoothing 보정 · 라운드 미리보기 · 움직임 포함, 토큰 아님) · 첫 화면 (시스템 관리자)
-│     ├─ site-shell.tsx · site-nav.ts · doc-page.tsx · toc-nav.tsx  # 사이트 틀(위 메뉴 · 왼쪽 메뉴 · 문서 · 목차) (시스템 관리자)
+│     ├─ site-shell.tsx · site-nav.ts · branch-line.tsx · doc-page.tsx · toc-nav.tsx  # 사이트 틀(위 메뉴 · 왼쪽 메뉴 · 연관 화면 꺾은선 · 문서 · 목차) (시스템 관리자)
 │     ├─ docs/           # 라이브러리: 기본 테마 토큰·아이콘·컴포넌트 갤러리 (시스템 관리자)
 │     └─ prototypes/     # 화면별 프로토타입. 폴더 하나 = 화면 하나 = 링크 하나 (화면 작업자)
-│        ├─ page.tsx · screens.ts  # 프로토타입 목록 · 화면 폴더 찾기 (시스템 관리자)
+│        ├─ page.tsx · screens.ts · screen-preview.tsx · layout.tsx  # 프로토타입 목록 · 화면과 평가 기록 읽기 · 목록의 화면 미리보기 · 휴대폰 설정 (시스템 관리자)
+│        ├─ records/  # Test links: 평가 기록(`evals/`)에서 화면 테스트 링크와 기록을 모아 자동으로 보여 준다 (시스템 관리자)
+│        ├─ app-view.tsx  # 전체보기: 휴대폰에서 앱 화면만 꽉 차게 보기. ScreenFrame이 쓴다 (시스템 관리자)
 │        ├─ screen-frame.tsx  # 앱 화면 틀(`ScreenFrame`): 상태 장면 · 버전 · 기기 화면(상태 바 · Chrome) · 기기 크기 고르기. 화면 작업자는 고치지 않는다 (시스템 관리자)
 │        ├─ bottom-fixed.tsx  # 하단 고정 영역(`BottomFixed` · `BottomFixedSpacer`). 화면 작업자는 고치지 않는다 (시스템 관리자)
 │        ├─ image-slot.tsx  # 이미지 자리(`ImageSlot`, 임시): 지도 · 동영상 · 사진 대신. 화면 작업자는 고치지 않는다 (시스템 관리자)
@@ -57,7 +61,7 @@ repo/
    ├─ settings.json      # 팀 공유 차단 설정(main 직접 commit·push, force push 막기)
    ├─ hooks/             # 차단 설정이 실행하는 스크립트
    ├─ rules/             # AGENTS.md에서 나눈 상세 규칙. Claude Code가 자동으로 읽음(일부는 `paths`로 해당 파일을 다룰 때만)
-   └─ skills/            # sync, pull, audit, brief, generate-screen, theme, ui-review
+   └─ skills/            # sync, pull, audit, brief, generate-screen, ui-review
 ```
 
 - "자동 생성" 파일은 직접 고치지 않는다. 원본을 고치고 `/sync`로 다시 만든다.
@@ -89,7 +93,7 @@ repo/
 | 피그마 Variables 묶음 | `primitive`(기본 색표) · `theme`(테마가 바꾸는 값) · `semantic`(쓰임새 색) · `space` · `typography` 5개. `primitive`는 고르는 목록에서 숨긴다. | `semantic`의 `bg/brand-solid` |
 | 피그마 글자 값 | `typography/<글자 스타일>/<속성>`. 속성은 `tokens.css`와 같은 kebab-case `font-size` · `font-weight` · `line-height`다. 글꼴은 `font-family/base`다. | `typography/title-lg/font-size` |
 | 피그마 글자 스타일 | 위 글자 스타일 이름과 같다 | `title-lg` |
-| 코드에서 쓰기 | CSS 변수는 `.`을 `-`로 바꾼다. Tailwind 클래스는 쓰임새 이름 앞 그룹을 빼고 클래스 앞말로 쓴다(`bg.*` → `bg-*`, `fg.*` → `text-*`, `stroke.*` → `border-*`, `space.*` → `p-*`·`gap-*` 등, `radius.*` → `rounded-*`, 글자 스타일 → `text-*`). Tailwind 기본 색 · 간격 · 글자 크기는 쓸 수 없다(간격 0만 예외로 `p-0` · `top-0`을 쓴다). 토큰에 없는 숫자(`p-3` 등)는 오류 없이 스타일만 빠진다. 앱 화면(프로토타입) · 컴포넌트에는 대괄호 값(`p-[13px]` · `bg-[#ff0000]` 등)도 쓰지 않는다. 사이트 틀(라이브러리 사이트 · 프로토타입 화면 틀 `screen-frame.tsx`)은 PC 가이드가 없어 예외로 둔다. | `var(--bg-brand-solid)` · `bg-brand-solid` · `text-neutral` · `p-16` · `text-title-lg` |
+| 코드에서 쓰기 | CSS 변수는 `.`을 `-`로 바꾼다. Tailwind 클래스는 쓰임새 이름 앞 그룹을 빼고 클래스 앞말로 쓴다(`bg.*` → `bg-*`, `fg.*` → `text-*`, `stroke.*` → `border-*`, `space.*` → `p-*`·`gap-*` 등, `radius.*` → `rounded-*`, 글자 스타일 → `text-*`). Tailwind 기본 색 · 간격 · 글자 크기는 쓸 수 없다(간격 0만 예외로 `p-0` · `top-0`을 쓴다). 토큰에 없는 숫자(`p-3` 등)는 오류 없이 스타일만 빠진다. 앱 화면(프로토타입) · 컴포넌트에는 대괄호 값(`p-[13px]` · `bg-[#ff0000]` 등)도 쓰지 않는다. 사이트 틀(라이브러리 사이트 · 프로토타입 화면 틀 `screen-frame.tsx`)은 PC 가이드가 없어 예외로 둔다. 값만 예외이고, 부품은 사이트에서도 `src/components/ui/`의 것을 쓴다. | `var(--bg-brand-solid)` · `bg-brand-solid` · `text-neutral` · `p-16` · `text-title-lg` |
 | 테마 프리셋 | `theme.<name>`. 대표 컬러 1개(`brand.primary`)와 라운드 기준값(`radius.base`)만 정한다. 기본 토큰은 바꾸지 않는다. | `theme.ocean` |
 | 브랜드 색 단계 | `brand.primary`에서 `palette.brand-100` ~ `palette.brand-900` 단계를 자동 생성한다(OKLCH 명도 단계). 쓰임새 이름(`bg.brand-solid` 등)은 이 단계를 가리키므로 대표 컬러만 바꿔도 함께 바뀐다. 예외: 기본 테마(`theme.default`)는 다시 계산하지 않고 `palette.orange-100` ~ `palette.orange-900`을 그대로 가리킨다. | `{palette.brand-600}` |
 | 라운드 단계 | `radius.base`에서 나머지 단계를 비율로 계산한다. 단계 이름 · 비율은 `DESIGN.md` `rounded`를 따른다. | `radius.md` |
@@ -200,6 +204,31 @@ repo/
 - 기준 문서에서 값을 찾지 못하면 임의로 넣지 않고 `[결정 필요]`로 표시한다
 - `[결정 필요]`는 정해지면 지운다. 값의 출처는 MD에 표시하지 않고 PR 본문 "근거" 표에 남긴다(출처가 없으면 "없음").
 - 표시의 정의는 이 장에만 둔다. 다른 문서는 이 장을 가리킨다.
+
+읽는 때 표시
+
+규칙 문서 4개에서 지금 만드는 화면에 필요한 규칙만 뽑아 읽기 위한 표시다. 뽑는 프로그램은 `scripts/rules.mjs`다(`npm run -s rules -- <명령>`). 사람이 보는 화면에는 나오지 않는다.
+
+```markdown
+### 2-3. 여러 단계 흐름
+<!-- 읽는 때: 상황=여러 단계; 단계=계획 -->
+
+- 금액 요약은 결과를 맨 아래에 둔다 <!-- 읽는 때: 상황=돈 -->
+```
+
+| 키 | 뜻 | 쓸 수 있는 값 |
+| --- | --- | --- |
+| `화면` | 그 화면 성격일 때 읽는다 | `docs/PATTERNS.md` "화면 성격" 표의 이름 |
+| `부품` | 그 컴포넌트를 쓸 때 읽는다 | `DESIGN.md` MVP 컴포넌트 표의 이름 |
+| `상황` | 그 상황이 있을 때 읽는다 | `scripts/rules.mjs`의 `SITUATIONS` |
+| `단계` | 언제 읽을지. 없으면 만들기 전에 읽는다 | `고르기`(화면 성격 고르기) · `계획`(구성 계획 전) |
+| `시스템` | 화면을 만들 때 읽지 않는다. 컴포넌트가 이미 지키거나 시스템 관리자만 쓴다 | 값 없음 |
+| `자동` | `npm run check:values`가 대신 확인한다 | 값 없음 |
+
+- 제목 바로 아래 줄에 쓰면 그 장 전체와 하위 장에, 목록 · 표 줄 끝에 쓰면 그 줄과 딸린 줄에 적용한다
+- 값은 `,`로, 키는 `;`로 나눈다. `화면` · `부품` · `상황`은 하나라도 맞으면 읽는다.
+- 표시가 없으면 어느 화면에서나 읽는다. 헷갈리면 표시하지 않는다. 안 읽어서 빠지는 것이 더 나쁘다.
+- 표시를 쓰거나 고치면 `npm run rules -- lint`로 이름이 맞는지 확인한다
 
 ### 규칙 문서
 

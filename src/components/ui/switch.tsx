@@ -5,7 +5,7 @@ import { Switch as SwitchPrimitive } from "radix-ui";
 import { cn } from "./cn";
 
 // Switch: 켜면 바로 반영되는 설정. label · checked · disabled / size sm · md · lg(16 · 24 · 32)
-// 트랙 · 손잡이 · 여백은 DESIGN.md switch-* 토큰. 켜짐 이동 = 트랙 폭 − 손잡이 − 여백 2개(10 · 14 · 20). 켜짐 트랙 bg.brand-solid
+// 트랙 · 손잡이 · 여백은 DESIGN.md switch-* 토큰. 켜짐 이동 = 트랙 폭 − 손잡이 − 여백 2개(10 · 14 · 20). 꺼짐 트랙 bg.unselected-strong · 켜짐 트랙 bg.brand-solid
 // 손잡이 크기 켜짐 1 · 꺼짐 0.8. 비활성은 투명도 대신 색으로 바꾼다(꺼짐 트랙 gray-400 · 켜짐 brand-300 · 손잡이 gray-100)
 const sizes = {
   sm: { track: "h-(--switch-sm-height) w-(--switch-sm-width) px-(--switch-sm-padding)", thumb: "size-(--switch-sm-thumb-size)", on: "group-aria-checked:translate-x-10", gap: "gap-(--switch-sm-gap)", min: "min-h-(--switch-sm-min-height)", label: "text-body-sm" },
@@ -31,7 +31,7 @@ export function Switch({ id, label, size = "md", disabled, className, ...props }
         id={inputId}
         disabled={disabled}
         className={cn(
-          "group flex shrink-0 items-center rounded-full bg-neutral-weak-pressed transition-colors duration-(--duration-d3) aria-checked:bg-brand-solid",
+          "group flex shrink-0 items-center rounded-full bg-(--switch-off-track-color) transition-colors duration-(--duration-d3) aria-checked:bg-brand-solid",
           "disabled:bg-(--switch-disabled-off-track-color) disabled:aria-checked:bg-(--switch-disabled-on-track-color)",
           s.track,
         )}

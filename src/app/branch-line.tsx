@@ -1,0 +1,4 @@
+// 연관 화면 앞의 꺾은선(ㄴ). 왼쪽 메뉴에서 쓴다
+export default function BranchLine({ className = "" }: { className?: string }) {
+  return <span aria-hidden className={`block h-10 w-8 shrink-0 rounded-bl-xs border-b border-l border-current text-neutral-subtle ${className}`} />;
+}

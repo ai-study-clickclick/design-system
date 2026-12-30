@@ -1,10 +1,13 @@
 "use client";
 
+import { TriangleAlertFill } from "@/components/icons/triangle-alert-fill";
 import { CheckCircle2, AlertCircle, CircleHelp } from "lucide-react";
 import { useState } from "react";
 import { Banner } from "@/components/ui/banner";
 import { BottomSheet, BottomSheetClose } from "@/components/ui/bottom-sheet";
+import { BulletStrong } from "@/components/ui/bullet-info";
 import { Button } from "@/components/ui/button";
+import { Card, CardRows } from "@/components/ui/card";
 import { IconButton } from "@/components/ui/icon-button";
 import { ListItem } from "@/components/ui/list-item";
 import { Modal, ModalAction, ModalCancel, ModalFooter } from "@/components/ui/modal";
@@ -13,8 +16,9 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { Result } from "@/components/ui/result";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
+import { TextButton } from "@/components/ui/text-button";
 import { toast } from "@/components/ui/toast";
-import { Tooltip } from "@/components/ui/tooltip";
+import { Tooltip, TooltipBubble } from "@/components/ui/tooltip";
 import { TopBar, TopBarBackButton } from "@/components/ui/top-bar";
 import { Board, Example, Grid, Part, Phone } from "../gallery";
 
@@ -78,7 +82,7 @@ function SortOptions() {
 function AccountSheet() {
   const [value, setValue] = useState("국민은행 1234");
   return (
-    <BottomSheet trigger={<Button size="md" variant="secondary">핸들 · 버튼 없음(고르면 바로 닫힘)</Button>} title="계좌 고르기">
+    <BottomSheet trigger={<Button size="md" variant="secondary">닫기 · 고르면 바로 닫힘</Button>} title="계좌 고르기">
       <div className="-mx-(--bottom-sheet-padding)">
         {["국민은행 1234", "신한은행 5678", "토스뱅크 9012"].map((a) => (
           <BottomSheetClose key={a} asChild>
@@ -105,13 +109,12 @@ export function BottomSheetDemo() {
       >
         <SortOptions />
       </BottomSheet>
-      <BottomSheet trigger={<Button size="md" variant="secondary">닫기 · 버튼 없음</Button>} title="수수료 안내" description="같은 은행 · 다른 은행 모두 무료예요" showCloseButton>
+      <BottomSheet trigger={<Button size="md" variant="secondary">닫기 · 버튼 없음</Button>} title="수수료 안내" description="같은 은행 · 다른 은행 모두 무료예요">
         <p className="text-body-md text-neutral-muted">한 달에 30번까지 수수료 없이 보낼 수 있어요. 그 뒤로는 한 번에 500원이에요.</p>
       </BottomSheet>
       <BottomSheet
-        trigger={<Button size="md" variant="secondary">닫기 · 버튼 2개(5:5)</Button>}
+        trigger={<Button size="md" variant="secondary">핸들 · 버튼 2개(5:5)</Button>}
         title="이체 시간"
-        showCloseButton
         footer={
           <>
             <BottomSheetClose asChild>
@@ -128,7 +131,6 @@ export function BottomSheetDemo() {
       <BottomSheet
         trigger={<Button size="md" variant="secondary">높이 · 긴 목록(최대 높이에서 스크롤)</Button>}
         title="은행 고르기"
-        showCloseButton
       >
         <div className="-mx-(--bottom-sheet-padding)">
           {banks.map((b) => (
@@ -141,20 +143,43 @@ export function BottomSheetDemo() {
       <BottomSheet
         trigger={<Button size="md" variant="secondary">높이 · 긴 내용 + 버튼(버튼 고정)</Button>}
         title="약관 확인"
-        showCloseButton
         footer={
           <BottomSheetClose asChild>
             <Button className="flex-1">동의하기</Button>
           </BottomSheetClose>
         }
       >
-        <div className="flex flex-col gap-12 text-body-md text-neutral-muted">
+        <div className="flex flex-col gap-32 text-article-md text-neutral-muted">
           {Array.from({ length: 12 }, (_, i) => (
             <p key={i}>
               제{i + 1}조 이 약관은 딸깍 서비스를 이용할 때 회사와 이용자의 권리와 의무를 정합니다. 이용자는 약관에 동의한 뒤 서비스를 이용할 수 있습니다.
             </p>
           ))}
         </div>
+      </BottomSheet>
+      <BottomSheet
+        trigger={<Button size="md" variant="secondary">위험 알림 · 경고 아이콘 + 세로 버튼</Button>}
+        icon={<TriangleAlertFill />}
+        title="김하늘님이 맞나요?"
+        description={"사기 신고가 있는 계좌예요.\n보내면 돌려받기 어려울 수 있어요."}
+        footerLayout="stack"
+        footer={
+          <>
+            <BottomSheetClose asChild>
+              <Button className="w-full">송금 취소하기</Button>
+            </BottomSheetClose>
+            <BottomSheetClose asChild>
+              <TextButton className="min-h-touch-min-tight">계속 보내기</TextButton>
+            </BottomSheetClose>
+          </>
+        }
+      >
+        <Card variant="weak" level="main">
+          <CardRows>
+            <ListItem variant="info" title="받는 계좌" suffix="123-4567-890123" />
+            <ListItem variant="info" title="사기 신고" suffix={<BulletStrong tone="critical">최근 3개월 동안 3번</BulletStrong>} />
+          </CardRows>
+        </Card>
       </BottomSheet>
     </Board>
   );
@@ -359,6 +384,14 @@ export function TooltipDemo() {
               한도 올리기
             </Button>
           </Tooltip>
+        </Example>
+      </Part>
+      <Part title="TooltipBubble · 늘 보이는 말풍선(한 화면에 1개)">
+        <Example label='tone="brandWeak"(기본)'>
+          <TooltipBubble title="만기까지 두면 42,000원 더 받아요" tailAlign="start" />
+        </Example>
+        <Example label='tone="floating"'>
+          <TooltipBubble tone="floating" title="만기까지 두면 42,000원 더 받아요" tailAlign="start" />
         </Example>
       </Part>
     </Board>

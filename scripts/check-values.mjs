@@ -1,12 +1,13 @@
 // 화면 · 컴포넌트 코드가 토큰과 컴포넌트에 연결돼 있는지 검사한다
-// 실행: npm run check:values [파일 또는 폴더 ...] (없으면 프로토타입과 컴포넌트 전체)
+// 실행: npm run check:values [파일 또는 폴더 ...] (없으면 사이트 · 프로토타입 · 컴포넌트 전체)
 // 규칙: docs/CONVENTIONS.md "디자인 토큰"의 코드에서 쓰기 · docs/BRIEF.md "없는 컴포넌트가 필요할 때"
 //
 // 잡는 것
 // 1. 직접 쓴 색: "#ff6600" · rgb() 등
 // 2. 직접 쓴 값: 대괄호 값(p-[13px]) · style의 숫자와 px · 쓰임새 이름을 거치지 않은 기본 색표(--palette-*)
 // 3. 없는 토큰: CSS가 만들어지지 않는 클래스(p-3 · bg-orange-600 · 오타)
-// 4. 새로 만든 부품: 화면에서 <button> 등을 직접 쓴 곳. 그 부품 위 주석에 "임시"가 있으면 통과한다
+// 4. 새로 만든 부품: 화면과 사이트에서 <button> 등을 직접 쓴 곳. 그 부품 위 주석에 "임시"가 있으면 통과한다
+// 사이트 틀(메뉴 · 화면 틀 · 라이브러리)은 PC 가이드가 없어 1 ~ 3은 보지 않고 4만 본다
 
 import fs from "node:fs";
 import path from "node:path";
@@ -16,9 +17,7 @@ import ts from "typescript";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GLOBALS = path.join(ROOT, "src/app/globals.css");
-const DEFAULT_TARGETS = ["src/app/prototypes", "src/components/ui"];
-// 사이트 틀이라 앱 화면 규칙을 따르지 않는다(docs/CONVENTIONS.md)
-const SKIP = new Set(["src/app/prototypes/screen-frame.tsx", "src/app/prototypes/page.tsx"]);
+const DEFAULT_TARGETS = ["src/app", "src/components/ui"];
 const RAW_ELEMENTS = new Set(["button", "input", "select", "textarea"]);
 
 const COLOR = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|\b(?:rgba?|hsla?|oklch|oklab)\(/i;
@@ -65,8 +64,13 @@ function checkFile(file, tailwind) {
   const text = fs.readFileSync(file, "utf8");
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const isScreen = /(?:^|\/)prototypes\/\d{6}-/.test(rel);
+  const isApp = rel.startsWith("src/app/");
+  // 앱 화면을 그리는 배치(하단 고정 영역 등)는 사이트 틀이 아니라 값도 본다
+  const isLayout = /prototypes\/(?:bottom-fixed|image-slot|scroll-header)\.tsx$/.test(rel);
+  const isSite = isApp && !isScreen && !isLayout;
   const found = [];
   const add = (node, kind, what) =>
+    (isSite && kind !== "새로 만든 부품") ||
     found.push({ rel, line: source.getLineAndCharacterOfPosition(node.getStart()).line + 1, kind, what });
 
   // 이 코드가 들어 있는 부품(파일 맨 바깥 선언) 위 주석에 "임시"가 있는지
@@ -118,7 +122,7 @@ function checkFile(file, tailwind) {
       if (ts.isNumericLiteral(value) && Number(value.text) !== 0 && !/^(?:opacity|zIndex|flex|flexGrow|flexShrink|order)$/.test(node.name.getText()))
         add(node, "직접 쓴 값", node.getText());
     }
-    if (isScreen && (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node))) {
+    if (isApp && (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node))) {
       const tag = node.tagName.getText();
       if (RAW_ELEMENTS.has(tag) && !isTemporary(node)) add(node, "새로 만든 부품", `<${tag}>`);
     }
@@ -147,9 +151,7 @@ const HOW = {
 };
 
 const args = process.argv.slice(2);
-const files = [...new Set((args.length ? args : DEFAULT_TARGETS).flatMap(listFiles))].filter(
-  (f) => !SKIP.has(path.relative(ROOT, f).split(path.sep).join("/")),
-);
+const files = [...new Set((args.length ? args : DEFAULT_TARGETS).flatMap(listFiles))];
 const tailwind = await loadTailwind();
 const found = files.flatMap((f) => checkFile(f, tailwind));
 

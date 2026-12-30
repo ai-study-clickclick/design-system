@@ -3,15 +3,19 @@ import { cn } from "./cn";
 
 // Badge: 상태 · 분류를 짧게 보여 주는 표시. 눌러지지 않는다
 // variant solid · weak · outline, tone 6가지. 색 규칙은 DESIGN.md "컴포넌트별 사용 규칙"의 Badge
-// 크기 하나(최소 높이 24)라 size 없음(3-2 비교표)
+// size md 24(기본) · sm 20(좁은 자리). 글자는 둘 다 12
 const badgeVariants = cva(
-  "inline-flex min-h-(--badge-brand-min-height) max-w-full items-center rounded-(--badge-rounded) px-8 py-4 text-label-sm whitespace-nowrap",
+  "inline-flex max-w-full items-center text-label-sm whitespace-nowrap",
   {
     variants: {
       variant: {
         solid: "font-(--badge-font-weight)",
         weak: "font-(--badge-weak-font-weight)",
         outline: "border font-(--badge-font-weight)",
+      },
+      size: {
+        sm: "min-h-(--badge-brand-sm-min-height) rounded-(--badge-sm-rounded) px-6 py-2",
+        md: "min-h-(--badge-brand-md-min-height) rounded-(--badge-md-rounded) px-8 py-4",
       },
       tone: {
         neutral: "",
@@ -45,15 +49,15 @@ const badgeVariants = cva(
       { variant: "outline", tone: "warning", className: "border-warning-weak text-warning" },
       { variant: "outline", tone: "critical", className: "border-critical-weak text-critical" },
     ],
-    defaultVariants: { variant: "weak", tone: "neutral" },
+    defaultVariants: { variant: "weak", tone: "neutral", size: "md" },
   },
 );
 
 export type BadgeProps = React.ComponentProps<"span"> & VariantProps<typeof badgeVariants>;
 
-export function Badge({ variant, tone, className, children, ...props }: BadgeProps) {
+export function Badge({ variant, tone, size, className, children, ...props }: BadgeProps) {
   return (
-    <span data-slot="badge" className={cn(badgeVariants({ variant, tone }), className)} {...props}>
+    <span data-slot="badge" className={cn(badgeVariants({ variant, tone, size }), className)} {...props}>
       <span className="truncate">{children}</span>
     </span>
   );

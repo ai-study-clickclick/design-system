@@ -76,7 +76,6 @@ export function DateInput({
         open={open}
         onOpenChange={setOpen}
         title={label ?? "날짜"}
-        showCloseButton
         footer={
           <BottomSheetClose asChild>
             <Button

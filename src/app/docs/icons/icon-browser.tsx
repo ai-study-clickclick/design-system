@@ -67,17 +67,7 @@ export default function IconBrowser({
     <div>
       <div className="sticky top-56 z-20 bg-layer-default py-8">
         <div className="flex flex-wrap items-center gap-8 rounded-lg border border-neutral-weak p-12">
-          <label className="flex h-32 min-w-[220px] flex-1 items-center gap-6 rounded-sm border border-neutral-weak bg-layer-default px-10">
-            <Search aria-hidden className="size-14 shrink-0 text-neutral-subtle" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="이름 · 쓰임 (wallet, 지갑)"
-              aria-label="아이콘 검색"
-              className="min-w-0 flex-1 bg-transparent text-label-sm text-neutral outline-none placeholder:text-placeholder"
-            />
-          </label>
+          <SearchBox value={query} onChange={setQuery} />
           <Menu
             label="카테고리"
             width="w-[168px]"
@@ -108,7 +98,24 @@ export default function IconBrowser({
   );
 }
 
-// 사이트 위 메뉴의 메인 컬러 고르기와 같은 모양(견본 점 + 이름)
+// 검색 칸(임시): 막대 안에 들어가는 작은 검색 칸. 디자인 시스템 Input은 높이가 52 하나라 사이트에서만 쓴다
+function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <label className="flex h-32 min-w-[220px] flex-1 items-center gap-6 rounded-sm border border-neutral-weak bg-layer-default px-10">
+      <Search aria-hidden className="size-14 shrink-0 text-neutral-subtle" />
+      <input
+        type="search"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="이름 · 쓰임 (wallet, 지갑)"
+        aria-label="아이콘 검색"
+        className="min-w-0 flex-1 bg-transparent text-label-sm text-neutral outline-none placeholder:text-placeholder"
+      />
+    </label>
+  );
+}
+
+// 고르기 메뉴(임시): 사이트 위 메뉴의 메인 컬러 고르기와 같은 모양(견본 점 + 이름). 디자인 시스템에 없어 사이트에서만 쓴다
 function Menu({
   label,
   width,

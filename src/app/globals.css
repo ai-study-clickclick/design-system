@@ -4,7 +4,7 @@
 
 /* 토큰 값은 src/styles/tokens.css(DESIGN.md에서 자동 생성)를 쓴다 */
 
-/* 갤러리 견본 폭: 기준 화면 폭에서 좌우 화면 여백을 뺀 내용 폭(375 − 16 × 2). 숫자 대신 토큰으로 계산한다 */
+/* 갤러리 견본 폭: 기준 화면 폭에서 좌우 화면 여백을 뺀 내용 폭(393 − 16 × 2). 숫자 대신 토큰으로 계산한다 */
 :root {
   --gallery-content-width: calc(var(--space-screen-width) - var(--space-screen-margin) * 2);
 }
@@ -16,6 +16,16 @@ body {
   /* 줄바꿈은 단어 단위(한글도 어절 단위). 너무 긴 단어만 중간에서 나눈다. 사이트 · 앱 화면 모두 */
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/* 영역 안에서 스크롤할 때 PC 스크롤바를 숨긴다(왼쪽 메뉴 · 기기 화면 · 시트 · 표 등). 스크롤은 그대로 된다. 페이지 전체 스크롤바는 남긴다 */
+@media (hover: hover) and (pointer: fine) {
+  body * {
+    scrollbar-width: none;
+  }
+  body *::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* 키보드로 고른 요소 표시. stroke.focus-ring 2px 선 + 2px 띄움(DESIGN.md "상태와 피드백") */
@@ -45,6 +55,7 @@ html.keyboard-nav :focus-visible {
   /* BottomNavigation · BottomSheet: 기기 안전 영역만큼 아래를 더 띄운다. 시트 최대 높이 = 화면 − 위 여백 48 */
   --bottom-navigation-bottom: var(--safe-area-bottom);
   --bottom-sheet-max-height: calc(var(--app-viewport-height) - 48px);
+  --toast-bottom: calc(var(--space-24) + var(--safe-area-bottom));
   --bottom-sheet-content-bottom: calc(24px + var(--safe-area-bottom));
   --bottom-sheet-footer-bottom: calc(16px + var(--safe-area-bottom));
   /* 하단 고정 영역(DESIGN.md "Layout"): 아래 여백 16 + 기기 안전 영역. 본문 끝 여백 = 영역 높이(위 여백 12 + 버튼 56 + 아래 여백) */
@@ -68,6 +79,7 @@ html.keyboard-nav :focus-visible {
 [data-app-viewport] {
   --bottom-navigation-bottom: var(--safe-area-bottom);
   --bottom-sheet-max-height: calc(var(--app-viewport-height) - 48px);
+  --toast-bottom: calc(var(--space-24) + var(--safe-area-bottom));
   --bottom-sheet-content-bottom: calc(24px + var(--safe-area-bottom));
   --bottom-sheet-footer-bottom: calc(16px + var(--safe-area-bottom));
   --bottom-fixed-bottom: calc(var(--space-16) + var(--safe-area-bottom));
@@ -110,7 +122,9 @@ html:root {
   /* Counter는 SegmentedControl md와 같은 라운드를 따른다 */
   --counter-rounded: var(--segmented-control-rounded);
   --counter-item-rounded: var(--segmented-control-md-item-rounded);
-  --badge-rounded: var(--radius-xs);
+  --badge-md-rounded: var(--radius-xs);
+  /* Badge sm 5: radius.xs(6)보다 한 단계 작게. radius.base를 따라 함께 바뀐다 */
+  --badge-sm-rounded: calc(var(--radius-base) * 0.3125 * var(--corner-comp));
   --checkbox-rounded: var(--radius-xs);
   /* Select plain 드롭다운 */
   --select-menu-rounded: var(--radius-md);
@@ -139,7 +153,8 @@ html[data-radius="large"] {
   --button-md-rounded: var(--radius-full);
   --button-sm-rounded: var(--radius-full);
   --button-xs-rounded: var(--radius-full);
-  --badge-rounded: var(--radius-full);
+  --badge-md-rounded: var(--radius-full);
+  --badge-sm-rounded: var(--radius-full);
   --checkbox-rounded: var(--radius-full);
   --segmented-control-rounded: var(--radius-full);
   --segmented-control-sm-rounded: var(--radius-full);
@@ -167,6 +182,13 @@ html:not([data-radius="small"]) :is([data-slot="chip"], [data-slot="calendar"] t
 /* Bottom sheet 안 ListItem은 시트 좌우 여백(20)에 맞춘다 */
 [data-slot="bottom-sheet"] {
   --list-item-padding-x: var(--bottom-sheet-padding);
+}
+
+/* 카드 안 정보 줄 묶음(CardRows): 줄의 여백을 빼고 줄 사이 간격만 쓴다 */
+[data-slot="card-rows"] {
+  --list-item-padding-x: 0px;
+  --list-item-info-padding-y: 0px;
+  --list-item-info-min-height: 0px;
 }
 
 /* 아이콘을 키워도 선 굵기는 그대로(2px) 두는 클래스. 크기를 보정한 아이콘(TopBar 뒤로가기 · 닫기)에 쓴다 */

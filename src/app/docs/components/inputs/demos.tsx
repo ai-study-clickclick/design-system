@@ -52,7 +52,7 @@ export function InputStates() {
       <Phone label="prefix · 아이콘 · 검색(라벨 없음)">
         <Input aria-label="검색" placeholder="은행 · 증권사 이름" prefix={<Search className="size-20" aria-hidden />} />
       </Phone>
-      <Phone label="onClear · 지우기 버튼(글자가 있을 때만)">
+      <Phone label="onClear · 지우기 버튼(입력하는 중에만)">
         <Input aria-label="받는 사람 검색" placeholder="받는 사람 이름" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery("")} prefix={<Search className="size-20" aria-hidden />} />
       </Phone>
     </Grid>
@@ -113,6 +113,14 @@ export function SelectDemo() {
           <Select label="통신사" options={[]} invalid errorMessage="통신사를 골라 주세요" />
         </Phone>
       </Part>
+      <Part title="variant=box · smallIcon · 아이콘 + 글자 한 줄(은행처럼 로고와 이름만 있는 값)">
+        <Phone label="variant=box · smallIcon · sheetLayout=grid · 고르기 전">
+          <Select label="은행" options={bankLogos} sheetLayout="grid" placeholder="은행 선택" />
+        </Phone>
+        <Phone label="variant=box · smallIcon · 선택됨(높이 같음)">
+          <Select label="은행" options={bankLogos} sheetLayout="grid" defaultValue="ddal" />
+        </Phone>
+      </Part>
       <Part title="variant=plain · 테두리 없는 작은 선택(정렬 · 기간 필터)">
         <Example label="정렬">
           <Select
@@ -138,7 +146,7 @@ export function SelectDemo() {
           />
         </Example>
       </Part>
-      <Part title="variant=card · 아이콘 + 글자 2줄(계좌처럼 기본값이 있고 바꿀 수 있는 값, 임시)">
+      <Part title="variant=card · 아이콘 + 글자 2줄(계좌처럼 기본값이 있고 바꿀 수 있는 값)">
         <Phone label="variant=card · 선택됨">
           <Select variant="card" label="받을 계좌" sheetTitle="어느 계좌로 받을까요?" options={accounts} defaultValue="a" />
         </Phone>
@@ -155,6 +163,19 @@ const accounts = [
   { value: "a", icon: <Avatar size="sm" name="딸깍은행" />, label: "딸깍은행 1002-381-554821", description: "입출금통장" },
   { value: "b", icon: <Avatar size="sm" name="모아은행" />, label: "모아은행 352-0187-6630-13", description: "월급통장" },
 ];
+
+// 시트 목록에는 40, 고른 값 앞에는 24 아이콘을 쓴다
+const bankLogos = [
+  { value: "ddal", label: "딸깍은행", initial: "딸" },
+  { value: "moa", label: "모아은행", initial: "모" },
+  { value: "saebom", label: "새봄은행", initial: "새" },
+  { value: "haneul", label: "하늘은행", initial: "하" },
+  { value: "badak", label: "바다은행", initial: "바" },
+].map(({ initial, ...bank }) => ({
+  ...bank,
+  icon: <Avatar size="sm" name={bank.label} />,
+  smallIcon: <Avatar size="sm" className="size-24" fallback={<span className="text-label-sm">{initial}</span>} />,
+}));
 
 export function CheckboxDemo() {
   const items = ["서비스 이용약관 동의(필수)", "개인정보 수집 · 이용 동의(필수)", "마케팅 정보 수신 동의(선택)"];
