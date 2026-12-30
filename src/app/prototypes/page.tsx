@@ -39,7 +39,7 @@ export default function PrototypesPage() {
   );
 }
 
-// 카드 테이블: PC는 칸을 맞춘 표, 휴대폰은 같은 정보를 이름 아래 한두 줄로 보인다
+// 카드 테이블(임시): 표가 디자인 시스템에 없어 사이트에서만 Card 안에 그린다. PC는 칸을 맞춘 표, 휴대폰은 같은 정보를 이름 아래 한두 줄로 보인다
 const COLUMNS = "lg:grid lg:grid-cols-[minmax(0,1fr)_56px_112px_112px_80px_32px] lg:items-center lg:gap-16";
 
 function ScreenTable({ trees }: { trees: ScreenTree[] }) {

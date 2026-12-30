@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import { Card } from "@/components/ui/card";
 
 // 평가 기록(evals/*.md)을 보이는 데 필요한 만큼만 그린다: 제목 · 문단 · 목록(한 단계 들여쓰기) · 표 · 코드 블록 · 굵게 · 코드 · 링크
+// 표(임시): 표가 디자인 시스템에 없어 사이트에서만 Card 안에 그린다
 // HTML은 해석하지 않고 글자 그대로 보인다
 const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\(https?:[^)\s]+\)|https?:\/\/[^\s|)<>`]+)/;
 const LINK = "break-all text-neutral underline underline-offset-2";

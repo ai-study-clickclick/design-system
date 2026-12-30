@@ -7,6 +7,7 @@ import { getRecords, getScreenTrees } from "../screens";
 
 export const metadata = { title: "Test records · 딸깍 디자인 시스템" };
 
+// 표(임시): 표가 디자인 시스템에 없어 사이트에서만 Card 안에 그린다
 export default function RecordsPage() {
   const records = getRecords();
   const rows = getScreenTrees()

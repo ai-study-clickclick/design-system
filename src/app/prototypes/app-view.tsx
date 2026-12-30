@@ -68,7 +68,7 @@ export function useAppView() {
   return on;
 }
 
-// 나가기 손잡이. 화면 오른쪽 여백(16) 안에 얇게 붙어 앱 내용을 가리지 않는다
+// 나가기 손잡이(임시): 접히는 버튼이 디자인 시스템에 없어 사이트에서만 쓴다. 화면 오른쪽 여백(16) 안에 얇게 붙어 앱 내용을 가리지 않는다
 // 처음 3초와 손잡이를 눌렀을 때는 "나가기" 버튼으로 펼쳐지고, 가만히 두면 다시 접힌다. 접힌 채로 스쳐도 바로 나가지 않는다
 export function AppViewExit() {
   const [open, setOpen] = useState(true);
