@@ -39,6 +39,7 @@ Lucide에는 공식 채움(solid) 아이콘이 없어 직접 그린다. 그리�
 | shopping-bag | 쇼핑백 | `shopping-bag.svg` |
 | tag | 태그 | `tag.svg` |
 | circle-exclamation-point | 주의 | `circle-exclamation-point.svg` |
+| triangle-alert | 경고 | `triangle-alert.svg`(화면에서는 `../triangle-alert-fill.tsx`) |
 | circle-x | 닫기 원 | `circle-x.svg` |
 | circle-question-mark | 도움말 | `circle-question-mark.svg` |
 | circle-plus | 추가 원 | `circle-plus.svg` |

@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, AlertCircle, CircleHelp, TriangleAlert } from "lucide-react";
+import { TriangleAlertFill } from "@/components/icons/triangle-alert-fill";
+import { CheckCircle2, AlertCircle, CircleHelp } from "lucide-react";
 import { useState } from "react";
 import { Banner } from "@/components/ui/banner";
 import { BottomSheet, BottomSheetClose } from "@/components/ui/bottom-sheet";
@@ -158,7 +159,7 @@ export function BottomSheetDemo() {
       </BottomSheet>
       <BottomSheet
         trigger={<Button size="md" variant="secondary">위험 알림 · 경고 아이콘 + 세로 버튼</Button>}
-        icon={<TriangleAlert />}
+        icon={<TriangleAlertFill />}
         title="김하늘님이 맞나요?"
         description={"사기 신고가 있는 계좌예요.\n보내면 돌려받기 어려울 수 있어요."}
         footerLayout="stack"

@@ -104,6 +104,7 @@ description: 화면 요청(자연어)을 받아 브리프 → 구성 계획 → 
   </ScreenFrame>
   ```
 
+- 저장 · 제출이 실패하는 장면은 누르지 않아도 결과가 보이게 만든다. 장면을 고르면 되돌아간 값이나 입력한 내용과 알림(Toast)이 바로 나온다. 사람이 버튼이나 스위치를 눌러야만 보이면 장면을 확인할 수 없다.
 - Top bar는 모든 장면에 그대로 둔다. 장면마다 바뀌는 것은 본문 자리다(`docs/PATTERNS.md` "상태 화면 구성").
 - 본문은 `<main className="flex flex-1 flex-col">`로 감싼다. 남은 높이를 채워 상태 화면을 가운데에 둘 수 있다.
 - 하단 고정 버튼은 `BottomFixed`(`src/app/prototypes/bottom-fixed.tsx`)에 넣고, 본문 맨 아래에 `BottomFixedSpacer`를 둔다. 버튼 2개의 너비 비율은 `ratio`로 고른다(`DESIGN.md` "Layout"의 하단 고정 영역). 채움 버튼 아래에 글자 버튼을 쌓으면 둘 다 `layout="stack"`이다.

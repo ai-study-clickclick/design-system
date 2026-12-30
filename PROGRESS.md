@@ -21,7 +21,8 @@
 
 ## 주의 사항
 
-- 11차 미팅 결정과 화면 테스트 의견을 `DESIGN.md` v0.12 · `docs/UX.md` v0.12 · `docs/WRITING.md` v0.6 · `docs/PATTERNS.md` v0.6과 공용 부품에 반영했다. BodyTitle · BulletInfo · TooltipBubble을 정식으로 넣어 MVP가 40개가 됐다(카드형 Select는 Select의 한 종류라 세지 않음). 회색 카드는 gray-100, 기준 화면 폭은 393이다. 바뀐 컴포넌트와 새 토큰은 피그마에 3-2에서 맞춘다.
+- 11차 미팅 결정과 화면 테스트 의견을 `DESIGN.md` v0.13 · `docs/UX.md` v0.13 · `docs/WRITING.md` v0.7 · `docs/PATTERNS.md` v0.7과 공용 부품에 반영했다. BodyTitle · BulletInfo · TooltipBubble을 정식으로 넣어 MVP가 40개가 됐다(카드형 Select는 Select의 한 종류라 세지 않음). 회색 카드는 gray-100, 기준 화면 폭은 393이다. 바뀐 컴포넌트와 새 토큰은 피그마에 3-2에서 맞춘다.
+- 화면을 만들 때 규칙 문서를 통째로 읽지 않고, 그 화면에 필요한 규칙만 빠짐없이 뽑아 읽는다(`npm run -s rules`). 규칙마다 "읽는 때" 표시를 붙였고, 쓰는 법은 `docs/CONVENTIONS.md` "읽는 때 표시"와 `/generate-screen`이 기준이다. 새 규칙을 넣기 전에는 `.claude/rules/docs.md` "규칙 추가"의 세 가지를 확인한다. 지수의 화면 테스트 기록은 아직 반영하지 않았다.
 - 11차에서 다음으로 넘긴 것: Toast가 하단 고정 버튼을 가리는 문제 · 비밀번호 찾기 자리 · 못 누르는 이유 글 · 글자 크기 조정 · 안내 글자 기본 색. 정할 때까지 지금 규칙을 따른다.
 - 간격 가이드(관계 단계 4 · 8 · 12 · 16 · 24 · 32와 형태별 간격)를 `DESIGN.md` v0.9 "Layout"에 옮겼다. 가이드 값이 `DESIGN.md` · 코드와 다른 곳(제목 ~ 설명 6, 목록 앞 요소 10, 시트 목록 사이 4, 영역 사이 32, 화면 아래 56)은 `DESIGN.md` 값을 남겼다.
 - `/generate-screen` 화면 평가 의견을 `DESIGN.md` v0.10 · `docs/UX.md` v0.11 · `docs/WRITING.md` v0.5 · `docs/PATTERNS.md` v0.5와 컴포넌트에 반영했다. InfoRow를 List item `info`로 합쳐 MVP가 38개에서 37개가 됐고, 옛 InfoRow 코드는 이미 만든 적금 해지 화면에만 남긴다. 바뀐 컴포넌트는 피그마에 3-2에서 맞춘다.

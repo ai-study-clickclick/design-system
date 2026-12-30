@@ -16,7 +16,7 @@ import { PortalContainerProvider } from "@/components/ui/portal-container";
 // 프로토타입 화면 틀. 모든 프로토타입 화면은 이 틀로 감싼다
 // 위 막대: 상태 장면 · 버전 · 기기 화면(없음 · 상태 바 · Chrome) · 기기 크기(Chrome 개발자 도구처럼 기기 고르기 · 폭 × 높이 · 기준 크기로)
 // 화면 이동은 사이트 왼쪽 메뉴에서 한다
-// 앱 콘텐츠 폭은 기준 375px, 최대 540px(`DESIGN.md` "Layout")라서, 540px보다 넓은 기기에서는 콘텐츠가 가운데에 놓인다
+// 앱 콘텐츠 폭은 기준 393px, 최대 540px(`DESIGN.md` "Layout")라서, 540px보다 넓은 기기에서는 콘텐츠가 가운데에 놓인다
 // 기기 크기는 CSS 픽셀(브라우저가 쓰는 크기) 기준이다
 // 휴대폰(768px 미만)에서는 기기 크기 조절 · 기기 화면 없이 화면 폭을 다 쓴다
 // PC에서는 앱 화면 영역에 transform을 걸어, 화면에 고정되는 요소(하단 고정 버튼 · Toast의 fixed)가 브라우저 창이 아니라 앱 화면 기준으로 붙게 한다
@@ -27,14 +27,14 @@ import { PortalContainerProvider } from "@/components/ui/portal-container";
 //   <ScreenFrame versions={[{ name: "v0.1", states, render }, { name: "v0.2", states, render }]} />
 type Size = { w: number; h: number };
 
-const BASE: Size = { w: 375, h: 812 };
+const BASE: Size = { w: 393, h: 852 };
 const LIMIT = { minW: 320, maxW: 540, minH: 480, maxH: 960 };
 
 const DEVICES: { name: string; size: Size }[] = [
   { name: "iPhone SE (1세대)", size: { w: 320, h: 568 } },
   { name: "iPhone SE (2 · 3세대)", size: { w: 375, h: 667 } },
-  { name: "iPhone 13 mini · 기준", size: BASE },
-  { name: "iPhone 16", size: { w: 393, h: 852 } },
+  { name: "iPhone 13 mini", size: { w: 375, h: 812 } },
+  { name: "iPhone 16 · 기준", size: BASE },
   { name: "iPhone 16 Pro", size: { w: 402, h: 874 } },
   { name: "iPhone 16 Pro Max", size: { w: 440, h: 956 } },
   { name: "Galaxy S24", size: { w: 360, h: 780 } },
@@ -382,8 +382,8 @@ function Toolbar({
         </div>
         <button
           type="button"
-          aria-label="기준 크기(375 × 812)로"
-          title="기준 크기(375 × 812)로"
+          aria-label="기준 크기(393 × 852)로"
+          title="기준 크기(393 × 852)로"
           onClick={() => onSize(BASE)}
           className="flex size-32 items-center justify-center rounded-sm text-neutral-muted hover:bg-transparent-pressed hover:text-neutral"
         >
