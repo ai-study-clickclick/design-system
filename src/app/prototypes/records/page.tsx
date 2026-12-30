@@ -45,7 +45,7 @@ const COLUMNS = "lg:grid lg:grid-cols-[168px_minmax(0,1fr)_56px_112px_64px_32px]
 function Row({ scenario, round, kind, name, link, owner, feedback, minutes, approved, record }: TestLink) {
   const effort = [feedback && `${feedback}번`, minutes && `${minutes}분`].filter(Boolean).join(" · ");
   // 다른 브랜치의 화면은 새 탭으로 연다. 줄 전체가 링크다
-  const props = { className: "block break-words text-label-base text-neutral after:absolute after:inset-0" };
+  const props = { className: "block break-words text-emphasis-md text-neutral after:absolute after:inset-0" };
 
   return (
     <li className={`relative px-16 py-12 hover:bg-transparent-pressed ${COLUMNS}`}>
@@ -55,7 +55,7 @@ function Row({ scenario, round, kind, name, link, owner, feedback, minutes, appr
       </span>
       <div className="mt-6 min-w-0 pr-40 lg:mt-0 lg:pr-0">
         {!link ? (
-          <span className="block break-words text-label-base text-neutral">{name}</span>
+          <span className="block break-words text-emphasis-md text-neutral">{name}</span>
         ) : link.startsWith("/") ? (
           <Link href={link} {...props}>{name}</Link>
         ) : (

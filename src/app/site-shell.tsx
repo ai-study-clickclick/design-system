@@ -82,7 +82,7 @@ export default function SiteShell({ prototypes, children }: { prototypes: NavGro
       </header>
 
       <div className="mx-auto flex max-w-[1280px] gap-32 px-16 md:px-24 lg:gap-40">
-        <aside className="sticky top-56 hidden h-[calc(100vh-56px)] w-[296px] shrink-0 overflow-y-auto py-32 md:block">
+        <aside className="sticky top-56 hidden h-[calc(100vh-56px)] w-[240px] shrink-0 overflow-y-auto py-32 md:block">
           <Lnb groups={groups} pathname={pathname} />
         </aside>
         <div className="min-w-0 flex-1">{children}</div>
@@ -120,11 +120,11 @@ function Lnb({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex h-touch-min min-w-0 flex-1 items-center rounded-sm pr-8 md:h-40 text-body-md ${item.branch ? "pl-4" : "pl-8"} ${
+                      className={`flex h-touch-min min-w-0 flex-1 items-center rounded-sm md:h-40 text-body-md ${item.branch ? "px-4" : "px-8"} ${
                         active ? "bg-transparent-selected text-neutral" : "text-neutral-muted hover:bg-transparent-pressed"
                       }`}
                     >
-                      <span className="truncate">{item.title}</span>
+                      <span title={item.title} className="truncate">{item.title}</span>
                     </Link>
                   ) : (
                     <span className="flex h-40 items-center gap-8 px-8 text-body-md text-disabled">
