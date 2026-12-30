@@ -5,7 +5,7 @@
 
 ## 지금 단계
 
-**2 Code 마무리 · 3 Figma · 4 Agent 시작** — 2-3 컴포넌트 머지, 9차 미팅 결정을 규칙 문서에 반영, 피그마 컴포넌트 · `/generate-screen` 시작
+**3 Figma · 4 Agent 진행 중** — 2 Code는 끝남. 화면 테스트 의견과 11차 미팅 결정을 규칙 문서 · 공용 부품에 반영하고, 피그마 컴포넌트와 `/generate-screen` 마무리를 함께 진행
 
 ## 리뷰 모드
 
@@ -15,9 +15,10 @@
 
 | Step | 할 일 | 상태 |
 |---|---|---|
-| 4-2 | `/ui-review` | 다음 할 일 (수진) |
-| 3-2 | 코드 기준 피그마 컴포넌트 | 다음 할 일 (지수) |
-| 1-6-1 | 브리프 재테스트(클로드로 대량 실행) | 다음 할 일 (지수 · 한나) |
+| 3-2 | 코드 기준 피그마 컴포넌트 · 토큰 정리 | 진행 중 (지수) |
+| 4-3 | `/generate-screen` 마무리(승인 사례를 읽고 만들게 고치기) | 진행 중 (한나) |
+| 4-3-1 | 화면 테스트: 앱 소개 · 비밀번호 변경 기록(지수), 자유 주제(수진) | 진행 중 (지수 · 수진) |
+| 4-2 | `/ui-review` | 다음 할 일 (수진, 4-3-1 자유 주제 테스트 뒤) |
 
 ## 주의 사항
 
@@ -25,26 +26,22 @@
 - 화면을 만들 때 규칙 문서를 통째로 읽지 않고, 그 화면에 필요한 규칙만 빠짐없이 뽑아 읽는다(`npm run -s rules`). 규칙마다 "읽는 때" 표시를 붙였고, 쓰는 법은 `docs/CONVENTIONS.md` "읽는 때 표시"와 `/generate-screen`이 기준이다. 새 규칙을 넣기 전에는 `.claude/rules/docs.md` "규칙 추가"의 세 가지를 확인한다. 지수의 화면 테스트 기록은 아직 반영하지 않았다.
 - 11차에서 다음으로 넘긴 것: Toast가 하단 고정 버튼을 가리는 문제 · 비밀번호 찾기 자리 · 못 누르는 이유 글 · 글자 크기 조정 · 안내 글자 기본 색. 정할 때까지 지금 규칙을 따른다.
 - 간격 가이드(관계 단계 4 · 8 · 12 · 16 · 24 · 32와 형태별 간격)를 `DESIGN.md` v0.9 "Layout"에 옮겼다. 가이드 값이 `DESIGN.md` · 코드와 다른 곳(제목 ~ 설명 6, 목록 앞 요소 10, 시트 목록 사이 4, 영역 사이 32, 화면 아래 56)은 `DESIGN.md` 값을 남겼다.
-- `/generate-screen` 화면 평가 의견을 `DESIGN.md` v0.10 · `docs/UX.md` v0.11 · `docs/WRITING.md` v0.5 · `docs/PATTERNS.md` v0.5와 컴포넌트에 반영했다. InfoRow를 List item `info`로 합쳐 MVP가 38개에서 37개가 됐고, 옛 InfoRow 코드는 이미 만든 적금 해지 화면에만 남긴다. 바뀐 컴포넌트는 피그마에 3-2에서 맞춘다.
+- `/generate-screen` 화면 평가 의견을 `DESIGN.md` v0.10 · `docs/UX.md` v0.11 · `docs/WRITING.md` v0.5 · `docs/PATTERNS.md` v0.5와 컴포넌트에 반영했다. InfoRow는 List item `info`로 합쳤고, 옛 InfoRow 코드는 이미 만든 적금 해지 화면에만 남긴다. 바뀐 컴포넌트는 피그마에 3-2에서 맞춘다.
 - 화면 평가 의견 중 테스트 뒤에 정할 것: 회색 바탕 위 카드 테두리 · 말풍선이 가리킬 대상 · 달 고르기 모양. 정할 때까지 지금 규칙을 따른다.
-- 9차 미팅 결정: 임시 컴포넌트 19개도 MVP에 넣음(38개) · Select는 글자만 있는 작은 선택에 한해 작은 드롭다운 허용 · 정보만 알리는 버튼 하나짜리 Modal은 "확인" 허용 · 16px 미만 연한 글자 굵기 기준 700 → 500 이상 · `body-sm` 사용처에 입력칸 도움말 · Switch `sm` 라벨 추가 · `DESIGN.md`와 `PATTERNS.md` Stepper 문장은 임시로 한나가 고침. 규칙 문서 반영은 1-2(`DESIGN.md` · `AGENTS.md` · `PATTERNS.md`, 한나) · 1-4(`WRITING.md`, 예은)에서 한다.
 - `DESIGN.md`에 남은 `[결정 필요]` 2개(글자가 아닌 요소의 대비 기준값 · neutral solid 배경)는 임시 값으로 쓰고, 팀이 정하면 1-2에서 지운다
 - Button 크기를 `xl` 56 · `lg` 48 · `md` 40 · `sm` 36 · `xs` 32로 바꿨다. 하단 고정 버튼 · 기본 크기는 `xl`이고, 토큰 이름 `button-*-lg`는 `button-*-xl`이 됐다(옛 52px `lg`). 44px보다 낮은 버튼은 누르는 영역만 44px로 넓힌다. 피그마 메인 컴포넌트는 3-2에서 맞춘다.
 - `/generate-screen` 평가(적금 해지)에서 나온 화면 규칙을 `DESIGN.md` v0.8 · `docs/WRITING.md` v0.4 · `docs/UX.md` v0.10 · `docs/PATTERNS.md` v0.4에 넣었다. 그때 만든 BodyTitle · 카드형 Select · TooltipBubble은 11차 미팅에서 정식으로 넣었다.
-- 이 기간에는 담당자가 바빠 규칙 문서(`DESIGN.md` · `WRITING.md` · `UX.md` · `PATTERNS.md`)를 한나가 고치고, 리뷰는 지수가 한다
+- 이 기간에는 담당자가 바빠 규칙 문서(`DESIGN.md` · `WRITING.md` · `UX.md` · `PATTERNS.md`)를 한나가 고치고, 리뷰는 지수 · 수진이 한다
 - 4-3에서 프로토타입 공통 배치를 `src/app/prototypes/`에 더했다: 상태 장면 고르기(`ScreenFrame` `states`) · 하단 고정 영역(`BottomFixed`) · 이미지 자리(`ImageSlot`). 이미지 자리 모양(회색 면 `bg.neutral-muted` · `radius.lg` · 가운데 아이콘)은 임시이고, `DESIGN.md`에 정해지면 그 값으로 바꾼다.
 - 아이콘: lucide-react를 1.89로 올렸다. Lucide에 없는 채움(solid) 아이콘은 `DESIGN.md` 아이콘 채움 규칙대로 그려 `src/components/icons/fill/`에 모으고, 필요할 때 하나씩 그려 검토한 뒤 더한다. 라이브러리 Icons 페이지(`/docs/icons`)에서 보고, 피그마에는 `/sync` 3단계로 넣는다.
 - 저장소는 organization(`ai-study-clickclick/design-system`)으로 이전해 공개. main 보호: PR 필수 · 승인은 "리뷰 모드" 인원 · Squash merge만.
 - 2차 미팅에서 MVP 범위 · 참고 라이브러리 · 레인 담당 · GitHub 운영을 정함. 요약은 `AGENTS.md` "확정된 기준", 원문은 Notion Meeting "2차 미팅".
-- 3차 미팅에서 A안(새 태스크 대신 작성한 MD 형식 통일 · 교차 검토 1주)을 정함. 다음 태스크(2-1 · 1-4 · 1-5 · 1-7 · 3-3 준비 · 4-x 준비) 담당은 다음 미팅에서 정함.
-- 1-2에서 `DESIGN.md` 팀 결정 6개를 확정함: 기준 화면 폭 375px · 최대 480px(이후 540px으로 바꿈, Surface Duo까지 꽉 채움), 로딩 표시 지연 0.2초(이후 SEED Loading 패턴에 맞춰 1초로 변경) · 최소 유지 0.4초, 주된 CTA는 주황, Banner는 SEED Page Banner 값, Select는 입력 버튼 + Bottom sheet, SEED에 없는 크기. 값은 `DESIGN.md`가 기준.
 - 기본 테마 라운드는 SEED 값을 기준으로 한다("큰 라운드"를 SEED 값으로 해석). 화면 작업에서 작게 느껴지면 `radius.base`를 다시 정한다(`DESIGN.md` "Shapes").
-- 2-4의 토큰 화면과 사이트 틀(위 메뉴 · 왼쪽 메뉴 · 목차)은 2-2로 옮겼다. 2-4에는 컴포넌트 갤러리만 남는다(2-3 후 `feat/2-4-docs`에서 `git merge origin/main`으로 이어 가고, 겹치는 파일은 main 쪽을 남긴다).
 - 컴포넌트 크기 표기는 줄임말(`sm` · `md` · `lg`)로 정했다(`docs/CONVENTIONS.md` "코드·피그마"). `DESIGN.md` 본문 · YAML 토큰 이름도 v0.6에서 맞췄다(`button-medium` → `button-primary-md` 등). 옛 이름을 쓰는 코드는 새 이름으로 바꾼다.
 - 6차 미팅에서 이름 · 표기처럼 작은 결정은 그 내용을 적는 문서의 담당자가 정하기로 함(`AGENTS.md` "확정된 기준")
 - 규칙 담당 결정: 하단 고정 버튼은 새 컴포넌트가 아니라 Button 배치 패턴이다(컴포넌트 수에 넣지 않음). 여백 · 안전 영역 · 버튼 뒤 배경 값은 `DESIGN.md` "Layout"의 하단 고정 영역을 따른다.
 - 2-3 임시 값(`temp-tokens.css`)은 `DESIGN.md` v0.7로 옮기고 파일을 지웠다. 웹에서만 쓰는 계산 값(calc · env) · corner smoothing 보정 · 라운드 미리보기 · 움직임(keyframes)은 `src/app/globals.css`에 있다(토큰 아님). 3-2 비교표(이름 · 속성)에 아직 없는 속성(Button `sm` · `xs` · `primaryWeak` 등)은 3-2에서 맞춘다.
-- 2-3에서 사이트 위 메뉴에 메인 컬러(주황 기본 · 파랑 · 초록 · 빨강 · 노랑 · 보라 · 핑크 · 하늘)와 Light / Dark를 고르는 임시 미리보기를 넣었다(`src/styles/temp-theme.css`). 라운드 Small(`radius.base` 10) · Medium(16) · Large(20, Button · Badge · Checkbox · SegmentedControl · Counter · Tooltip은 완전히 둥글게, Small은 Chip · Calendar 날짜를 radius.md로)도 같은 메뉴에서 고른다(`src/app/globals.css`). 다크모드는 MVP 밖이라 느낌만 보는 용도다. 9차 미팅에서 미리보기는 두고 나중에 색 직접 지정 · 라운드 슬라이더로 고도화하기로 함. 사이트 설명 문구는 모두 "~한다"체로 쓴다.
+- 2-3에서 사이트 위 메뉴에 메인 컬러(주황 기본 · 파랑 · 초록 · 빨강 · 노랑 · 보라 · 핑크 · 하늘)와 Light / Dark를 고르는 임시 미리보기를 넣었다(`src/styles/temp-theme.css`). 라운드 Small(`radius.base` 10) · Medium(16) · Large(20, Button · Badge · Checkbox · SegmentedControl · Counter · Tooltip은 완전히 둥글게, Small은 Chip · Calendar 날짜를 radius.md로)도 같은 메뉴에서 고른다(`src/app/globals.css`). 다크모드는 MVP 밖이라 느낌만 보는 용도다. `/theme` 스킬(4-4)은 만들지 않고, 나중에 이 미리보기를 색 직접 지정 · 라운드 슬라이더로 고도화해 사이트에서 테마를 조정한다. 사이트 설명 문구는 모두 "~한다"체로 쓴다.
 - 7차 미팅에서 `docs/PATTERNS.md`의 `[결정 필요]` 3묶음은 규칙 담당이 정하기로 함. 새 화면 성격 5개를 확정했고, 상태 화면 버튼은 `button-outline-md`로 정했다. `button-outline-md`는 `DESIGN.md` v0.6에 추가했다.
 - 3-5에서 `/audit`을 만들 때 점검에 넣을 것: `DESIGN.md` 컴포넌트 토큰과 `src/components/ui/` 코드 값이 같은지, 코드가 쓰지 않는 컴포넌트 토큰(366개 중 177개. `DESIGN.md` 값을 바꿔도 컴포넌트가 안 바뀜), 피그마 Variables와 `tokens.css`가 같은지, 피그마 컴포넌트의 모든 상태(눌림 · 비활성 포함)에 Variables가 연결됐는지, 안에 든 컴포넌트가 원본과 연결돼 있는지. 직접 쓴 값 · 없는 토큰은 값 검사(`npm run check:values`)가 보므로 넣지 않는다.
 - 규칙 문서 형식 통일은 `docs/CONVENTIONS.md` "MD 작성"을 따른다
