@@ -16,7 +16,7 @@ export default function TestLinksPage() {
       href="/prototypes/records"
       category="Prototypes"
       title="Test links"
-      description="화면 만들기 스킬을 시험하며 만든 화면의 링크다. 같은 시나리오끼리 모여 있고, 평가 기록(evals/)을 올리면 자동으로 더해진다."
+      description="화면 테스트의 링크와 기록을 모아 본다."
       toc={[]}
       wide
     >
